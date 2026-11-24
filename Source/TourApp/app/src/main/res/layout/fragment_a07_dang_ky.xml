@@ -135,6 +135,19 @@
             android:textColor="?attr/colorOnSurface"
             tools:checked="true" />
 
+        <!-- Lỗi chưa tick đồng ý điều khoản: CheckBox không có chỗ báo lỗi như TextInputLayout
+             nên dùng một dòng chữ đỏ, ẩn khi không có lỗi -->
+        <TextView
+            android:id="@+id/dongYLoiTV"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_m"
+            android:text="@string/a07_loi_dong_y"
+            android:textAppearance="?attr/textAppearanceBodySmall"
+            android:textColor="?attr/colorError"
+            android:visibility="gone"
+            tools:visibility="visible" />
+
         <Button
             android:id="@+id/dangKyBtn"
             android:layout_width="match_parent"

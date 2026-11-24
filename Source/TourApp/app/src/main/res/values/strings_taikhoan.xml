@@ -47,6 +47,12 @@
     <string name="a07_dang_ky">Đăng ký</string>
     <string name="a07_da_co_tai_khoan">Đã có tài khoản?</string>
     <string name="a07_dang_nhap">Đăng nhập</string>
+    <string name="a07_loi_ho_ten">Nhập họ và tên</string>
+    <string name="a07_loi_email">Email chưa đúng định dạng, vd. ten@gmail.com</string>
+    <string name="a07_loi_so_dien_thoai">Số điện thoại cần đủ 10 chữ số, bắt đầu bằng 0</string>
+    <string name="a07_loi_nhap_lai">Mật khẩu nhập lại không khớp</string>
+    <string name="a07_loi_dong_y">Bạn cần đồng ý với điều khoản sử dụng</string>
+    <string name="a07_thanh_cong">Đăng ký thành công. Mời bạn đăng nhập.</string>
 
     <!-- A10 Tài khoản -->
     <string name="a10_tieu_de">Tài khoản</string>

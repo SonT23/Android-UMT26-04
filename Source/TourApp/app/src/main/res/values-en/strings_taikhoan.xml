@@ -48,6 +48,12 @@
     <string name="a07_dang_ky">Sign up</string>
     <string name="a07_da_co_tai_khoan">Already have an account?</string>
     <string name="a07_dang_nhap">Sign in</string>
+    <string name="a07_loi_ho_ten">Enter your full name</string>
+    <string name="a07_loi_email">Invalid email, e.g. name@gmail.com</string>
+    <string name="a07_loi_so_dien_thoai">Phone number must have 10 digits and start with 0</string>
+    <string name="a07_loi_nhap_lai">Passwords do not match</string>
+    <string name="a07_loi_dong_y">Please agree to the terms of use</string>
+    <string name="a07_thanh_cong">Account created. Please sign in.</string>
 
     <!-- A10 Account -->
     <string name="a10_tieu_de">Account</string>
