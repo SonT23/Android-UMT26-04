@@ -5,7 +5,9 @@ Project Android Studio của nhóm 04 (Kotlin, giao diện XML). Package `vn.edu
 ## Mở và chạy
 
 1. Android Studio → **File → Open** → chọn thư mục `Source/TourApp` (không mở thư mục gốc của repo).
-2. Chờ Gradle sync xong, chọn máy ảo hoặc điện thoại → **Run**.
+2. Chờ Gradle sync xong, chọn máy ảo hoặc điện thoại → **Run**. App mở từ A00 Khởi động rồi sang A06 Đăng nhập.
+   - Đăng nhập tạm (chưa nối Firebase): email có chữ `admin` thì vào phần quản trị, email khác (hoặc để trống) thì vào phần khách.
+   - Danh sách **Xem thử** là biểu tượng thứ hai trên máy, tên "Xem thử", được cài cùng lúc với app. Muốn bấm **Run** là mở thẳng danh sách: **Run → Edit Configurations… → app → Launch: Specified Activity** → chọn `vn.edu.umt.tour.MainActivity`.
 3. Dòng lệnh: `./gradlew assembleDebug`, file APK ở `app/build/outputs/apk/debug/`.
 
 ## Firebase
@@ -30,13 +32,13 @@ Cả nhóm làm chung **một project** này, không ai tạo project riêng. M�
 | `ui/quantri/tour/` | D: Quản trị tour | Phúc | `ManHinhD.kt` |
 | `ui/quantri/don/` | E: Quản trị đơn, khách, thống kê | Trúc Đào | `ManHinhE.kt` |
 
-File dùng chung, chỉ sửa sau khi báo nhóm: `MainActivity.kt`, package `xemthu/`, `AndroidManifest.xml`, `colors.xml`, `themes.xml`, `dimens.xml`, `strings.xml`, file Gradle. Các phần sẽ thêm sau: `SplashActivity`, `KhachActivity`, `QuanTriActivity` (Hoàng), `model/` (Thịnh), `util/` (Trúc Đào). Package `data/`: `Collections.kt` và dữ liệu mẫu Firestore (Phúc), `data/local/` Room (Sơn).
+File dùng chung, chỉ sửa sau khi báo nhóm: `MainActivity.kt`, package `xemthu/`, `AndroidManifest.xml`, `colors.xml`, `themes.xml`, `dimens.xml`, `strings.xml`, file Gradle. Phần nền: khung điều hướng `ui/khung/` (Hoàng), `model/` (Thịnh), `util/` (Trúc Đào). Package `data/`: `Collections.kt` và dữ liệu mẫu Firestore (Phúc), `data/local/` Room (Sơn).
 
 ## Làm giao diện trước, nối sau
 
 **Hướng dẫn riêng cho từng người** (màn hình nào, tên file nào, dùng view gì) nằm ở [Docs/HuongDanUI/](../../Docs/HuongDanUI/). Phần dưới đây là quy định chung.
 
-Mỗi người dựng hết giao diện các màn hình của mình theo Figma, dùng dữ liệu mẫu (cả 25 màn hình đã xong ngày 19/11). Bấm **Run** sẽ thấy danh sách "Xem thử màn hình"; bấm vào một dòng để mở màn hình đó. Bước tiếp theo là nối các màn hình với nhau, xem mục **Nối các màn hình** bên dưới.
+Mỗi người dựng hết giao diện các màn hình của mình theo Figma, dùng dữ liệu mẫu (cả 25 màn hình đã xong ngày 19/11). Mở biểu tượng "Xem thử" trên máy sẽ thấy danh sách "Xem thử màn hình"; bấm vào một dòng để mở màn hình đó. Bước tiếp theo là nối các màn hình với nhau, xem mục **Nối các màn hình** bên dưới.
 
 Màn hình mẫu để làm theo: **A01 Trang chủ** trong `ui/khach/khampha/`.
 
@@ -66,7 +68,7 @@ Ví dụ màn hình A06 Đăng nhập của Hoàng:
    )
    ```
 
-5. **Run**, bấm vào "A06 · Đăng nhập" trong danh sách để xem.
+5. **Run**, mở biểu tượng "Xem thử", bấm vào "A06 · Đăng nhập" trong danh sách để xem.
 6. **Commit** riêng màn hình đó: `[+] Layout A06 Đăng nhập`.
 
 Màn hình có danh sách thì làm thêm: một layout `item_...` cho một dòng, một Adapter có ViewHolder (xem `TourNoiBatAdapter.kt`), và dữ liệu mẫu trong một file riêng (xem `DuLieuMau.kt`).
@@ -354,6 +356,8 @@ Dòng cuối đóng màn hình hiện tại, quay về màn hình trước (gi�
 - Đăng nhập xong: mở `KhachActivity` hoặc `QuanTriActivity` bằng `startActivity(Intent(...))` rồi gọi `finish()`, để bấm Back không quay lại màn hình đăng nhập. Đăng xuất làm ngược lại.
 - Bấm sang tab khác: xóa các màn hình con đang mở của tab cũ (`popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE)`) rồi `replace` màn hình gốc của tab mới vào `khung`.
 - Các bạn khác không cần đụng vào phần này. Fragment của mình gắn vào khung là chạy.
+- Code nằm ở package `ui/khung/`: `SplashActivity` (A00), `AuthActivity` (A06, A07, A20), `KhachActivity`, `QuanTriActivity`. Phần chung của 2 Activity có tab (khung, thanh tab, nút Back) ở lớp cha `KhungTabActivity`; lớp con chỉ khai báo menu tab và màn hình gốc của từng tab.
+- Nút Back trong `KhachActivity`, `QuanTriActivity`: đang mở màn hình con thì quay về màn hình trước; đang ở màn hình gốc của tab khác thì về tab đầu tiên; đang ở tab đầu tiên thì thoát. Bấm lại tab đang mở cũng quay về màn hình gốc của tab đó.
 
 ### Danh sách Xem thử
 
