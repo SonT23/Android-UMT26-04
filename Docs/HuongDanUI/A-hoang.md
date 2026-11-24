@@ -33,7 +33,7 @@ Chỗ khác với ảnh Figma, sẽ làm khi nối chức năng:
 - A06, A07: ô nhập để trống khi chạy; dữ liệu như trong ảnh chỉ hiện ở bản xem trước của Layout Editor.
 - A07: bấm Đăng ký thì kiểm tra họ tên không trống, email đúng dạng, số điện thoại đủ 10 số, mật khẩu từ 8 ký tự, nhập lại khớp, đã tick đồng ý (hàm kiểm tra trong `util/KiemTra.kt`). Sai ô nào báo lỗi dưới ô đó (`TextInputLayout.error`; ô đồng ý dùng dòng chữ đỏ `dongYLoiTV`), gõ lại thì lỗi tắt. Hợp lệ hết thì báo thành công và quay về A06.
 - A10: thanh điều hướng dưới trong ảnh không nằm trong layout mà do `KhachActivity`, `QuanTriActivity` vẽ. Bánh răng và dòng "Cài đặt" mở A19, "Đăng xuất" về A06.
-- A19: 3 ô Sáng / Tối / Theo máy cách nhau một khoảng thay vì dính liền. Chọn là đổi giao diện ngay cho cả app nhưng chưa lưu, mở lại app sẽ về "Theo máy".
+- A19: 3 ô Sáng / Tối / Theo máy cách nhau một khoảng thay vì dính liền. Chọn là đổi giao diện ngay cho cả app và lưu vào SharedPreferences (`CaiDatLuu.kt`); lớp `TourApp` áp dụng lại khi mở app. Bấm "Ngôn ngữ" hiện hộp thoại Tiếng Việt / English, đổi bằng `AppCompatDelegate.setApplicationLocales`, AppCompat tự lưu. Module C, D chưa có bản tiếng Anh nên vẫn hiện tiếng Việt.
 - A20: chưa đếm ngược "Gửi lại mã sau 00:45"; gõ một chữ số thì tự sang ô kế tiếp.
 
 ## Chỉ dẫn từng màn hình

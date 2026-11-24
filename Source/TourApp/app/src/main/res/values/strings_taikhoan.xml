@@ -98,6 +98,11 @@
     <string name="a19_van_tay">Mở khóa bằng vân tay</string>
     <string name="a19_van_tay_mo_ta">Không cần nhập mật khẩu khi mở lại</string>
     <string name="a19_phien_ban">Phiên bản 1.0.0</string>
+    <string name="a19_chon_ngon_ngu">Chọn ngôn ngữ</string>
+    <string name="a19_huy">Hủy</string>
+    <!-- Tên ngôn ngữ luôn viết bằng chính ngôn ngữ đó, không dịch -->
+    <string name="a19_tieng_viet" translatable="false">Tiếng Việt</string>
+    <string name="a19_tieng_anh" translatable="false">English</string>
 
     <!-- A20 Quên mật khẩu (bước 2: nhập mã OTP) -->
     <string name="a20_quay_lai">Quay lại</string>
