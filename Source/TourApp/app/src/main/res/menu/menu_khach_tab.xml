@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 5 tab ở thanh điều hướng dưới của KhachActivity. Màn hình gốc của từng tab khai báo trong KhachActivity.kt -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/tabA01"
+        android:icon="@drawable/ic_home"
+        android:title="@string/khung_trang_chu" />
+    <item
+        android:id="@+id/tabA02"
+        android:icon="@drawable/ic_search"
+        android:title="@string/khung_tim_tour" />
+    <item
+        android:id="@+id/tabA21"
+        android:icon="@drawable/ic_favorite_border"
+        android:title="@string/khung_yeu_thich" />
+    <item
+        android:id="@+id/tabA08"
+        android:icon="@drawable/ic_receipt"
+        android:title="@string/khung_don_cua_toi" />
+    <item
+        android:id="@+id/tabA10"
+        android:icon="@drawable/ic_person"
+        android:title="@string/khung_tai_khoan" />
+</menu>

@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- A00 Khởi động. Sau này dùng lại nguyên file này cho SplashActivity. -->
+<!-- A00 Khởi động. SplashActivity dùng lại nguyên file này; KhoiDongFragment chỉ để xem thử. -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/khoiDongCL"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="?attr/colorPrimary">

@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Module A strings in English. Same names as values/strings_taikhoan.xml -->
 <resources>
+    <!-- Navigation shell: bottom tab labels of KhachActivity, QuanTriActivity -->
+    <string name="khung_trang_chu">Home</string>
+    <string name="khung_tim_tour">Search</string>
+    <string name="khung_yeu_thich">Saved</string>
+    <string name="khung_don_cua_toi">Bookings</string>
+    <string name="khung_tai_khoan">Account</string>
+    <string name="khung_tong_quan">Overview</string>
+    <string name="khung_tour">Tours</string>
+    <string name="khung_don">Bookings</string>
+    <string name="khung_khach_hang">Customers</string>
+
     <!-- A00 Splash -->
     <string name="a00_logo">App logo</string>
     <string name="a00_mo_ta">Domestic travel, book a tour in a few taps</string>
