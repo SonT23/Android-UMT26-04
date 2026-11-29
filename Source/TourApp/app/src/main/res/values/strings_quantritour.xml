@@ -126,4 +126,19 @@
     <string name="nap_nut">Nạp dữ liệu mẫu</string>
     <string name="nap_xong">Đã nạp xong. Mở Firebase Console, mục Firestore Database để xem.</string>
     <string name="nap_loi">Không nạp được: %1$s</string>
+
+    <!-- Tuần 9: D1, D2, D3 đọc, ghi Firestore -->
+    <string name="d_loi_doc">Không đọc được dữ liệu: %1$s</string>
+    <string name="d_loi_ghi">Không lưu được: %1$s</string>
+    <string name="d_khong_con">Dữ liệu này không còn (có thể vừa bị xóa)</string>
+    <string name="a13_mo_ta_dong">%1$s, %2$d ngày %3$d đêm</string>
+    <string name="a13_menu_sua">Sửa</string>
+    <string name="a13_menu_dot">Đợt khởi hành</string>
+    <string name="a13_menu_an">Ẩn tour</string>
+    <string name="a13_menu_hien">Hiện tour</string>
+    <string name="a13_da_an">Đã ẩn tour %1$s</string>
+    <string name="a13_da_hien">Đã hiện tour %1$s</string>
+    <string name="a14_them_tieu_de">Thêm tour</string>
+    <string name="a14_loi_so_ngay">Số ngày phải từ 1 trở lên</string>
+    <string name="a14_chua_co_diem_den">Chưa có điểm đến nào. Thêm điểm đến ở A12 trước.</string>
 </resources>
