@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- D2: menu của nút tùy chọn trên mỗi thẻ tour ở A13. Chữ mục cuối đổi thành "Ẩn tour" hoặc "Hiện tour" trong code. -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/suaTourMenu"
+        android:title="@string/a13_menu_sua" />
+    <item
+        android:id="@+id/dotMenu"
+        android:title="@string/a13_menu_dot" />
+    <item
+        android:id="@+id/anHienMenu"
+        android:title="@string/a13_menu_an" />
+</menu>

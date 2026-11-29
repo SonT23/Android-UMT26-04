@@ -14,22 +14,42 @@ import android.widget.PopupMenu
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.ViewModel
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.materialswitch.MaterialSwitch
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 import vn.edu.umt.tour.R
+import vn.edu.umt.tour.model.DiemDen
+import vn.edu.umt.tour.model.Tour
 import java.util.Collections
 
+/**
+ * Dữ liệu của A14 cần giữ khi xoay máy (Fragment bị tạo lại, ViewModel thì không):
+ * tour gốc đọc từ Firestore, danh sách điểm đến cho Spinner, lịch trình đang soạn.
+ * Các ô nhập và công tắc tự giữ giá trị khi xoay máy nên không cần để ở đây.
+ */
+class ThemSuaTourViewModel : ViewModel() {
+    var daNap = false
+    var tourGoc: Tour? = null
+    var dsDiemDen: List<DiemDen> = emptyList()
+    val ngay = ArrayList<NgayMau>()
+}
+
 // A14 Thêm, sửa tour: ảnh, thông tin tour, hai công tắc, lịch trình nhiều ngày.
-// Đã có: điền sẵn tour đang sửa, kiểm tra dữ liệu khi bấm Lưu.
+// D3: mở bằng newInstance(maTour); mã null là thêm mới. Đọc tour và điểm đến từ Firestore, Lưu ghi lên Firestore.
 // D5 Lịch trình: thêm ngày, sửa tiêu đề ngày, xóa ngày (đánh số lại), kéo thả đổi thứ tự.
-// Chọn ảnh thật, lưu nháp khi mất mạng làm sau.
+// Chụp ảnh (D6), lưu nháp khi mất mạng (D7) làm sau.
 class ThemSuaTourFragment : Fragment() {
 
-    private val ngay = taoNgayMau()
+    private val vm: ThemSuaTourViewModel by viewModels()
+
+    // Lịch trình đang soạn nằm trong ViewModel để xoay máy không mất
+    private val ngay get() = vm.ngay
     private var adapter: NgayAdapter? = null
 
     override fun onCreateView(
@@ -41,29 +61,33 @@ class ThemSuaTourFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        val maTour = arguments?.getString(MA_TOUR)
         val tenTIL = view.findViewById<TextInputLayout>(R.id.tenTIL)
         val tenET = view.findViewById<TextInputEditText>(R.id.tenET)
+        val soNgayTIL = view.findViewById<TextInputLayout>(R.id.soNgayTIL)
         val soNgayET = view.findViewById<TextInputEditText>(R.id.soNgayET)
         val soDemTIL = view.findViewById<TextInputLayout>(R.id.soDemTIL)
         val soDemET = view.findViewById<TextInputEditText>(R.id.soDemET)
+        val noiBatSW = view.findViewById<MaterialSwitch>(R.id.noiBatSW)
+        val hienSW = view.findViewById<MaterialSwitch>(R.id.hienSW)
+        val luuTV = view.findViewById<TextView>(R.id.luuTV)
 
-        // Điền sẵn tour đang sửa
-        tenET.setText(TEN_TOUR_DANG_XEM)
-        soNgayET.setText(SO_NGAY_DANG_SUA.toString())
-        soDemET.setText(SO_DEM_DANG_SUA.toString())
+        view.findViewById<TextView>(R.id.tieuDeTV)
+            .setText(if (maTour == null) R.string.a14_them_tieu_de else R.string.a14_tieu_de)
+        // Dải "đã lưu nháp" là của D7, chưa làm nên ẩn đi
+        view.findViewById<TextView>(R.id.luuNhapTV).visibility = View.GONE
 
-        // Spinner điểm đến: lấy tên các điểm đến mẫu của A12
+        // Spinner điểm đến: tên các điểm đến trên Firestore (A12)
         val tenDiemDen = ArrayList<String>()
-        for (diem in taoDiemDenMau()) {
-            tenDiemDen.add(diem.ten)
-        }
+        val diemDenAdapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_item, tenDiemDen)
+        diemDenAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         val diemDenSP = view.findViewById<Spinner>(R.id.diemDenSP)
-        ArrayAdapter(requireContext(), android.R.layout.simple_spinner_item, tenDiemDen)
-            .also { adapter ->
-                adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-                diemDenSP.adapter = adapter
-            }
-        diemDenSP.setSelection(tenDiemDen.indexOf(DIEM_DEN_DANG_SUA))
+        diemDenSP.adapter = diemDenAdapter
+        fun doDiemDenVaoSpinner() {
+            tenDiemDen.clear()
+            tenDiemDen.addAll(vm.dsDiemDen.map { it.ten })
+            diemDenAdapter.notifyDataSetChanged()
+        }
 
         // Lịch trình
         val adapter = NgayAdapter(ngay)
@@ -131,8 +155,9 @@ class ThemSuaTourFragment : Fragment() {
             Toast.makeText(requireContext(), R.string.a14_them_anh, Toast.LENGTH_SHORT).show()
         }
 
-        // Lưu: tên không được trống, số đêm không được lớn hơn số ngày
-        view.findViewById<TextView>(R.id.luuTV).setOnClickListener {
+        // Lưu: tên không trống, số ngày từ 1, số đêm không lớn hơn số ngày, đã có điểm đến để chọn
+        luuTV.setOnClickListener {
+            if (!vm.daNap) return@setOnClickListener
             val ten = tenET.text.toString().trim()
             // toIntOrNull trả về null khi ô trống, khi đó coi như 0
             val soNgay = soNgayET.text.toString().toIntOrNull() ?: 0
@@ -146,6 +171,13 @@ class ThemSuaTourFragment : Fragment() {
                 tenTIL.error = null
             }
 
+            if (soNgay < 1) {
+                soNgayTIL.error = getString(R.string.a14_loi_so_ngay)
+                hopLe = false
+            } else {
+                soNgayTIL.error = null
+            }
+
             if (soDem > soNgay) {
                 soDemTIL.error = getString(R.string.a14_loi_so_dem)
                 hopLe = false
@@ -153,15 +185,107 @@ class ThemSuaTourFragment : Fragment() {
                 soDemTIL.error = null
             }
 
-            if (hopLe) {
-                val thongBao = getString(R.string.a14_da_luu, ten)
-                Toast.makeText(requireContext(), thongBao, Toast.LENGTH_SHORT).show()
+            val diem = vm.dsDiemDen.getOrNull(diemDenSP.selectedItemPosition)
+            if (diem == null) {
+                Toast.makeText(requireContext(), R.string.a14_chua_co_diem_den, Toast.LENGTH_LONG).show()
+                hopLe = false
+            }
+
+            if (hopLe && diem != null) {
+                // Sửa: giữ các trường A14 không có (giá, mô tả, ảnh, điểm tập trung) bằng copy từ tour gốc
+                val goc = vm.tourGoc ?: Tour()
+                val tour = goc.copy(
+                    ten = ten,
+                    maDiemDen = diem.id,
+                    tenDiemDen = diem.ten,
+                    soNgay = soNgay.toLong(),
+                    soDem = soDem.toLong(),
+                    noiBat = noiBatSW.isChecked,
+                    hienThi = hienSW.isChecked,
+                    lichTrinh = ngay.map { it.thanhNgayLichTrinh() }
+                )
+                luuTV.isEnabled = false
+                KhoQuanTriTour.luuTour(tour) { maDaLuu, loi ->
+                    if (!isAdded) return@luuTour
+                    if (maDaLuu == null) {
+                        luuTV.isEnabled = true
+                        Toast.makeText(requireContext(), getString(R.string.d_loi_ghi, loi?.localizedMessage ?: ""), Toast.LENGTH_LONG).show()
+                    } else {
+                        Toast.makeText(requireContext(), getString(R.string.a14_da_luu, ten), Toast.LENGTH_SHORT).show()
+                        requireActivity().onBackPressedDispatcher.onBackPressed()
+                    }
+                }
+            }
+        }
+
+        // Đọc dữ liệu một lần. Xoay máy thì ViewModel đã có sẵn, chỉ đổ lại vào Spinner;
+        // các ô nhập, công tắc và lựa chọn của Spinner tự giữ giá trị người dùng đang sửa.
+        if (vm.daNap) {
+            doDiemDenVaoSpinner()
+        } else {
+            luuTV.isEnabled = false
+            KhoQuanTriTour.layDiemDen { dsDiem, loiDiem ->
+                if (!isAdded) return@layDiemDen
+                if (dsDiem == null) {
+                    Toast.makeText(requireContext(), getString(R.string.d_loi_doc, loiDiem?.localizedMessage ?: ""), Toast.LENGTH_LONG).show()
+                    return@layDiemDen
+                }
+                vm.dsDiemDen = dsDiem
+                if (maTour == null) {
+                    // Tour mới: lịch trình có sẵn Ngày 1, hiện cho khách, chưa nổi bật
+                    // (layout để cả hai công tắc bật như ảnh Figma nên phải đặt lại ở đây)
+                    ngay.clear()
+                    ngay.add(NgayMau(1, getString(R.string.a14_ngay_moi)))
+                    adapter?.notifyDataSetChanged()
+                    noiBatSW.isChecked = false
+                    hienSW.isChecked = true
+                    doDiemDenVaoSpinner()
+                    vm.daNap = true
+                    luuTV.isEnabled = true
+                    return@layDiemDen
+                }
+                KhoQuanTriTour.layTour(maTour) { tour, loiTour ->
+                    if (!isAdded) return@layTour
+                    if (tour == null) {
+                        val thongBao = if (loiTour == null) getString(R.string.d_khong_con)
+                        else getString(R.string.d_loi_doc, loiTour.localizedMessage ?: "")
+                        Toast.makeText(requireContext(), thongBao, Toast.LENGTH_LONG).show()
+                        requireActivity().onBackPressedDispatcher.onBackPressed()
+                        return@layTour
+                    }
+                    vm.tourGoc = tour
+                    ngay.clear()
+                    ngay.addAll(tour.lichTrinh.sortedBy { it.ngay }.map { it.thanhNgayMau() })
+                    adapter?.notifyDataSetChanged()
+                    // Điểm đến của tour đã bị xóa thì vẫn thêm vào Spinner để không chọn nhầm
+                    if (vm.dsDiemDen.none { it.id == tour.maDiemDen }) {
+                        vm.dsDiemDen = vm.dsDiemDen + DiemDen(id = tour.maDiemDen, ten = tour.tenDiemDen)
+                    }
+                    doDiemDenVaoSpinner()
+                    tenET.setText(tour.ten)
+                    soNgayET.setText(tour.soNgay.toString())
+                    soDemET.setText(tour.soDem.toString())
+                    noiBatSW.isChecked = tour.noiBat
+                    hienSW.isChecked = tour.hienThi
+                    diemDenSP.setSelection(vm.dsDiemDen.indexOfFirst { it.id == tour.maDiemDen })
+                    vm.daNap = true
+                    luuTV.isEnabled = true
+                }
             }
         }
 
         // Quay lại: như bấm nút Back của máy (README, mục "Nút Quay lại")
         view.findViewById<ImageView>(R.id.quayLaiIV).setOnClickListener {
             requireActivity().onBackPressedDispatcher.onBackPressed()
+        }
+    }
+
+    companion object {
+        // Khóa trong arguments: mã tour đang sửa, null là thêm mới
+        const val MA_TOUR = "ma_tour"
+
+        fun newInstance(maTour: String?) = ThemSuaTourFragment().apply {
+            arguments = Bundle().apply { putString(MA_TOUR, maTour) }
         }
     }
 
