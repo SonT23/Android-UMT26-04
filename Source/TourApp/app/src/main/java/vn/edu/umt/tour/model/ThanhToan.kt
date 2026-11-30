@@ -1,7 +1,9 @@
 package vn.edu.umt.tour.model
 
+import com.google.firebase.firestore.DocumentId
+
 data class ThanhToan(
-    val id: String = "",
+    @DocumentId val id: String = "",
     val maDon: String = "",
     val soTien: Long = 0L,
     val hinhThuc: String = CHUYEN_KHOAN,

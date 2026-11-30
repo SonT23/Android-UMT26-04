@@ -1,7 +1,9 @@
 package vn.edu.umt.tour.model
 
+import com.google.firebase.firestore.DocumentId
+
 data class DotKhoiHanh(
-    val id: String = "",
+    @DocumentId val id: String = "",
     val maTour: String = "",
     val ngayDi: Long = 0L,
     val ngayVe: Long = 0L,
