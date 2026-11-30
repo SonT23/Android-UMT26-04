@@ -63,6 +63,31 @@ object KhoQuanTriDon {
             .addOnFailureListener { xong(null) }
     }
 
+    // ---------- E5: Khách hàng ----------
+
+    /** E5: Nghe danh sách người dùng có vaiTro = KHACH trong collection nguoi_dung. */
+    fun ngheDanhSachKhachHang(xong: (List<NguoiDung>?, Exception?) -> Unit): ListenerRegistration =
+        db.collection(Collections.NGUOI_DUNG)
+            .whereEqualTo("vaiTro", NguoiDung.KHACH)
+            .addSnapshotListener { ketQua, loi ->
+                if (ketQua == null) {
+                    xong(null, loi)
+                } else {
+                    val danhSach = ketQua.documents
+                        .mapNotNull { it.toObject(NguoiDung::class.java)?.copy(id = it.id) }
+                        .sortedBy { it.hoTen.lowercase() }
+                    xong(danhSach, null)
+                }
+            }
+
+    /** E5: Đổi trạng thái khóa/mở (biKhoa) của khách hàng trên Firestore. */
+    fun capNhatKhoaKhachHang(uid: String, biKhoa: Boolean, xong: (Exception?) -> Unit) {
+        db.collection(Collections.NGUOI_DUNG).document(uid)
+            .update("biKhoa", biKhoa)
+            .addOnSuccessListener { xong(null) }
+            .addOnFailureListener { loi -> xong(loi) }
+    }
+
     // ---------- E3: Xử lý đơn ----------
 
     /** Đổi trangThai của đơn từ CHO_XAC_NHAN sang DA_XAC_NHAN. */

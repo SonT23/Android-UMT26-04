@@ -50,6 +50,7 @@
         app:layout_constraintTop_toBottomOf="@+id/timKiemET">
 
         <com.google.android.material.chip.ChipGroup
+            android:id="@+id/chipGroup"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             app:singleSelection="true">
@@ -103,5 +104,21 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/soKhachTV"
         tools:listitem="@layout/item_a18_khach_hang" />
+
+    <!-- Hiện khi tìm, lọc không ra khách hàng nào -->
+    <TextView
+        android:id="@+id/khongCoKhachTV"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/space_l"
+        android:layout_marginTop="@dimen/space_l"
+        android:gravity="center"
+        android:text="@string/a18_khong_co_khach"
+        android:textAppearance="?attr/textAppearanceBodyMedium"
+        android:textColor="?attr/colorOutline"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/soKhachTV" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
