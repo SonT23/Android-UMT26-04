@@ -6,11 +6,14 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import vn.edu.umt.tour.R
+import vn.edu.umt.tour.model.DonDat
+import vn.edu.umt.tour.util.dinhDangNgay
+import vn.edu.umt.tour.util.dinhDangTien
 
-class DonAdapter(private val danhSachDon: List<DonDatTour>) :
+class DonAdapter(private val danhSachDon: List<DonDat>) :
     RecyclerView.Adapter<DonAdapter.DonViewHolder>() {
 
-    var onDonClick: ((DonDatTour) -> Unit)? = null
+    var onDonClick: ((DonDat) -> Unit)? = null
 
     class DonViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val maDonTV: TextView = itemView.findViewById(R.id.maDonTV)
@@ -29,19 +32,25 @@ class DonAdapter(private val danhSachDon: List<DonDatTour>) :
 
     override fun onBindViewHolder(holder: DonViewHolder, position: Int) {
         val don = danhSachDon[position]
-        holder.maDonTV.text = don.maDon
-        holder.trangThaiTV.text = don.trangThai
-        holder.tenKhachTV.text = "${don.tenKhachHang} · ${don.sdt}"
-        holder.tenTourTV.text = "${don.tenTour} · ${don.ngayKhoiHanh}"
-        holder.tongTienTV.text = don.tongTien
-        holder.soKhachTV.text = "${don.soKhach} khách"
+        val context = holder.itemView.context
 
-        val bgRes = when (don.trangThai) {
-            "Đã xác nhận", "Hoàn thành" -> R.drawable.bg_nhan_xanh_duong
-            "Đã hủy" -> R.drawable.bg_nhan_do
-            else -> R.drawable.bg_nhan
+        holder.maDonTV.text = don.id
+        holder.trangThaiTV.text = KhoQuanTriDon.tenTrangThaiDon(context, don.trangThai)
+        holder.trangThaiTV.setBackgroundResource(KhoQuanTriDon.nenTrangThaiDon(don.trangThai))
+
+        holder.tenKhachTV.text = if (don.soDienThoai.isNotBlank()) {
+            "${don.tenKhach} · ${don.soDienThoai}"
+        } else {
+            don.tenKhach
         }
-        holder.trangThaiTV.setBackgroundResource(bgRes)
+        holder.tenTourTV.text = if (don.ngayDi > 0L) {
+            "${don.tenTour} · ${dinhDangNgay(don.ngayDi)}"
+        } else {
+            don.tenTour
+        }
+        holder.tongTienTV.text = dinhDangTien(don.tongTien)
+        val soKhach = don.soNguoiLon + don.soTreEm
+        holder.soKhachTV.text = "$soKhach ${context.getString(R.string.e_khach)}"
 
         holder.itemView.setOnClickListener {
             onDonClick?.invoke(don)
