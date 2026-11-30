@@ -49,4 +49,16 @@
     <string name="a23_khong_tim_thay">Order %1$s not found</string>
     <string name="a17_tin_mau">Hello %1$s, TourApp confirms order %2$s, tour %3$s departing %4$s. Thank you!</string>
     <string name="a17_khong_mo_duoc">No app available for this action</string>
+    <string name="a17_tao_luc">Created at %1$s</string>
+    <string name="a17_khoi_hanh">Departure %1$s</string>
+    <string name="a17_so_nguoi">%1$d adults · %2$d children</string>
+    <string name="a17_khong_tim_thay_don">Order %1$s not found</string>
+    <string name="a17_loi_tai_don">Failed to load order: %1$s</string>
+    <string name="a17_xac_nhan_thanh_cong">Confirmed order %1$s</string>
+    <string name="a17_loi_xac_nhan">Could not confirm order: %1$s</string>
+    <string name="a17_hoi_huy_tieu_de">Cancel booking?</string>
+    <string name="a17_hoi_huy_noi_dung">Are you sure you want to cancel order %1$s? %2$d seats will be returned to the departure.</string>
+    <string name="a17_nut_khong">No</string>
+    <string name="a17_huy_thanh_cong">Cancelled order %1$s</string>
+    <string name="a17_loi_huy">Could not cancel order: %1$s</string>
 </resources>
