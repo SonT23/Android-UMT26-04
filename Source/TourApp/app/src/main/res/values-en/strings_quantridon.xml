@@ -61,4 +61,7 @@
     <string name="a17_nut_khong">No</string>
     <string name="a17_huy_thanh_cong">Cancelled order %1$s</string>
     <string name="a17_loi_huy">Could not cancel order: %1$s</string>
+    <string name="a17_so_tien_khong_hop_le">Enter an amount greater than 0</string>
+    <string name="a17_thanh_toan_thanh_cong">Recorded payment of %1$s</string>
+    <string name="a17_loi_thanh_toan">Could not record payment: %1$s</string>
 </resources>

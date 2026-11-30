@@ -1,19 +1,27 @@
 package vn.edu.umt.tour.ui.quantri.don
 
 import android.content.Context
+import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.ListenerRegistration
 import vn.edu.umt.tour.R
 import vn.edu.umt.tour.data.Collections
 import vn.edu.umt.tour.model.DonDat
 import vn.edu.umt.tour.model.NguoiDung
+import vn.edu.umt.tour.model.ThanhToan
 
 /**
- * Module E đọc, ghi Firestore cho đơn đặt tour theo Docs/Firestore.md.
+ * Module E đọc, ghi Firestore cho đơn đặt tour (E2, E3, E4) theo Docs/Firestore.md.
  */
 object KhoQuanTriDon {
 
+    /** UID quản trị cố định để test khi chưa ghép đăng nhập (Firebase Auth). */
+    const val UID_QUAN_TRI_MAC_DINH = "admin_test"
+
     private val db: FirebaseFirestore get() = FirebaseFirestore.getInstance()
+
+    val uidQuanTriHienTai: String
+        get() = FirebaseAuth.getInstance().currentUser?.uid ?: UID_QUAN_TRI_MAC_DINH
 
     // ---------- Đọc dữ liệu ----------
 
@@ -114,10 +122,75 @@ object KhoQuanTriDon {
             .addOnFailureListener { loi -> xong(loi) }
     }
 
+    // ---------- E4: Ghi nhận thanh toán ----------
+
+    /**
+     * Thêm document vào collection thanh_toan (id tự sinh) và cộng soTien vào daThanhToan của đơn
+     * trong cùng một transaction.
+     */
+    fun ghiNhanThanhToan(
+        maDon: String,
+        soTien: Long,
+        hinhThuc: String = ThanhToan.CHUYEN_KHOAN,
+        ghiChu: String = "",
+        ghiNhanBoi: String = uidQuanTriHienTai,
+        xong: (Exception?) -> Unit
+    ) {
+        if (soTien <= 0L) {
+            xong(IllegalArgumentException("Số tiền phải lớn hơn 0"))
+            return
+        }
+        val donRef = db.collection(Collections.DON_DAT).document(maDon)
+        val thanhToanRef = db.collection(Collections.THANH_TOAN).document()
+        val lucGhiNhan = System.currentTimeMillis()
+
+        db.runTransaction { giaoDich ->
+            val donSnap = giaoDich.get(donRef)
+            if (!donSnap.exists()) {
+                throw IllegalStateException("Không tìm thấy đơn $maDon")
+            }
+            val trangThai = donSnap.getString("trangThai") ?: DonDat.CHO_XAC_NHAN
+            if (trangThai == DonDat.DA_HUY) {
+                throw IllegalStateException("Không thể ghi nhận thanh toán cho đơn đã hủy")
+            }
+            val daThanhToanHienTai = donSnap.getLong("daThanhToan") ?: 0L
+            val daThanhToanMoi = tinhDaThanhToanMoi(daThanhToanHienTai, soTien)
+
+            val duLieuThanhToan = mapOf(
+                "maDon" to maDon,
+                "soTien" to soTien,
+                "hinhThuc" to hinhThuc,
+                "ghiChu" to ghiChu,
+                "ghiNhanLuc" to lucGhiNhan,
+                "ghiNhanBoi" to ghiNhanBoi
+            )
+            giaoDich.set(thanhToanRef, duLieuThanhToan)
+            giaoDich.update(donRef, "daThanhToan", daThanhToanMoi)
+        }
+            .addOnSuccessListener { xong(null) }
+            .addOnFailureListener { loi -> xong(loi) }
+    }
+
+    // ---------- Hàm tính toán & định dạng dùng chung ----------
+
     /** Trả lại chỗ cho đợt khởi hành, không để daDat âm. */
     fun tinhDaDatSauKhiHuy(daDatHienTai: Long, soNguoiLon: Long, soTreEm: Long): Long {
         val soNguoi = (soNguoiLon + soTreEm).coerceAtLeast(0L)
         return (daDatHienTai - soNguoi).coerceAtLeast(0L)
+    }
+
+    /** Cộng thêm tiền vào daThanhToan hiện tại. */
+    fun tinhDaThanhToanMoi(daThanhToanHienTai: Long, soTienThem: Long): Long =
+        daThanhToanHienTai + soTienThem
+
+    /**
+     * Đọc chuỗi số tiền người dùng nhập (cho phép có dấu chấm/phẩy/khoảng trắng).
+     * Trả về Long > 0 nếu hợp lệ, ngược lại trả null.
+     */
+    fun kiemTraSoTienThanhToan(chuoi: String): Long? {
+        val sach = chuoi.trim().replace(".", "").replace(",", "").replace(" ", "")
+        val so = sach.toLongOrNull() ?: return null
+        return if (so > 0L) so else null
     }
 
     fun tenTrangThaiDon(context: Context, trangThai: String): String = when (trangThai) {
