@@ -7,8 +7,32 @@ import com.google.firebase.firestore.ListenerRegistration
 import vn.edu.umt.tour.R
 import vn.edu.umt.tour.data.Collections
 import vn.edu.umt.tour.model.DonDat
+import vn.edu.umt.tour.model.DotKhoiHanh
 import vn.edu.umt.tour.model.NguoiDung
 import vn.edu.umt.tour.model.ThanhToan
+import java.util.Calendar
+import java.util.TimeZone
+
+data class DoanhThuThang(
+    val thang: Int,
+    val nam: Int,
+    val doanhThu: Long
+)
+
+data class TourBanChay(
+    val maTour: String,
+    val tenTour: String,
+    val soDon: Int,
+    val doanhThu: Long
+)
+
+data class ThongKeTongQuan(
+    val soChoXacNhan: Int,
+    val soDaXacNhan: Int,
+    val doanhThuThangNay: Long,
+    val doanhThuTheoThang: List<DoanhThuThang>,
+    val tourBanChay: List<TourBanChay>
+)
 
 /**
  * Module E đọc, ghi Firestore cho đơn đặt tour (E2, E3, E4) theo Docs/Firestore.md.
@@ -86,6 +110,93 @@ object KhoQuanTriDon {
             .update("biKhoa", biKhoa)
             .addOnSuccessListener { xong(null) }
             .addOnFailureListener { loi -> xong(loi) }
+    }
+
+    // ---------- E1: Tổng quan & biểu đồ ----------
+
+    /** E1: Nghe toàn bộ đợt khởi hành để đếm đợt khởi hành 7 ngày tới. */
+    fun ngheDotKhoiHanh(xong: (List<DotKhoiHanh>?, Exception?) -> Unit): ListenerRegistration =
+        db.collection(Collections.DOT_KHOI_HANH).addSnapshotListener { ketQua, loi ->
+            if (ketQua == null) {
+                xong(null, loi)
+            } else {
+                val danhSach = ketQua.documents
+                    .mapNotNull { it.toObject(DotKhoiHanh::class.java)?.copy(id = it.id) }
+                xong(danhSach, null)
+            }
+        }
+
+    /** Tính các chỉ số tổng quan, doanh thu 6 tháng gần nhất và top tour bán chạy từ don_dat. */
+    fun tinhThongKeTongQuan(
+        danhSachDon: List<DonDat>,
+        hienTaiMs: Long = System.currentTimeMillis(),
+        soThang: Int = 6
+    ): ThongKeTongQuan {
+        val muiGio = TimeZone.getTimeZone("Asia/Ho_Chi_Minh")
+        val lichHienTai = Calendar.getInstance(muiGio).apply { timeInMillis = hienTaiMs }
+
+        // Tạo danh sách các tháng (cũ -> mới) kết thúc ở tháng hiện tại
+        val cacThang = mutableListOf<Pair<Int, Int>>()
+        for (i in (soThang - 1) downTo 0) {
+            val c = (lichHienTai.clone() as Calendar).apply { add(Calendar.MONTH, -i) }
+            cacThang.add((c.get(Calendar.MONTH) + 1) to c.get(Calendar.YEAR))
+        }
+
+        val tongTheoThang = mutableMapOf<Pair<Int, Int>, Long>()
+        var soChoXacNhan = 0
+        var soDaXacNhan = 0
+
+        for (don in danhSachDon) {
+            when (don.trangThai) {
+                DonDat.CHO_XAC_NHAN -> soChoXacNhan++
+                DonDat.DA_XAC_NHAN -> soDaXacNhan++
+            }
+            val tinhDoanhThu = don.trangThai == DonDat.DA_XAC_NHAN || don.trangThai == DonDat.HOAN_THANH
+            if (tinhDoanhThu && don.datLuc > 0L) {
+                val c = Calendar.getInstance(muiGio).apply { timeInMillis = don.datLuc }
+                val khoa = (c.get(Calendar.MONTH) + 1) to c.get(Calendar.YEAR)
+                tongTheoThang[khoa] = (tongTheoThang[khoa] ?: 0L) + don.tongTien
+            }
+        }
+
+        val doanhThuTheoThang = cacThang.map { (thang, nam) ->
+            DoanhThuThang(thang = thang, nam = nam, doanhThu = tongTheoThang[thang to nam] ?: 0L)
+        }
+        val doanhThuThangNay = doanhThuTheoThang.lastOrNull()?.doanhThu ?: 0L
+
+        val tourBanChay = danhSachDon
+            .filter { it.trangThai != DonDat.DA_HUY }
+            .groupBy { it.maTour.ifBlank { it.tenTour } }
+            .map { (ma, ds) ->
+                TourBanChay(
+                    maTour = ma,
+                    tenTour = ds.first().tenTour.ifBlank { ma },
+                    soDon = ds.size,
+                    doanhThu = ds.sumOf { it.tongTien }
+                )
+            }
+            .sortedWith(compareByDescending<TourBanChay> { it.soDon }.thenByDescending { it.doanhThu })
+            .take(5)
+
+        return ThongKeTongQuan(
+            soChoXacNhan = soChoXacNhan,
+            soDaXacNhan = soDaXacNhan,
+            doanhThuThangNay = doanhThuThangNay,
+            doanhThuTheoThang = doanhThuTheoThang,
+            tourBanChay = tourBanChay
+        )
+    }
+
+    /** Đếm số đợt khởi hành đang mở có ngayDi trong 7 ngày tới. */
+    fun demDotKhoiHanh7NgayToi(
+        danhSachDot: List<DotKhoiHanh>,
+        hienTaiMs: Long = System.currentTimeMillis()
+    ): Int {
+        val bayNgayMs = 7L * 24L * 60L * 60L * 1000L
+        val hanCuoi = hienTaiMs + bayNgayMs
+        return danhSachDot.count { dot ->
+            dot.trangThai == DotKhoiHanh.MO && dot.ngayDi in hienTaiMs..hanCuoi
+        }
     }
 
     // ---------- E3: Xử lý đơn ----------

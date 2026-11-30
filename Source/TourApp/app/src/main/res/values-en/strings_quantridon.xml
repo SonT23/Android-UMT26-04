@@ -72,4 +72,7 @@
     <string name="a18_da_khoa_khach">Locked account %1$s</string>
     <string name="a18_da_mo_khoa_khach">Unlocked account %1$s</string>
     <string name="a18_loi_cap_nhat_khoa">Could not update lock status: %1$s</string>
+    <string name="a11_nhan_thang">M%1$d</string>
+    <string name="a11_chua_co_du_lieu">No booking data yet</string>
+    <string name="a11_loi_tai_du_lieu">Failed to load dashboard data: %1$s</string>
 </resources>
