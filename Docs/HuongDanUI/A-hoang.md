@@ -120,9 +120,9 @@ Các commit tiếp theo: `[+] Layout A07 Đăng ký`, `[+] Layout A00 Khởi đ�
 | `KhachActivity` | 5 tab A01, A02, A21, A08, A10 (`menu_khach_tab.xml`). |
 | `QuanTriActivity` | 5 tab A11, A13, A16, A18, A10 (`menu_quan_tri_tab.xml`). |
 
-- Đăng nhập tạm khi chưa nối Firebase: email có chữ `admin` vào `QuanTriActivity`, còn lại vào `KhachActivity`. Đăng nhập xong gọi `finish()` để Back không quay lại A06.
+- Chọn **Xem tour không cần đăng nhập** ở A06 để thử các tab khách. A3 sẽ xác thực Firebase và dùng vai trò từ Firestore để đưa tài khoản vào phần khách hoặc quản trị.
 - `MainActivity` (danh sách Xem thử) vẫn là biểu tượng thứ hai trên máy, tên `@string/ten_xem_thu`.
 
 ## Việc làm sau
 
-Đăng nhập, đăng ký thật bằng Firebase Authentication, chụp ảnh đại diện, mã OTP, mở khóa vân tay.
+Đăng nhập và đăng ký bằng Firebase Authentication, chụp ảnh đại diện, gửi email đặt lại mật khẩu và mở khóa vân tay.

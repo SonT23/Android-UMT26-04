@@ -31,6 +31,7 @@
     <string name="a06_chua_co_tai_khoan">Chưa có tài khoản?</string>
     <string name="a06_dang_ky">Đăng ký</string>
     <string name="a06_xem_tour">Xem tour không cần đăng nhập</string>
+    <string name="a06_thu_khung_khach">Chọn Xem tour không cần đăng nhập để vào phần khách.</string>
 
     <!-- A07 Đăng ký -->
     <string name="a07_quay_lai">Quay lại</string>
