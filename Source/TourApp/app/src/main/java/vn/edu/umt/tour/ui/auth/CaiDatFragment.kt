@@ -68,14 +68,9 @@ class CaiDatFragment : Fragment() {
             .setTitle(R.string.a19_chon_ngon_ngu)
             .setSingleChoiceItems(tenNgonNgu, dangDung) { hopThoai, viTri ->
                 hopThoai.dismiss()
-                if (viTri != dangDung) {
-                    // Đổi ngôn ngữ cho cả app, các Activity tự tạo lại để hiện chữ mới.
-                    // AppCompat tự lưu lựa chọn: Android 13 trở lên do hệ thống lưu,
-                    // Android 12 trở xuống nhờ AppLocalesMetadataHolderService khai báo trong Manifest.
-                    AppCompatDelegate.setApplicationLocales(
-                        LocaleListCompat.forLanguageTags(maNgonNgu[viTri])
-                    )
-                }
+                val ngonNgu = maNgonNgu[viTri]
+                CaiDatLuu.luuNgonNgu(requireContext(), ngonNgu)
+                AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(ngonNgu))
             }
             .setNegativeButton(R.string.a19_huy, null)
             .show()
