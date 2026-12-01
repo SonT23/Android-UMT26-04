@@ -1,7 +1,9 @@
 package vn.edu.umt.tour.model
 
+import com.google.firebase.firestore.DocumentId
+
 data class DonDat(
-    val id: String = "",
+    @DocumentId val id: String = "",
     val maKhach: String = "",
     val tenKhach: String = "",
     val soDienThoai: String = "",

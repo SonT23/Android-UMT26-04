@@ -1,5 +1,7 @@
 package vn.edu.umt.tour.model
 
+import com.google.firebase.firestore.DocumentId
+
 data class DiemTapTrung(
     val ten: String = "",
     val viDo: Double = 0.0,
@@ -21,7 +23,7 @@ data class NgayLichTrinh(
 )
 
 data class Tour(
-    val id: String = "",
+    @DocumentId val id: String = "",
     val ten: String = "",
     val maDiemDen: String = "",
     val tenDiemDen: String = "",
