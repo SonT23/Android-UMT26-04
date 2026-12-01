@@ -146,9 +146,40 @@ class XuLyDonFragment : Fragment() {
             moApp(intent)
         }
 
+        // E4 Ghi nhận thanh toán: kiểm tra số tiền > 0, thêm vào thanh_toan, cộng daThanhToan của đơn
+        val soTienET = view.findViewById<EditText>(R.id.soTienET)
         view.findViewById<MaterialButton>(R.id.btnGhiNhanThanhToan).setOnClickListener {
-            val soTien = view.findViewById<EditText>(R.id.soTienET).text.toString()
-            Toast.makeText(requireContext(), "Ghi nhận thanh toán: ${soTien}đ", Toast.LENGTH_SHORT).show()
+            val don = donHienTai ?: return@setOnClickListener
+            if (dangXuLy) return@setOnClickListener
+            val soTien = KhoQuanTriDon.kiemTraSoTienThanhToan(soTienET.text.toString())
+            if (soTien == null) {
+                soTienET.error = getString(R.string.a17_so_tien_khong_hop_le)
+                soTienET.requestFocus()
+                return@setOnClickListener
+            }
+            soTienET.error = null
+            datDangXuLy(view, true)
+            KhoQuanTriDon.ghiNhanThanhToan(
+                maDon = don.id,
+                soTien = soTien
+            ) { loi ->
+                if (!isAdded) return@ghiNhanThanhToan
+                datDangXuLy(view, false)
+                if (loi == null) {
+                    soTienET.text.clear()
+                    Toast.makeText(
+                        requireContext(),
+                        getString(R.string.a17_thanh_toan_thanh_cong, dinhDangTien(soTien)),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                } else {
+                    Toast.makeText(
+                        requireContext(),
+                        getString(R.string.a17_loi_thanh_toan, loi.localizedMessage ?: ""),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            }
         }
     }
 
@@ -211,9 +242,12 @@ class XuLyDonFragment : Fragment() {
         val nutLayout = view.findViewById<View>(R.id.nutLayout)
         val btnXacNhan = view.findViewById<MaterialButton>(R.id.btnXacNhan)
         val btnHuy = view.findViewById<MaterialButton>(R.id.btnHuy)
+        val soTienET = view.findViewById<EditText>(R.id.soTienET)
+        val btnGhiNhanThanhToan = view.findViewById<MaterialButton>(R.id.btnGhiNhanThanhToan)
 
         val coTheXacNhan = don.trangThai == DonDat.CHO_XAC_NHAN
         val coTheHuy = don.trangThai == DonDat.CHO_XAC_NHAN || don.trangThai == DonDat.DA_XAC_NHAN
+        val coTheThanhToan = don.trangThai != DonDat.DA_HUY
 
         nutLayout.visibility = if (coTheXacNhan || coTheHuy) View.VISIBLE else View.GONE
         btnXacNhan.visibility = if (coTheXacNhan) View.VISIBLE else View.GONE
@@ -221,6 +255,8 @@ class XuLyDonFragment : Fragment() {
 
         btnXacNhan.isEnabled = coTheXacNhan && !dangXuLy
         btnHuy.isEnabled = coTheHuy && !dangXuLy
+        soTienET.isEnabled = coTheThanhToan && !dangXuLy
+        btnGhiNhanThanhToan.isEnabled = coTheThanhToan && !dangXuLy
     }
 
     // Mở app khác; máy không có app phù hợp (máy tính bảng không gọi được) thì báo thay vì văng
