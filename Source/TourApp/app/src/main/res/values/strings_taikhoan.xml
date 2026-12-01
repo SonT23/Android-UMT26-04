@@ -31,7 +31,14 @@
     <string name="a06_chua_co_tai_khoan">Chưa có tài khoản?</string>
     <string name="a06_dang_ky">Đăng ký</string>
     <string name="a06_xem_tour">Xem tour không cần đăng nhập</string>
-    <string name="a06_thu_khung_khach">Chọn Xem tour không cần đăng nhập để vào phần khách.</string>
+    <string name="a06_dang_gui">Đang đăng nhập…</string>
+    <string name="a06_nhap_mat_khau">Nhập mật khẩu</string>
+    <string name="a06_sai_thong_tin">Email hoặc mật khẩu không đúng.</string>
+    <string name="a06_loi_dang_nhap">Chưa đăng nhập được. Hãy kiểm tra kết nối và thử lại.</string>
+    <string name="a06_thieu_ho_so">Tài khoản chưa có hồ sơ. Hãy hoàn tất đăng ký.</string>
+    <string name="a06_tai_khoan_bi_khoa">Tài khoản đã bị khóa.</string>
+    <string name="a06_loi_doc_ho_so">Chưa kiểm tra được hồ sơ. Hãy kiểm tra kết nối và thử lại.</string>
+    <string name="a06_dung_launcher_chinh">Mở ứng dụng Đặt Tour để đăng nhập.</string>
 
     <!-- A07 Đăng ký -->
     <string name="a07_quay_lai">Quay lại</string>

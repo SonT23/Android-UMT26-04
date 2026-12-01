@@ -32,7 +32,14 @@
     <string name="a06_dang_ky">Sign up</string>
     <string name="a06_xem_tour">Browse tours without signing in</string>
 
-    <string name="a06_thu_khung_khach">Select Browse without signing in to open the guest area.</string>
+    <string name="a06_dang_gui">Signing in…</string>
+    <string name="a06_nhap_mat_khau">Enter your password</string>
+    <string name="a06_sai_thong_tin">Incorrect email or password.</string>
+    <string name="a06_loi_dang_nhap">Could not sign in. Check your connection and try again.</string>
+    <string name="a06_thieu_ho_so">Your profile is missing. Complete registration first.</string>
+    <string name="a06_tai_khoan_bi_khoa">Your account is locked.</string>
+    <string name="a06_loi_doc_ho_so">Could not check your profile. Check your connection and try again.</string>
+    <string name="a06_dung_launcher_chinh">Open the Book Tours app to sign in.</string>
 
     <!-- A07 Sign up -->
     <string name="a07_quay_lai">Back</string>
