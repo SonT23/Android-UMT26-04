@@ -88,4 +88,16 @@
     <string name="a22_ngay_3">Ngày 3</string>
     <string name="a22_vi_tri_cua_toi">Vị trí của tôi</string>
     <string name="a22_chi_duong">Chỉ đường bằng Google Maps</string>
+
+    <!-- Đọc Firestore (KhoTour.kt): thẻ tour ở A01, A02 và chữ của A03 -->
+    <string name="the_mo_ta">%1$s · %2$d ngày %3$d đêm</string>
+    <string name="the_gia_tu">Từ %1$s</string>
+    <string name="the_chua_co_lich">Chưa có lịch</string>
+    <string name="khampha_dang_tai">Đang tải…</string>
+    <string name="khampha_loi_tai">Không tải được dữ liệu tour. Kiểm tra mạng rồi thử lại.</string>
+    <string name="a03_khong_con_tour">Tour này hiện không còn mở bán.</string>
+    <string name="a03_ngay_so">Ngày %1$d</string>
+    <string name="a03_ngay_dot">%1$s đến %2$s</string>
+    <string name="a03_gia_dot">Người lớn %1$s, trẻ em %2$s</string>
+    <string name="a03_chua_co_dot">Chưa có đợt khởi hành sắp tới.</string>
 </resources>

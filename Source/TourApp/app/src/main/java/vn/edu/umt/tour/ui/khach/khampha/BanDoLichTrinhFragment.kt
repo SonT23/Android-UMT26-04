@@ -38,9 +38,13 @@ class BanDoLichTrinhFragment : Fragment() {
         diemDungRV = view.findViewById(R.id.diemDungRV)
         diemDungRV.layoutManager = LinearLayoutManager(requireContext())
 
-        // Tên tour lấy theo mã A03 gửi sang; lịch trình vẫn là dữ liệu mẫu chung
+        // Tên tour đọc từ Firestore theo mã A03 gửi sang; lịch trình vẫn là dữ liệu mẫu chung (B8 làm sau)
         val maTour = requireArguments().getString(MA_TOUR)!!
-        view.findViewById<TextView>(R.id.tenTourTV).text = timTourMau(maTour).ten
+        val tenTourTV = view.findViewById<TextView>(R.id.tenTourTV)
+        KhoTour.layChiTiet(maTour) { tour, _, _ ->
+            if (daDong() || tour == null) return@layChiTiet
+            tenTourTV.text = tour.ten
+        }
         view.findViewById<ImageView>(R.id.quayLaiIV).setOnClickListener { quayLai() }
 
         // Mỗi chip ứng với một phần tử trong danh sách banDo: 0 = Tất cả, 1..3 = Ngày 1..3

@@ -67,14 +67,16 @@ fun locTour(tatCa: List<TourMau>, tuKhoa: String, boLoc: BoLoc): ArrayList<TourM
         if (boLoc.diemDen != "" && tour.diemDen != boLoc.diemDen) continue
         if (boLoc.giaTu > 0 && tour.giaTu < boLoc.giaTu) continue
         if (boLoc.giaDen > 0 && tour.giaTu > boLoc.giaDen) continue
-        if (boLoc.thang != 0 && layThang(tour.ngayDi) != boLoc.thang) continue
+        // Tour chưa có lịch (ngayDi = 0) không thuộc tháng nào
+        if (boLoc.thang != 0 && (tour.ngayDi == 0L || layThang(tour.ngayDi) != boLoc.thang)) continue
         if (!dungSoNgay(tour.soNgay, boLoc.soNgay)) continue
         ketQua.add(tour)
     }
     when (boLoc.sapXep) {
         BoLoc.GIA_TANG -> ketQua.sortBy { it.giaTu }
         BoLoc.GIA_GIAM -> ketQua.sortByDescending { it.giaTu }
-        BoLoc.NGAY_GAN_NHAT -> ketQua.sortBy { it.ngayDi }
+        // Tour chưa có lịch xếp cuối
+        BoLoc.NGAY_GAN_NHAT -> ketQua.sortBy { if (it.ngayDi == 0L) Long.MAX_VALUE else it.ngayDi }
     }
     return ketQua
 }

@@ -21,7 +21,7 @@ import vn.edu.umt.tour.R
 // Nhận bộ lọc A02 đang dùng qua newInstance, bấm "Xem N tour" thì gửi bộ lọc mới về A02.
 class BoLocFragment : Fragment() {
 
-    private val tatCa = taoTatCaTourMau()
+    private val tatCa = ArrayList<TourMau>()
     private var tuKhoa = ""
     private lateinit var diemDen: ArrayList<String>
 
@@ -52,9 +52,12 @@ class BoLocFragment : Fragment() {
         sapXepCG = view.findViewById(R.id.sapXepCG)
         xemBtn = view.findViewById(R.id.xemBtn)
 
-        // Spinner điểm đến: dòng đầu là "Tất cả điểm đến", sau đó là các điểm đến mẫu
+        // Dùng lại danh sách tour A02 vừa đọc từ Firestore để đếm "Xem N tour" ngay, không phải chờ
+        tatCa.addAll(KhoTour.daTai)
+
+        // Spinner điểm đến: dòng đầu là "Tất cả điểm đến", sau đó là các điểm đến đang có tour
         diemDen = arrayListOf(getString(R.string.a02_tat_ca_diem_den))
-        diemDen.addAll(taoDiemDenMau())
+        themDiemDen()
         val adapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_item, diemDen)
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         diemDenSP.adapter = adapter
@@ -83,6 +86,19 @@ class BoLocFragment : Fragment() {
         sapXepCG.setOnCheckedStateChangeListener { _, _ -> demTour() }
         demTour()
 
+        // Mở thẳng từ danh sách Xem thử thì A02 chưa đọc tour lần nào: tự đọc, rồi điền điểm đến và đếm lại
+        if (tatCa.isEmpty()) {
+            KhoTour.layTourDangBan(requireContext()) { ketQua, _ ->
+                if (daDong() || ketQua == null) return@layTourDangBan
+                tatCa.addAll(ketQua)
+                themDiemDen()
+                adapter.notifyDataSetChanged()
+                val viTri = diemDen.indexOf(dangDung.diemDen)
+                if (viTri > 0) diemDenSP.setSelection(viTri)
+                demTour()
+            }
+        }
+
         // Xóa lọc: đưa mọi mục về mặc định
         view.findViewById<Button>(R.id.xoaLocBtn).setOnClickListener {
             hienBoLoc(BoLoc())
@@ -101,6 +117,15 @@ class BoLocFragment : Fragment() {
 
         // Nút X: đóng bảng, giữ nguyên bộ lọc cũ
         view.findViewById<ImageView>(R.id.dongIV).setOnClickListener { quayLai() }
+    }
+
+    // Thêm tên điểm đến của các tour vào Spinner, mỗi tên một lần
+    private fun themDiemDen() {
+        for (tour in tatCa) {
+            if (!diemDen.contains(tour.diemDen)) {
+                diemDen.add(tour.diemDen)
+            }
+        }
     }
 
     // Đặt các ô, các chip theo một bộ lọc

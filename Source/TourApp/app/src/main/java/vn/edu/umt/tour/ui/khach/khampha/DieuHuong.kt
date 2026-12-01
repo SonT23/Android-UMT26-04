@@ -17,3 +17,9 @@ fun Fragment.moManHinhCon(manHinh: Fragment) {
 fun Fragment.quayLai() {
     requireActivity().onBackPressedDispatcher.onBackPressed()
 }
+
+// Màn hình đã đóng chưa (view của Fragment đã bị hủy). Kết quả đọc Firestore về chậm,
+// lúc đó người dùng có thể đã rời màn hình, nên kiểm tra trước khi vẽ: if (daDong()) return@...
+fun Fragment.daDong(): Boolean {
+    return view == null
+}

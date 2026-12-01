@@ -15,6 +15,7 @@ import android.widget.AutoCompleteTextView
 import android.widget.HorizontalScrollView
 import android.widget.ImageView
 import android.widget.TextView
+import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.setFragmentResultListener
 import androidx.lifecycle.lifecycleScope
@@ -30,11 +31,12 @@ import vn.edu.umt.tour.data.local.LichSuTimDao
 
 // A02 Tìm tour (B2): gõ để tìm theo tên tour, điểm đến; lọc và sắp xếp qua bảng Bộ lọc.
 // B4: gợi ý khi gõ (AutoCompleteTextView) và lịch sử tìm lưu trong Room (bảng lich_su_tim).
-// Hiện tìm trên dữ liệu mẫu; tuần 9 đổi taoTatCaTourMau() thành đọc Firestore, phần lọc giữ nguyên.
+// Tour đọc từ Firestore (KhoTour.kt), rồi lọc, sắp xếp ngay trên máy (BoLoc.kt).
 class TimTourFragment : Fragment() {
 
     // Hai danh sách và bộ lọc nằm trong Fragment nên còn nguyên khi mở Bộ lọc hay A03 rồi quay lại
-    private val tatCa = taoTatCaTourMau()        // mọi tour
+    private val tatCa = ArrayList<TourMau>()     // mọi tour đọc được từ Firestore
+    private var daTai = false                    // đã đọc xong lần nào chưa (chưa thì hiện "Đang tải…")
     private val tours = ArrayList<TourMau>()     // các tour đang hiện sau khi lọc
     private var boLoc = BoLoc()
 
@@ -97,12 +99,30 @@ class TimTourFragment : Fragment() {
         adapter.onTourClick = { tour ->
             moManHinhCon(ChiTietTourFragment.newInstance(tour.ma))
         }
-        // B5: tô tim theo dữ liệu đã lưu trong Room, bấm tim thì lưu hoặc xóa trong Room
+        // Đọc tour từ Firestore. Mỗi lần mở màn hình (kể cả quay về từ Bộ lọc, A03 hay xoay máy)
+        // đều đọc lại để số chỗ còn là mới nhất.
         val dao = AppDatabase.layDatabase(requireContext()).yeuThichDao()
-        viewLifecycleOwner.lifecycleScope.launch {
-            danhDauYeuThich(dao, tatCa)
-            adapter.notifyDataSetChanged()
+        KhoTour.layTourDangBan(requireContext()) { ketQua, _ ->
+            if (daDong()) return@layTourDangBan
+            if (ketQua == null) {
+                // Lỗi mạng: báo lỗi, vẫn hiện danh sách cũ nếu đã đọc được trước đó
+                Toast.makeText(requireContext(), R.string.khampha_loi_tai, Toast.LENGTH_LONG).show()
+                daTai = true
+                locLai()
+                return@layTourDangBan
+            }
+            tatCa.clear()
+            tatCa.addAll(ketQua)
+            daTai = true
+            viewLifecycleOwner.lifecycleScope.launch {
+                // B5: tô tim theo dữ liệu đã lưu trong Room
+                danhDauYeuThich(dao, tatCa)
+                locLai()
+                // Thêm tên tour, tên điểm đến vừa đọc vào danh sách gợi ý
+                napLichSu()
+            }
         }
+        // B5: bấm tim thì lưu hoặc xóa trong Room
         adapter.onYeuThichClick = { viTri ->
             val tour = tours[viTri]
             tour.yeuThich = !tour.yeuThich
@@ -199,7 +219,9 @@ class TimTourFragment : Fragment() {
             // Gợi ý: lịch sử trước, rồi tên điểm đến, tên tour; bỏ dòng trùng
             val goiY = ArrayList<String>()
             goiY.addAll(lichSu)
-            goiY.addAll(taoDiemDenMau())
+            for (tour in tatCa) {
+                goiY.add(tour.diemDen)
+            }
             for (tour in tatCa) {
                 goiY.add(tour.ten)
             }
@@ -241,8 +263,12 @@ class TimTourFragment : Fragment() {
         tours.addAll(locTour(tatCa, timET.text.toString(), boLoc))
         adapter.notifyDataSetChanged()
 
-        soKetQuaTV.text = getString(R.string.a02_so_tour, tours.size)
-        khongCoTV.visibility = if (tours.isEmpty()) View.VISIBLE else View.GONE
+        if (daTai) {
+            soKetQuaTV.text = getString(R.string.a02_so_tour, tours.size)
+        } else {
+            soKetQuaTV.text = getString(R.string.khampha_dang_tai)
+        }
+        khongCoTV.visibility = if (daTai && tours.isEmpty()) View.VISIBLE else View.GONE
 
         val soMuc = boLoc.soMucDangLoc()
         boLocChip.text = if (soMuc > 0) getString(R.string.a02_bo_loc_so, soMuc) else getString(R.string.a02_bo_loc)
