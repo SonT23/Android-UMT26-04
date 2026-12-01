@@ -53,6 +53,9 @@
     <string name="a07_loi_nhap_lai">Mật khẩu nhập lại không khớp</string>
     <string name="a07_loi_dong_y">Bạn cần đồng ý với điều khoản sử dụng</string>
     <string name="a07_thanh_cong">Đăng ký thành công. Mời bạn đăng nhập.</string>
+    <string name="a07_dang_gui">Đang tạo tài khoản…</string>
+    <string name="a07_email_da_dung">Email này đã được dùng. Hãy đăng nhập hoặc đặt lại mật khẩu.</string>
+    <string name="a07_loi_dang_ky">Chưa tạo được tài khoản. Hãy kiểm tra kết nối và thử lại.</string>
 
     <!-- A10 Tài khoản -->
     <string name="a10_tieu_de">Tài khoản</string>

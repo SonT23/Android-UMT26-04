@@ -9,19 +9,27 @@ import android.widget.CheckBox
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.OnBackPressedCallback
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.material.textfield.TextInputLayout
+import kotlinx.coroutines.launch
 import vn.edu.umt.tour.R
+import vn.edu.umt.tour.model.NguoiDung
+import vn.edu.umt.tour.ui.khung.AuthActivity
 import vn.edu.umt.tour.util.laEmailHopLe
 import vn.edu.umt.tour.util.laMatKhauHopLe
 import vn.edu.umt.tour.util.laSoDienThoaiHopLe
 
 // A07 Đăng ký: họ tên, email, số điện thoại, mật khẩu, nhập lại mật khẩu, đồng ý điều khoản.
 // Bấm Đăng ký thì kiểm tra từng ô, sai ô nào báo lỗi ngay dưới ô đó.
-// Chưa nối Firebase nên hợp lệ hết thì chỉ báo thành công rồi quay về A06 Đăng nhập.
 class DangKyFragment : Fragment() {
 
+    private val dangKy: DangKyViewModel by viewModels()
     private lateinit var hoTenTIL: TextInputLayout
     private lateinit var emailTIL: TextInputLayout
     private lateinit var soDienThoaiTIL: TextInputLayout
@@ -55,10 +63,54 @@ class DangKyFragment : Fragment() {
             dongYLoiTV.visibility = View.GONE
         }
 
-        view.findViewById<Button>(R.id.dangKyBtn).setOnClickListener {
-            if (hopLe()) {
-                Toast.makeText(requireContext(), R.string.a07_thanh_cong, Toast.LENGTH_SHORT).show()
+        val dangKyBtn = view.findViewById<Button>(R.id.dangKyBtn)
+        val giuFormKhiDangGui = object : OnBackPressedCallback(false) {
+            override fun handleOnBackPressed() = Unit
+        }
+        requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, giuFormKhiDangGui)
+
+        dangKyBtn.setOnClickListener {
+            if (!hopLe()) return@setOnClickListener
+            if (activity !is AuthActivity) {
                 quayVeDangNhap()
+                return@setOnClickListener
+            }
+            dangKyBtn.isEnabled = false
+            giuFormKhiDangGui.isEnabled = true
+            dangKy.taoTaiKhoan(
+                NguoiDung(
+                    hoTen = chuTrong(hoTenTIL).trim(),
+                    email = chuTrong(emailTIL).trim(),
+                    soDienThoai = chuTrong(soDienThoaiTIL).replace(" ", ""),
+                    taoLuc = System.currentTimeMillis()
+                ),
+                chuTrong(matKhauTIL)
+            )
+        }
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                dangKy.trangThai.collect { trangThai ->
+                    val dangGui = trangThai == R.string.a07_dang_gui
+                    dangKyBtn.isEnabled = !dangGui
+                    dangKyBtn.setText(if (dangGui) R.string.a07_dang_gui else R.string.a07_dang_ky)
+                    giuFormKhiDangGui.isEnabled = dangGui
+                    when (trangThai) {
+                        R.string.a07_thanh_cong -> {
+                            dangKy.xoaThongBao()
+                            Toast.makeText(requireContext(), trangThai, Toast.LENGTH_SHORT).show()
+                            quayVeDangNhap()
+                        }
+                        R.string.a07_email_da_dung -> {
+                            dangKy.xoaThongBao()
+                            emailTIL.error = getString(trangThai)
+                        }
+                        R.string.a07_loi_dang_ky -> {
+                            dangKy.xoaThongBao()
+                            Toast.makeText(requireContext(), trangThai, Toast.LENGTH_LONG).show()
+                        }
+                    }
+                }
             }
         }
 

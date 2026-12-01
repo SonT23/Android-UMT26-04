@@ -54,6 +54,9 @@
     <string name="a07_loi_nhap_lai">Passwords do not match</string>
     <string name="a07_loi_dong_y">Please agree to the terms of use</string>
     <string name="a07_thanh_cong">Account created. Please sign in.</string>
+    <string name="a07_dang_gui">Creating your account…</string>
+    <string name="a07_email_da_dung">This email is already in use. Sign in or reset your password.</string>
+    <string name="a07_loi_dang_ky">Could not create your account. Check your connection and try again.</string>
 
     <!-- A10 Account -->
     <string name="a10_tieu_de">Account</string>
