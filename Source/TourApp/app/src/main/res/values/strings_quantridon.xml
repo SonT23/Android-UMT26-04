@@ -109,4 +109,7 @@
     <string name="a18_da_khoa_khach">Đã khóa tài khoản %1$s</string>
     <string name="a18_da_mo_khoa_khach">Đã mở khóa tài khoản %1$s</string>
     <string name="a18_loi_cap_nhat_khoa">Không thể cập nhật trạng thái khóa: %1$s</string>
+    <string name="a11_nhan_thang">T%1$d</string>
+    <string name="a11_chua_co_du_lieu">Chưa có dữ liệu đơn đặt tour</string>
+    <string name="a11_loi_tai_du_lieu">Không tải được thống kê: %1$s</string>
 </resources>
