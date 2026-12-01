@@ -101,4 +101,15 @@
     <string name="a17_so_tien_khong_hop_le">Nhập số tiền lớn hơn 0</string>
     <string name="a17_thanh_toan_thanh_cong">Đã ghi nhận thanh toán %1$s</string>
     <string name="a17_loi_thanh_toan">Không thể ghi nhận thanh toán: %1$s</string>
+    <string name="a18_so_khach">%1$d khách hàng</string>
+    <string name="a18_so_don">%1$d đơn</string>
+    <string name="a18_so_don_da_khoa">%1$d đơn, đã khóa</string>
+    <string name="a18_khong_co_khach">Không có khách hàng phù hợp</string>
+    <string name="a18_loi_tai_khach">Không tải được danh sách khách hàng: %1$s</string>
+    <string name="a18_da_khoa_khach">Đã khóa tài khoản %1$s</string>
+    <string name="a18_da_mo_khoa_khach">Đã mở khóa tài khoản %1$s</string>
+    <string name="a18_loi_cap_nhat_khoa">Không thể cập nhật trạng thái khóa: %1$s</string>
+    <string name="a11_nhan_thang">T%1$d</string>
+    <string name="a11_chua_co_du_lieu">Chưa có dữ liệu đơn đặt tour</string>
+    <string name="a11_loi_tai_du_lieu">Không tải được thống kê: %1$s</string>
 </resources>
