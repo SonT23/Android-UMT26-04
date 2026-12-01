@@ -27,8 +27,6 @@
     <string name="a06_mat_khau">Mật khẩu</string>
     <string name="a06_quen_mat_khau">Quên mật khẩu?</string>
     <string name="a06_dang_nhap">Đăng nhập</string>
-    <string name="a06_hoac">hoặc</string>
-    <string name="a06_dang_nhap_van_tay">Đăng nhập bằng vân tay</string>
     <string name="a06_chua_co_tai_khoan">Chưa có tài khoản?</string>
     <string name="a06_dang_ky">Đăng ký</string>
     <string name="a06_xem_tour">Xem tour không cần đăng nhập</string>
@@ -97,6 +95,10 @@
     <string name="a19_bao_mat">Bảo mật</string>
     <string name="a19_van_tay">Mở khóa bằng vân tay</string>
     <string name="a19_van_tay_mo_ta">Không cần nhập mật khẩu khi mở lại</string>
+    <string name="a19_xac_nhan_van_tay">Xác nhận vân tay để bật mở khóa</string>
+    <string name="van_tay_khong_kha_dung">Thiết bị chưa hỗ trợ hoặc chưa thiết lập sinh trắc học.</string>
+    <string name="van_tay_mo_khoa">Mở khóa Đặt Tour</string>
+    <string name="van_tay_dung_mat_khau">Dùng mật khẩu</string>
     <string name="a19_phien_ban">Phiên bản 1.0.0</string>
     <string name="a19_chon_ngon_ngu">Chọn ngôn ngữ</string>
     <string name="a19_huy">Hủy</string>

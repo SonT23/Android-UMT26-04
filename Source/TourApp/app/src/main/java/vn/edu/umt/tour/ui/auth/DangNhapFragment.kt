@@ -23,7 +23,7 @@ import vn.edu.umt.tour.ui.khung.AuthActivity
 import vn.edu.umt.tour.ui.khung.KhachActivity
 import vn.edu.umt.tour.util.laEmailHopLe
 
-// A06 Đăng nhập: email, mật khẩu, đăng nhập bằng vân tay, link sang Đăng ký và Quên mật khẩu.
+// A06 Đăng nhập bằng email và mật khẩu, mở Đăng ký hoặc Quên mật khẩu.
 class DangNhapFragment : Fragment() {
 
     private val dangNhap: DangNhapViewModel by viewModels()
@@ -63,9 +63,6 @@ class DangNhapFragment : Fragment() {
                 Toast.makeText(requireContext(), R.string.a06_dung_launcher_chinh, Toast.LENGTH_SHORT).show()
             }
         }
-        view.findViewById<Button>(R.id.vanTayBtn).setOnClickListener {
-            Toast.makeText(requireContext(), R.string.a06_dang_nhap_van_tay, Toast.LENGTH_SHORT).show()
-        }
         quenMatKhau.setOnClickListener {
             moManHinhCon(QuenMatKhauFragment())
         }
@@ -91,7 +88,7 @@ class DangNhapFragment : Fragment() {
                         is DangNhapViewModel.TrangThai.DaDangNhap -> {
                             dangNhap.xoaKetQua()
                             if (FirebaseAuth.getInstance().currentUser?.uid == trangThai.uid) {
-                                vaoPhanTaiKhoan(requireActivity(), trangThai.hoSo)
+                                vaoPhanTaiKhoan(requireActivity(), trangThai.uid, trangThai.hoSo, daNhapMatKhau = true)
                             }
                         }
                         is DangNhapViewModel.TrangThai.Loi -> {
