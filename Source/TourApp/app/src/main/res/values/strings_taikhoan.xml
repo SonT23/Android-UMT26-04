@@ -78,6 +78,16 @@
     <string name="a10_doi_mat_khau">Đổi mật khẩu</string>
     <string name="a10_cai_dat">Cài đặt</string>
     <string name="a10_dang_xuat">Đăng xuất</string>
+    <string name="a10_chua_dang_nhap">Đăng nhập để xem thông tin tài khoản</string>
+    <string name="a10_dang_tai">Đang tải thông tin tài khoản…</string>
+    <string name="a10_da_luu">Đã lưu thông tin tài khoản.</string>
+    <string name="a10_loi_luu">Chưa lưu được thông tin. Hãy thử lại.</string>
+    <string name="a10_mat_khau_cu">Mật khẩu hiện tại</string>
+    <string name="a10_mat_khau_moi">Mật khẩu mới</string>
+    <string name="a10_mat_khau_cu_sai">Mật khẩu hiện tại không đúng.</string>
+    <string name="a10_da_doi_mat_khau">Đã đổi mật khẩu.</string>
+    <string name="a10_loi_doi_mat_khau">Chưa đổi được mật khẩu. Hãy thử lại.</string>
+    <string name="a10_can_dang_nhap_lai">Hãy đăng nhập lại để đổi mật khẩu.</string>
 
     <!-- A19 Cài đặt -->
     <string name="a19_quay_lai">Quay lại</string>
