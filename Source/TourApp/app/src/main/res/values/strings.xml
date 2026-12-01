@@ -3,9 +3,11 @@
      strings_quantritour.xml (D), strings_quantridon.xml (E).
      Mỗi file tạo cả bản tiếng Việt ở values/ và bản tiếng Anh ở values-en/. -->
 <resources>
+    <!-- Tên 2 biểu tượng app: app chính và danh sách Xem thử (xem AndroidManifest.xml) -->
     <string name="app_name">Đặt Tour</string>
+    <string name="ten_xem_thu">Xem thử</string>
 
-    <!-- Danh sách xem thử (màn hình tạm, bỏ khi có khung điều hướng) -->
+    <!-- Danh sách xem thử (màn hình tạm, giữ tới bước hoàn thiện cuối cùng) -->
     <string name="xemthu_tieu_de">Xem thử màn hình</string>
     <string name="xemthu_huong_dan">Bấm vào một màn hình để mở. Thêm màn hình mới trong file ManHinhX.kt của module mình.</string>
     <string name="xemthu_chua_co">Chưa có màn hình nào</string>

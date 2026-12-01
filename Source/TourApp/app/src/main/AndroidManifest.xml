@@ -13,9 +13,37 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.TourApp">
+
+        <!-- Biểu tượng chính (tên app_name): A00 Khởi động → A06 Đăng nhập → phần khách hoặc quản trị -->
+        <activity
+            android:name=".ui.khung.SplashActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".ui.khung.AuthActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.khung.KhachActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.khung.QuanTriActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Biểu tượng thứ hai (tên ten_xem_thu): danh sách Xem thử để mở riêng từng màn hình khi làm và test.
+             taskAffinity riêng để hai biểu tượng chạy độc lập, mở cái này không chồng lên cái kia. -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
+            android:label="@string/ten_xem_thu"
+            android:taskAffinity="vn.edu.umt.tour.xemthu"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

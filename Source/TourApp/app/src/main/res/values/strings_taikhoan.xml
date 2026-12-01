@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Chuỗi của module A: Tài khoản, phiên, cài đặt (Hoàng). Bản tiếng Anh ở values-en/strings_taikhoan.xml -->
 <resources>
+    <!-- Khung điều hướng: tên các tab ở thanh dưới của KhachActivity, QuanTriActivity -->
+    <string name="khung_trang_chu">Trang chủ</string>
+    <string name="khung_tim_tour">Tìm tour</string>
+    <string name="khung_yeu_thich">Yêu thích</string>
+    <string name="khung_don_cua_toi">Đơn của tôi</string>
+    <string name="khung_tai_khoan">Tài khoản</string>
+    <string name="khung_tong_quan">Tổng quan</string>
+    <string name="khung_tour">Tour</string>
+    <string name="khung_don">Đơn</string>
+    <string name="khung_khach_hang">Khách hàng</string>
+
     <!-- A00 Khởi động -->
     <string name="a00_logo">Logo ứng dụng</string>
     <string name="a00_mo_ta">Du lịch trong nước, đặt tour trong vài chạm</string>
@@ -20,6 +31,7 @@
     <string name="a06_chua_co_tai_khoan">Chưa có tài khoản?</string>
     <string name="a06_dang_ky">Đăng ký</string>
     <string name="a06_xem_tour">Xem tour không cần đăng nhập</string>
+    <string name="a06_thu_khung_khach">Chọn Xem tour không cần đăng nhập để vào phần khách.</string>
 
     <!-- A07 Đăng ký -->
     <string name="a07_quay_lai">Quay lại</string>

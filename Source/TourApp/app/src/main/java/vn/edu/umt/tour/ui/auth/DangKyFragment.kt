@@ -42,9 +42,9 @@ class DangKyFragment : Fragment() {
         view.findViewById<Button>(R.id.dangKyBtn).setOnClickListener {
             thongBao(R.string.a07_dang_ky)
         }
-        // Sau này quay về A06 Đăng nhập
+        // "Đã có tài khoản? Đăng nhập": quay về A06 Đăng nhập (màn hình đã mở A07)
         view.findViewById<TextView>(R.id.dangNhapTV).setOnClickListener {
-            thongBao(R.string.a07_dang_nhap)
+            requireActivity().onBackPressedDispatcher.onBackPressed()
         }
     }
 

@@ -8,8 +8,8 @@ import androidx.fragment.app.Fragment
 import vn.edu.umt.tour.R
 
 // A00 Khởi động: logo, tên ứng dụng, vòng xoay "Đang kiểm tra đăng nhập…".
-// Theo Proposal màn hình này là SplashActivity; giờ dựng thành Fragment để xem thử,
-// khi làm khung điều hướng thì dùng lại nguyên file layout.
+// Trong app thật màn hình này là ui/khung/SplashActivity (dùng lại nguyên file layout).
+// Fragment này chỉ để mở xem trong danh sách Xem thử.
 class KhoiDongFragment : Fragment() {
 
     override fun onCreateView(

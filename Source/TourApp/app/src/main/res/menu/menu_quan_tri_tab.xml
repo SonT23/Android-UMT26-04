@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 5 tab ở thanh điều hướng dưới của QuanTriActivity. Màn hình gốc của từng tab khai báo trong QuanTriActivity.kt -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/tabA11"
+        android:icon="@drawable/ic_dashboard"
+        android:title="@string/khung_tong_quan" />
+    <item
+        android:id="@+id/tabA13"
+        android:icon="@drawable/ic_luggage"
+        android:title="@string/khung_tour" />
+    <item
+        android:id="@+id/tabA16"
+        android:icon="@drawable/ic_receipt"
+        android:title="@string/khung_don" />
+    <item
+        android:id="@+id/tabA18"
+        android:icon="@drawable/ic_group"
+        android:title="@string/khung_khach_hang" />
+    <item
+        android:id="@+id/tabA10"
+        android:icon="@drawable/ic_person"
+        android:title="@string/khung_tai_khoan" />
+</menu>

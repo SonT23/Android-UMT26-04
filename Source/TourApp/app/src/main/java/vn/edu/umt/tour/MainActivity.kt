@@ -12,7 +12,7 @@ import vn.edu.umt.tour.xemthu.DanhSachManHinh
 import vn.edu.umt.tour.xemthu.XemThuActivity
 
 // Màn hình tạm: danh sách các màn hình đã làm, bấm vào để xem thử.
-// Hoàng thay màn hình khởi động bằng SplashActivity (A00) ở PR khung điều hướng.
+// Mở bằng biểu tượng thứ hai "Xem thử". App chính bắt đầu từ ui/khung/SplashActivity (A00).
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

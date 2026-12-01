@@ -1,5 +1,6 @@
 package vn.edu.umt.tour.ui.auth
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -12,6 +13,7 @@ import android.widget.Toast
 import androidx.fragment.app.Fragment
 import com.google.android.material.textfield.TextInputEditText
 import vn.edu.umt.tour.R
+import vn.edu.umt.tour.ui.khung.AuthActivity
 
 // A10 Tài khoản: ảnh đại diện, thông tin cá nhân, menu Đổi mật khẩu / Cài đặt / Đăng xuất.
 // Hiện dùng dữ liệu mẫu trong DuLieuMau.kt; lấy thông tin người dùng thật làm sau.
@@ -45,17 +47,26 @@ class TaiKhoanFragment : Fragment() {
         view.findViewById<LinearLayout>(R.id.doiMatKhauLL).setOnClickListener {
             thongBao(R.string.a10_doi_mat_khau)
         }
-        // Nút bánh răng và dòng "Cài đặt" sau này cùng mở A19 Cài đặt
+        // Nút bánh răng và dòng "Cài đặt" cùng mở A19 Cài đặt. addToBackStack: bấm Back quay về A10.
         view.findViewById<ImageView>(R.id.caiDatIV).setOnClickListener {
-            thongBao(R.string.a10_cai_dat)
+            moCaiDat()
         }
         view.findViewById<LinearLayout>(R.id.caiDatLL).setOnClickListener {
-            thongBao(R.string.a10_cai_dat)
+            moCaiDat()
         }
-        // Sau này xóa phiên đăng nhập rồi về A06 Đăng nhập
+        // Đăng xuất: về A06 Đăng nhập và đóng phần khách / quản trị đang mở.
+        // Khi nối Firebase thì gọi FirebaseAuth.getInstance().signOut() trước.
         view.findViewById<LinearLayout>(R.id.dangXuatLL).setOnClickListener {
-            thongBao(R.string.a10_dang_xuat)
+            startActivity(Intent(requireContext(), AuthActivity::class.java))
+            requireActivity().finish()
         }
+    }
+
+    private fun moCaiDat() {
+        parentFragmentManager.beginTransaction()
+            .replace(R.id.khung, CaiDatFragment())
+            .addToBackStack(null)
+            .commit()
     }
 
     private fun thongBao(chuoi: Int) {

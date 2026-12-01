@@ -31,6 +31,7 @@ Chỗ khác với ảnh Figma, sẽ làm khi nối chức năng:
 
 - A00: tên ứng dụng lấy từ `@string/app_name` ("Đặt Tour") thay cho chữ "TourApp" trong ảnh, để khớp tên dưới biểu tượng app.
 - A06, A07: ô nhập để trống khi chạy; dữ liệu như trong ảnh chỉ hiện ở bản xem trước của Layout Editor. A07 bật sẵn lỗi ô mật khẩu để xem thử, gõ vào ô thì lỗi tắt.
+- A10: thanh điều hướng dưới trong ảnh không nằm trong layout mà do `KhachActivity`, `QuanTriActivity` vẽ. Bánh răng và dòng "Cài đặt" mở A19, "Đăng xuất" về A06.
 - A19: 3 ô Sáng / Tối / Theo máy cách nhau một khoảng thay vì dính liền. Chọn là đổi giao diện ngay cho cả app nhưng chưa lưu, mở lại app sẽ về "Theo máy".
 - A20: chưa đếm ngược "Gửi lại mã sau 00:45"; gõ một chữ số thì tự sang ô kế tiếp.
 
@@ -109,6 +110,19 @@ git push -u origin feature/layout-tai-khoan
 
 Các commit tiếp theo: `[+] Layout A07 Đăng ký`, `[+] Layout A00 Khởi động`, `[+] Layout A10 Tài khoản`, `[+] Layout A19 Cài đặt`, `[+] Layout A20 Quên mật khẩu`.
 
-## Việc làm sau, không thuộc giai đoạn này
+## Khung điều hướng (đã làm, package `ui/khung/`)
 
-Khung điều hướng (`SplashActivity`, `AuthActivity`, `KhachActivity`, `QuanTriActivity`), lưu token, gọi API đăng nhập và đăng ký, chụp ảnh đại diện, mã OTP, mở khóa vân tay.
+| Lớp | Việc |
+|---|---|
+| `SplashActivity` | A00, dùng lại `fragment_a00_khoi_dong.xml`. Chờ 1,5 giây rồi sang `AuthActivity`. |
+| `AuthActivity` | Khung chứa A06 Đăng nhập; từ A06 mở A07 Đăng ký, A20 Quên mật khẩu (có `addToBackStack`). |
+| `KhungTabActivity` | Lớp cha: khung id `khung`, thanh điều hướng dưới, xử lý nút Back. |
+| `KhachActivity` | 5 tab A01, A02, A21, A08, A10 (`menu_khach_tab.xml`). |
+| `QuanTriActivity` | 5 tab A11, A13, A16, A18, A10 (`menu_quan_tri_tab.xml`). |
+
+- Chọn **Xem tour không cần đăng nhập** ở A06 để thử các tab khách. A3 sẽ xác thực Firebase và dùng vai trò từ Firestore để đưa tài khoản vào phần khách hoặc quản trị.
+- `MainActivity` (danh sách Xem thử) vẫn là biểu tượng thứ hai trên máy, tên `@string/ten_xem_thu`.
+
+## Việc làm sau
+
+Đăng nhập và đăng ký bằng Firebase Authentication, chụp ảnh đại diện, gửi email đặt lại mật khẩu và mở khóa vân tay.
