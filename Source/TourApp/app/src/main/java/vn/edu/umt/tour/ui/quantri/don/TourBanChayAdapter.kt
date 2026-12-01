@@ -6,8 +6,9 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import vn.edu.umt.tour.R
+import vn.edu.umt.tour.util.dinhDangTien
 
-class TourBanChayAdapter(private val danhSach: List<TourBanChayMau>) :
+class TourBanChayAdapter(private val danhSach: List<TourBanChay>) :
     RecyclerView.Adapter<TourBanChayAdapter.ViewHolder>() {
 
     class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
@@ -25,10 +26,13 @@ class TourBanChayAdapter(private val danhSach: List<TourBanChayMau>) :
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val tour = danhSach[position]
+        val context = holder.itemView.context
+        val doanhThuStr = dinhDangTien(tour.doanhThu)
+
         holder.sttTV.text = "${position + 1}"
-        holder.tenTourTV.text = tour.ten
-        holder.chiTietTV.text = "${tour.soDon} đơn · ${tour.doanhThu}"
-        holder.doanhThuTV.text = tour.doanhThu
+        holder.tenTourTV.text = tour.tenTour
+        holder.chiTietTV.text = "${tour.soDon} ${context.getString(R.string.e_don_label)} · $doanhThuStr"
+        holder.doanhThuTV.text = doanhThuStr
     }
 
     override fun getItemCount(): Int = danhSach.size

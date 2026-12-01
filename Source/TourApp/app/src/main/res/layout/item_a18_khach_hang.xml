@@ -33,9 +33,10 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/space_m"
+            android:layout_marginEnd="@dimen/space_s"
             android:textAppearance="?attr/textAppearanceTitleSmall"
             android:textColor="?attr/colorOnSurface"
-            app:layout_constraintEnd_toStartOf="@+id/trangThaiTV"
+            app:layout_constraintEnd_toStartOf="@+id/trangThaiLayout"
             app:layout_constraintStart_toEndOf="@+id/avatarTV"
             app:layout_constraintTop_toTopOf="@+id/avatarTV"
             tools:text="Nguyễn Văn A" />
@@ -47,9 +48,10 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/space_m"
             android:layout_marginTop="2dp"
+            android:layout_marginEnd="@dimen/space_s"
             android:textAppearance="?attr/textAppearanceBodySmall"
             android:textColor="?attr/colorOnSurfaceVariant"
-            app:layout_constraintEnd_toStartOf="@+id/trangThaiTV"
+            app:layout_constraintEnd_toStartOf="@+id/trangThaiLayout"
             app:layout_constraintStart_toEndOf="@+id/avatarTV"
             app:layout_constraintTop_toBottomOf="@+id/tenTV"
             tools:text="0905 123 456 · a.nguyen@email.com" />
@@ -61,27 +63,43 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/space_m"
             android:layout_marginTop="2dp"
+            android:layout_marginEnd="@dimen/space_s"
             android:textAppearance="?attr/textAppearanceBodySmall"
             android:textColor="?attr/colorOnSurfaceVariant"
-            app:layout_constraintEnd_toStartOf="@+id/trangThaiTV"
+            app:layout_constraintEnd_toStartOf="@+id/trangThaiLayout"
             app:layout_constraintStart_toEndOf="@+id/avatarTV"
             app:layout_constraintTop_toBottomOf="@+id/thongTinTV"
             tools:text="3 đơn" />
 
-        <!-- Nhãn trạng thái (Hoạt động / Bị khóa) -->
-        <TextView
-            android:id="@+id/trangThaiTV"
+        <!-- Nhãn trạng thái + công tắc khóa/mở -->
+        <LinearLayout
+            android:id="@+id/trangThaiLayout"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_nhan_xanh"
-            android:paddingHorizontal="@dimen/space_s"
-            android:paddingVertical="2dp"
-            android:textAppearance="?attr/textAppearanceLabelSmall"
-            android:textColor="?attr/colorOnSurface"
+            android:gravity="end|center_vertical"
+            android:orientation="vertical"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            tools:text="Hoạt động" />
+            app:layout_constraintTop_toTopOf="parent">
+
+            <TextView
+                android:id="@+id/trangThaiTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_nhan_xanh"
+                android:paddingHorizontal="@dimen/space_s"
+                android:paddingVertical="2dp"
+                android:textAppearance="?attr/textAppearanceLabelSmall"
+                android:textColor="?attr/colorOnSurface"
+                tools:text="Hoạt động" />
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/switchHoatDong"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xs"
+                android:contentDescription="@string/e_hoat_dong" />
+        </LinearLayout>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </com.google.android.material.card.MaterialCardView>
