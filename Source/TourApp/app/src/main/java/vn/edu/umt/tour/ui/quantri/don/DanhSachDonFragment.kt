@@ -6,19 +6,23 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.EditText
 import android.widget.TextView
+import android.widget.Toast
 import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
+import com.google.firebase.firestore.ListenerRegistration
 import vn.edu.umt.tour.R
+import vn.edu.umt.tour.model.DonDat
 
 class DanhSachDonFragment : Fragment() {
 
     private lateinit var adapter: DonAdapter
-    private val danhSachGoc = taoDanhSachDonMau()
-    private val danhSachHienThi = mutableListOf<DonDatTour>()
+    private val danhSachGoc = mutableListOf<DonDat>()
+    private val danhSachHienThi = mutableListOf<DonDat>()
+    private var ngheDon: ListenerRegistration? = null
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
@@ -34,51 +38,70 @@ class DanhSachDonFragment : Fragment() {
         adapter = DonAdapter(danhSachHienThi)
         rv.adapter = adapter
 
-        danhSachHienThi.addAll(danhSachGoc)
-        adapter.notifyDataSetChanged()
-
         adapter.onDonClick = { don ->
-            moManHinhCon(XuLyDonFragment.newInstance(don.maDon))
+            moManHinhCon(XuLyDonFragment.newInstance(don.id))
         }
 
         val timKiemET = view.findViewById<EditText>(R.id.timKiemET)
         timKiemET.addTextChangedListener { text ->
-            locDanhSach(text.toString(), layTrangThaiHienTai(view))
+            locDanhSach(view, text.toString(), layTrangThaiHienTai(view))
         }
 
         // Đổi chip nào cũng lọc lại. Listener này còn được gọi khi xoay máy
         // (Android tự chọn lại chip cũ), nên danh sách lọc lại đúng.
         view.findViewById<ChipGroup>(R.id.chipGroup).setOnCheckedStateChangeListener { _, _ ->
-            locDanhSach(timKiemET.text.toString(), layTrangThaiHienTai(view))
+            locDanhSach(view, timKiemET.text.toString(), layTrangThaiHienTai(view))
         }
+
+        // E2: Đọc danh sách đơn thật từ collection don_dat trên Firestore
+        ngheDon = KhoQuanTriDon.ngheDanhSachDon { danhSach, loi ->
+            if (!isAdded) return@ngheDanhSachDon
+            if (loi != null) {
+                Toast.makeText(
+                    requireContext(),
+                    getString(R.string.a16_loi_tai_don, loi.localizedMessage ?: ""),
+                    Toast.LENGTH_SHORT
+                ).show()
+                return@ngheDanhSachDon
+            }
+            danhSachGoc.clear()
+            if (danhSach != null) {
+                danhSachGoc.addAll(danhSach)
+            }
+            locDanhSach(view, timKiemET.text.toString(), layTrangThaiHienTai(view))
+        }
+    }
+
+    override fun onDestroyView() {
+        ngheDon?.remove()
+        ngheDon = null
+        super.onDestroyView()
     }
 
     private fun layTrangThaiHienTai(view: View): String? {
         return when {
-            view.findViewById<Chip>(R.id.chipChoXacNhan).isChecked -> "Chờ xác nhận"
-            view.findViewById<Chip>(R.id.chipDaXacNhan).isChecked -> "Đã xác nhận"
-            view.findViewById<Chip>(R.id.chipHoanThanh).isChecked -> "Hoàn thành"
-            view.findViewById<Chip>(R.id.chipDaHuy).isChecked -> "Đã hủy"
+            view.findViewById<Chip>(R.id.chipChoXacNhan).isChecked -> DonDat.CHO_XAC_NHAN
+            view.findViewById<Chip>(R.id.chipDaXacNhan).isChecked -> DonDat.DA_XAC_NHAN
+            view.findViewById<Chip>(R.id.chipHoanThanh).isChecked -> DonDat.HOAN_THANH
+            view.findViewById<Chip>(R.id.chipDaHuy).isChecked -> DonDat.DA_HUY
             else -> null
         }
     }
 
-    private fun locDanhSach(keyword: String, trangThai: String?) {
+    private fun locDanhSach(view: View, keyword: String, trangThai: String?) {
+        val tuKhoa = keyword.trim()
         danhSachHienThi.clear()
         danhSachHienThi.addAll(danhSachGoc.filter { don ->
-            val matchKeyword = don.maDon.contains(keyword, true) ||
-                    don.tenKhachHang.contains(keyword, true) ||
-                    don.sdt.contains(keyword, true)
+            val matchKeyword = tuKhoa.isEmpty() ||
+                    don.id.contains(tuKhoa, true) ||
+                    don.tenKhach.contains(tuKhoa, true) ||
+                    don.soDienThoai.contains(tuKhoa, true)
             matchKeyword && (trangThai == null || don.trangThai == trangThai)
         })
         adapter.notifyDataSetChanged()
 
         // Không còn đơn nào thì hiện chữ báo
-        val khongCoDonTV = requireView().findViewById<TextView>(R.id.khongCoDonTV)
-        if (danhSachHienThi.isEmpty()) {
-            khongCoDonTV.visibility = View.VISIBLE
-        } else {
-            khongCoDonTV.visibility = View.GONE
-        }
+        val khongCoDonTV = view.findViewById<TextView>(R.id.khongCoDonTV)
+        khongCoDonTV.visibility = if (danhSachHienThi.isEmpty()) View.VISIBLE else View.GONE
     }
 }

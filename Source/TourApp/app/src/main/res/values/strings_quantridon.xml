@@ -82,7 +82,34 @@
     <string name="a11_thang_8">T8</string>
 
     <string name="a16_khong_co_don">Không có đơn phù hợp</string>
+    <string name="a16_loi_tai_don">Không tải được danh sách đơn: %1$s</string>
     <string name="a23_khong_tim_thay">Không tìm thấy đơn %1$s</string>
     <string name="a17_tin_mau">Chào %1$s, TourApp xác nhận đơn %2$s, tour %3$s khởi hành %4$s. Cảm ơn quý khách!</string>
     <string name="a17_khong_mo_duoc">Máy không có ứng dụng phù hợp</string>
+    <string name="a17_tao_luc">Tạo lúc %1$s</string>
+    <string name="a17_khoi_hanh">Khởi hành %1$s</string>
+    <string name="a17_so_nguoi">%1$d người lớn · %2$d trẻ em</string>
+    <string name="a17_khong_tim_thay_don">Không tìm thấy đơn %1$s</string>
+    <string name="a17_loi_tai_don">Không tải được đơn: %1$s</string>
+    <string name="a17_xac_nhan_thanh_cong">Đã xác nhận đơn %1$s</string>
+    <string name="a17_loi_xac_nhan">Không thể xác nhận đơn: %1$s</string>
+    <string name="a17_hoi_huy_tieu_de">Hủy đơn đặt tour?</string>
+    <string name="a17_hoi_huy_noi_dung">Bạn có chắc muốn hủy đơn %1$s? %2$d chỗ sẽ được trả lại cho đợt khởi hành.</string>
+    <string name="a17_nut_khong">Không</string>
+    <string name="a17_huy_thanh_cong">Đã hủy đơn %1$s</string>
+    <string name="a17_loi_huy">Không thể hủy đơn: %1$s</string>
+    <string name="a17_so_tien_khong_hop_le">Nhập số tiền lớn hơn 0</string>
+    <string name="a17_thanh_toan_thanh_cong">Đã ghi nhận thanh toán %1$s</string>
+    <string name="a17_loi_thanh_toan">Không thể ghi nhận thanh toán: %1$s</string>
+    <string name="a18_so_khach">%1$d khách hàng</string>
+    <string name="a18_so_don">%1$d đơn</string>
+    <string name="a18_so_don_da_khoa">%1$d đơn, đã khóa</string>
+    <string name="a18_khong_co_khach">Không có khách hàng phù hợp</string>
+    <string name="a18_loi_tai_khach">Không tải được danh sách khách hàng: %1$s</string>
+    <string name="a18_da_khoa_khach">Đã khóa tài khoản %1$s</string>
+    <string name="a18_da_mo_khoa_khach">Đã mở khóa tài khoản %1$s</string>
+    <string name="a18_loi_cap_nhat_khoa">Không thể cập nhật trạng thái khóa: %1$s</string>
+    <string name="a11_nhan_thang">T%1$d</string>
+    <string name="a11_chua_co_du_lieu">Chưa có dữ liệu đơn đặt tour</string>
+    <string name="a11_loi_tai_du_lieu">Không tải được thống kê: %1$s</string>
 </resources>
