@@ -20,6 +20,7 @@
 
     <!-- A06 Sign in -->
     <string name="a06_logo">App logo</string>
+    <string name="a00_thu_lai">Try again</string>
     <string name="a06_tieu_de">Sign in</string>
     <string name="a06_mo_ta">Book tours and track your bookings</string>
     <string name="a06_email">Email</string>
