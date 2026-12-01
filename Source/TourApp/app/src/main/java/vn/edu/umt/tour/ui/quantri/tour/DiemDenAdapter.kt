@@ -7,14 +7,18 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import vn.edu.umt.tour.R
+import vn.edu.umt.tour.model.DiemDen
+
+// Một dòng ở A12: điểm đến đọc từ Firestore kèm số tour đang dùng điểm đến đó
+data class DongDiemDen(val diem: DiemDen, val soTour: Int)
 
 // Adapter cho danh sách điểm đến ở A12 (item_a12_diem_den.xml)
-class DiemDenAdapter(private val diemDen: List<DiemDenMau>) :
+class DiemDenAdapter(private val diemDen: List<DongDiemDen>) :
     RecyclerView.Adapter<DiemDenAdapter.ViewHolder>() {
 
     // Fragment gán hai hàm này để biết người dùng bấm vào dòng nào, hay bấm nút tùy chọn của dòng nào.
     // nut là nút tùy chọn vừa bấm, để Fragment mở menu Sửa / Xóa ngay dưới nút đó.
-    var onDiemDenClick: ((DiemDenMau) -> Unit)? = null
+    var onDiemDenClick: ((DongDiemDen) -> Unit)? = null
     var onTuyChonClick: ((nut: View, viTri: Int) -> Unit)? = null
 
     inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
@@ -46,11 +50,11 @@ class DiemDenAdapter(private val diemDen: List<DiemDenMau>) :
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        val diem = diemDen[position]
-        holder.tenTV.text = diem.ten
+        val dong = diemDen[position]
+        holder.tenTV.text = dong.diem.ten
         // Chuỗi a12_mo_ta_dong là "%1$s, %2$d tour" nên ra "Lâm Đồng, 2 tour"
         holder.moTaTV.text = holder.itemView.context.getString(
-            R.string.a12_mo_ta_dong, diem.tinh, diem.soTour
+            R.string.a12_mo_ta_dong, dong.diem.tinhThanh, dong.soTour
         )
     }
 }

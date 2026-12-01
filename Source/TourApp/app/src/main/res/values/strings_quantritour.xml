@@ -126,4 +126,47 @@
     <string name="nap_nut">Nạp dữ liệu mẫu</string>
     <string name="nap_xong">Đã nạp xong. Mở Firebase Console, mục Firestore Database để xem.</string>
     <string name="nap_loi">Không nạp được: %1$s</string>
+
+    <!-- Tuần 9: D1, D2, D3 đọc, ghi Firestore -->
+    <string name="d_loi_doc">Không đọc được dữ liệu: %1$s</string>
+    <string name="d_loi_ghi">Không lưu được: %1$s</string>
+    <string name="d_khong_con">Dữ liệu này không còn (có thể vừa bị xóa)</string>
+    <string name="a13_mo_ta_dong">%1$s, %2$d ngày %3$d đêm</string>
+    <string name="a13_menu_sua">Sửa</string>
+    <string name="a13_menu_dot">Đợt khởi hành</string>
+    <string name="a13_menu_an">Ẩn tour</string>
+    <string name="a13_menu_hien">Hiện tour</string>
+    <string name="a13_da_an">Đã ẩn tour %1$s</string>
+    <string name="a13_da_hien">Đã hiện tour %1$s</string>
+    <string name="a14_them_tieu_de">Thêm tour</string>
+    <string name="a14_loi_so_ngay">Số ngày phải từ 1 trở lên</string>
+    <string name="a14_chua_co_diem_den">Chưa có điểm đến nào. Thêm điểm đến ở A12 trước.</string>
+
+    <!-- D4: đợt khởi hành trên Firestore -->
+    <string name="a15_ngay_di_ve">%1$s đến %2$s</string>
+    <string name="a15_gia">Người lớn %1$s, trẻ em %2$s</string>
+    <string name="a15_hoi_dong">Đóng đợt %1$s?</string>
+    <string name="a15_hoi_dong_giai_thich">Đợt đã đóng không nhận thêm khách đặt.</string>
+    <string name="a15_hoi_huy">Hủy đợt %1$s?</string>
+    <string name="a15_hoi_huy_giai_thich">Đợt đã hủy không hiện cho khách nữa.</string>
+    <string name="a15_khong">Không</string>
+    <string name="a15_da_dong_dot">Đã đóng đợt %1$s</string>
+    <string name="a15_da_huy_dot">Đã hủy đợt %1$s</string>
+    <string name="a15_loi_huy_co_khach">Đợt đã có %1$d chỗ được đặt nên không hủy được, chỉ đóng được</string>
+    <string name="a15_them_tieu_de">Thêm đợt khởi hành</string>
+    <string name="a15_sua_tieu_de">Sửa đợt khởi hành</string>
+    <string name="a15_ngay_di_ve_nhan">Ngày đi và ngày về</string>
+    <string name="a15_chon_ngay">Chọn ngày đi và ngày về</string>
+    <string name="a15_gia_nguoi_lon">Giá người lớn</string>
+    <string name="a15_gia_tre_em">Giá trẻ em</string>
+    <string name="a15_tong_cho">Tổng số chỗ</string>
+    <string name="a15_da_co_dat">Đã có %1$d chỗ được đặt</string>
+    <string name="a15_trang_thai">Trạng thái</string>
+    <string name="a15_loi_thieu_ngay">Vui lòng chọn ngày đi và ngày về</string>
+    <string name="a15_loi_ngay_ve">Ngày về không được trước ngày đi</string>
+    <string name="a15_loi_gia_nguoi_lon">Giá người lớn phải lớn hơn 0</string>
+    <string name="a15_loi_gia_tre_em">Giá trẻ em từ 0 đến giá người lớn</string>
+    <string name="a15_loi_tong_cho">Tổng số chỗ phải từ 1 trở lên</string>
+    <string name="a15_loi_it_hon_da_dat">Đã có %1$d chỗ được đặt, tổng số chỗ không được ít hơn</string>
+    <string name="a15_da_luu">Đã lưu đợt khởi hành</string>
 </resources>

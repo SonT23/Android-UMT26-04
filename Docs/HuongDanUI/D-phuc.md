@@ -23,14 +23,14 @@
 | A14 | [A14-them-sua-tour.png](../Figma/D-quan-tri-tour/A14-them-sua-tour.png) | `fragment_a14_them_sua_tour.xml`, `item_a14_ngay.xml` | `ThemSuaTourFragment`, `NgayAdapter` | Đã xong |
 | A24 | [A24-chon-vi-tri.png](../Figma/D-quan-tri-tour/A24-chon-vi-tri.png) | `fragment_a24_chon_vi_tri.xml` | `ChonViTriFragment` | Đã xong |
 
-Dữ liệu mẫu của cả module nằm trong `DuLieuMau.kt`. Màu đều lấy từ thuộc tính theme nên giao diện tối tự đổi theo.
+Từ tuần 9, A12, A13, A14, A15 đọc, ghi Firestore qua `KhoQuanTriTour.kt` (xem mục "Tuần 9: nối Firestore" ở cuối). A24 vẫn dùng dữ liệu mẫu trong `DuLieuMau.kt`. Màu đều lấy từ thuộc tính theme nên giao diện tối tự đổi theo.
 
-Chỗ khác với ảnh Figma, sẽ làm khi nối chức năng:
+Chỗ khác với ảnh Figma:
 
-- A12: "Sửa điểm đến" là màn hình riêng thay cho bảng trượt; nút ba chấm của mỗi dòng chỉ hiện thông báo, chưa có menu Sửa, Xóa.
-- A13: nút ba chấm của thẻ chỉ hiện thông báo, chưa có menu Sửa, Đợt khởi hành, Ẩn hoặc Hiện. Chip lọc và ô tìm (bấm nút tìm trên bàn phím) đã lọc được trên dữ liệu mẫu.
-- A15: có thêm một đợt "Đã hủy" trong dữ liệu mẫu để thử chip "Đã hủy". Nút "Đóng đợt" và "Hủy đợt" đổi trạng thái trên dữ liệu mẫu.
-- A14: ảnh là ô giữ chỗ; dải báo lưu nháp luôn hiện; biểu tượng kéo chưa kéo được. Bấm "Lưu" có kiểm tra tên trống và số đêm lớn hơn số ngày.
+- A12: "Sửa điểm đến" là màn hình riêng thay cho bảng trượt. Nút ba chấm mở menu Sửa, Xóa (D1).
+- A13: nút ba chấm của thẻ mở menu Sửa, Đợt khởi hành, Ẩn hoặc Hiện (D2). Chip lọc và ô tìm (bấm nút tìm trên bàn phím) lọc trên dữ liệu Firestore.
+- A15: đọc các đợt của tour từ Firestore (D4). Nút "Đóng đợt", "Hủy đợt" hỏi lại rồi đổi `trangThai`; thêm, sửa đợt ở màn hình riêng `SuaDotFragment` (chọn ngày bằng MaterialDatePicker).
+- A14: ảnh là ô giữ chỗ (chụp ảnh là D6); dải báo lưu nháp ẩn cho tới khi làm D7. Lịch trình kéo thả, sửa, xóa ngày được (D5). Bấm "Lưu" kiểm tra tên trống, số ngày từ 1, số đêm không lớn hơn số ngày, rồi ghi lên Firestore (D3).
 - A24: nền xám và ghim cố định thay cho bản đồ thật.
 
 Nên làm theo thứ tự trong bảng: ba màn hình danh sách trước, form dài A14 sau, A24 cuối.
@@ -112,6 +112,19 @@ git push -u origin feature/layout-quan-tri-tour
 
 Các commit tiếp theo: `[+] Layout A12 Sửa điểm đến`, `[+] Layout A13 Danh sách tour`, `[+] Layout A15 Đợt khởi hành`, `[+] Layout A14 Thêm, sửa tour`, `[+] Layout A24 Chọn vị trí`.
 
-## Việc làm sau, không thuộc giai đoạn này
+## Tuần 9: nối Firestore (D1, D2, D3, D4)
 
-Đọc, ghi điểm đến và tour trên Firestore (tên collection ở `data/Collections.kt`), tải ảnh, CameraX, lưu nháp bằng Room, kéo thả lịch trình, bản đồ thật.
+- Mọi câu đọc, ghi của module D nằm trong `ui/quantri/tour/KhoQuanTriTour.kt`. Màn hình không gọi `FirebaseFirestore` trực tiếp.
+- A12, A13 **nghe thay đổi** (`addSnapshotListener`), nên thêm, sửa, ẩn ở màn hình khác xong quay lại là thấy ngay. Màn hình gọi `remove()` trong `onDestroyView` để thôi nghe.
+- Đọc bằng lớp trong `model/` (`toObject(Tour::class.java)`), rồi gán `id` bằng id của document. Ghi bằng `Map` để không lưu thêm trường `id`.
+- Mã mới: `DD` hoặc `T` cộng số lớn nhất đang có cộng 1 (`maTiepTheo`, có unit test).
+- D1: sửa tên điểm đến thì đổi luôn `tenDiemDen` trong các tour của điểm đến đó (một lô ghi). Xóa thì hỏi lại Firestore còn tour nào dùng điểm đến này không, còn thì không xóa.
+- D2: Ẩn hoặc Hiện chỉ đổi trường `hienThi`.
+- D3: mở bằng `ThemSuaTourFragment.newInstance(maTour)`, mã `null` là thêm mới. Sửa chỉ đổi các trường có trên A14; `giaTu` (D4 tính), `moTa`, `anh` (D6), `diemTapTrung` (D8) giữ nguyên. Lịch trình giữ `moTa` và `diemDung` của từng ngày. Dữ liệu đang soạn nằm trong `ThemSuaTourViewModel` nên xoay máy không mất.
+
+- D4: A15 mở bằng `DotKhoiHanhFragment.newInstance(maTour)` (menu "Đợt khởi hành" ở A13). Thêm đợt mã mới `DTxx`, `daDat = 0`; sửa không đụng `daDat`. Kiểm tra: ngày về không trước ngày đi, giá trẻ em từ 0 đến giá người lớn, tổng chỗ không ít hơn số đã đặt, đợt đã có người đặt thì chỉ đóng, không hủy. Nút "Hủy đợt" chạy trong transaction, đọc lại `daDat` ngay lúc ghi. Sau mỗi lần lưu, đóng, hủy: `giaTu` của tour = giá người lớn thấp nhất trong các đợt đang mở (không còn đợt mở thì giữ giá cũ).
+- Ngày đi, ngày về lưu là 0:00 giờ Việt Nam như dữ liệu mẫu. MaterialDatePicker trả 0:00 giờ UTC nên đổi qua `ngayChonSangGioVN`, `gioVNSangNgayChon` (có unit test), hiện bằng `ngayVN` để máy đặt múi giờ khác vẫn đúng ngày.
+
+## Việc làm sau
+
+D6 chụp ảnh (CameraX), D7 lưu nháp bằng Room, D8 bản đồ thật.
