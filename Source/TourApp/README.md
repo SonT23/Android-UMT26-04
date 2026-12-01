@@ -6,7 +6,7 @@ Project Android Studio của nhóm 04 (Kotlin, giao diện XML). Package `vn.edu
 
 1. Android Studio → **File → Open** → chọn thư mục `Source/TourApp` (không mở thư mục gốc của repo).
 2. Chờ Gradle sync xong, chọn máy ảo hoặc điện thoại → **Run**. App mở từ A00 Khởi động rồi sang A06 Đăng nhập.
-   - Đăng nhập tạm (chưa nối Firebase): email có chữ `admin` thì vào phần quản trị, email khác (hoặc để trống) thì vào phần khách.
+   - Chọn **Xem tour không cần đăng nhập** để mở khung 5 tab khách. Đăng nhập Firebase và điều hướng theo vai trò thuộc PR A3.
    - Danh sách **Xem thử** là biểu tượng thứ hai trên máy, tên "Xem thử", được cài cùng lúc với app. Muốn bấm **Run** là mở thẳng danh sách: **Run → Edit Configurations… → app → Launch: Specified Activity** → chọn `vn.edu.umt.tour.MainActivity`.
 3. Dòng lệnh: `./gradlew assembleDebug`, file APK ở `app/build/outputs/apk/debug/`.
 
