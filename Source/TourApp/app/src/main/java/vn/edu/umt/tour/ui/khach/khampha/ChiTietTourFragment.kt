@@ -20,6 +20,7 @@ import androidx.recyclerview.widget.RecyclerView
 import vn.edu.umt.tour.R
 import vn.edu.umt.tour.model.DotKhoiHanh
 import vn.edu.umt.tour.model.Tour
+import vn.edu.umt.tour.ui.khach.dattour.DatTourFragment
 import vn.edu.umt.tour.util.dinhDangNgay
 import vn.edu.umt.tour.util.dinhDangTien
 import java.text.SimpleDateFormat
@@ -66,9 +67,9 @@ class ChiTietTourFragment : Fragment() {
         val dotRV = view.findViewById<RecyclerView>(R.id.dotRV)
         dotRV.layoutManager = LinearLayoutManager(requireContext())
         dotRV.adapter = dotAdapter
+        // Bấm "Đặt" ở một đợt: mở A04 Đặt tour (module C của Thịnh), truyền mã tour và mã đợt
         dotAdapter.onDatClick = { dot ->
-            // Sau này mở A04 Đặt tour (module C của Thịnh)
-            Toast.makeText(requireContext(), dot.ngay, Toast.LENGTH_SHORT).show()
+            moManHinhCon(DatTourFragment.newInstance(maTour, dot.ma))
         }
 
         // Đọc tour và các đợt từ Firestore rồi hiện lên
