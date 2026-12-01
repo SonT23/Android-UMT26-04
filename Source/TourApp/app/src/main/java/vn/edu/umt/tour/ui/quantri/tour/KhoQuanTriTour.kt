@@ -153,7 +153,94 @@ object KhoQuanTriTour {
             }
             .addOnFailureListener { xong(null, it) }
     }
+
+    // ---------- D4 Đợt khởi hành ----------
+
+    /** Các đợt của một tour, sắp theo ngày đi */
+    fun ngheDotCuaTour(maTour: String, xong: (List<DotKhoiHanh>?, Exception?) -> Unit): ListenerRegistration =
+        db.collection(Collections.DOT_KHOI_HANH)
+            .whereEqualTo("maTour", maTour)
+            .addSnapshotListener { ketQua, loi ->
+                if (ketQua == null) {
+                    xong(null, loi)
+                } else {
+                    val ds = ketQua.documents
+                        .mapNotNull { it.toObject(DotKhoiHanh::class.java)?.copy(id = it.id) }
+                        .sortedBy { it.ngayDi }
+                    xong(ds, null)
+                }
+            }
+
+    /** Đọc một đợt theo mã. Không có thì trả (null, null). */
+    fun layDot(maDot: String, xong: (DotKhoiHanh?, Exception?) -> Unit) {
+        db.collection(Collections.DOT_KHOI_HANH).document(maDot).get()
+            .addOnSuccessListener { doc -> xong(doc.toObject(DotKhoiHanh::class.java)?.copy(id = doc.id), null) }
+            .addOnFailureListener { xong(null, it) }
+    }
+
+    /**
+     * Thêm (dot.id rỗng, mã mới DTxx, daDat = 0) hoặc sửa đợt. Sửa không đụng daDat (C đặt tour mới đổi).
+     * Lưu xong tính lại giaTu của tour.
+     */
+    fun luuDot(dot: DotKhoiHanh, xong: (maDaLuu: String?, Exception?) -> Unit) {
+        val sauKhiLuu = { ma: String -> capNhatGiaTu(dot.maTour) { xong(ma, null) } }
+        if (dot.id.isNotEmpty()) {
+            db.collection(Collections.DOT_KHOI_HANH).document(dot.id).update(truongSuaDot(dot))
+                .addOnSuccessListener { sauKhiLuu(dot.id) }
+                .addOnFailureListener { xong(null, it) }
+            return
+        }
+        db.collection(Collections.DOT_KHOI_HANH).get()
+            .addOnSuccessListener { cacDot ->
+                val ma = maTiepTheo("DT", cacDot.documents.map { it.id })
+                db.collection(Collections.DOT_KHOI_HANH).document(ma).set(dotMoiThanhMap(dot))
+                    .addOnSuccessListener { sauKhiLuu(ma) }
+                    .addOnFailureListener { xong(null, it) }
+            }
+            .addOnFailureListener { xong(null, it) }
+    }
+
+    /**
+     * Đóng đợt (DONG) hoặc hủy đợt (HUY). Chạy trong transaction: đọc lại đợt ngay lúc ghi,
+     * để không hủy đợt vừa có khách đặt (khách đặt ở module C làm tăng daDat).
+     * xong(null) thành công; xong(LoiCoKhachDat) khi hủy mà đợt đã có người đặt.
+     */
+    fun doiTrangThaiDot(dot: DotKhoiHanh, trangThaiMoi: String, xong: (Exception?) -> Unit) {
+        val ref = db.collection(Collections.DOT_KHOI_HANH).document(dot.id)
+        db.runTransaction { gd ->
+            val daDat = gd.get(ref).getLong("daDat") ?: 0L
+            if (trangThaiMoi == DotKhoiHanh.HUY && daDat > 0) throw LoiCoKhachDat(daDat)
+            gd.update(ref, "trangThai", trangThaiMoi)
+        }
+            .addOnSuccessListener { capNhatGiaTu(dot.maTour) { xong(null) } }
+            .addOnFailureListener { loi -> xong((loi.cause as? LoiCoKhachDat) ?: (loi as? LoiCoKhachDat) ?: loi) }
+    }
+
+    /**
+     * giaTu của tour = giá người lớn thấp nhất trong các đợt đang mở (Docs/Firestore.md).
+     * Tour không còn đợt mở thì giữ giá cũ để trang khách không hiện "0 ₫".
+     * Lỗi ở bước này không làm hỏng việc vừa lưu, chỉ ghi log.
+     */
+    private fun capNhatGiaTu(maTour: String, xong: () -> Unit) {
+        db.collection(Collections.DOT_KHOI_HANH).whereEqualTo("maTour", maTour).get()
+            .addOnSuccessListener { cacDot ->
+                val gia = giaTuMoi(cacDot.documents.mapNotNull { it.toObject(DotKhoiHanh::class.java) })
+                if (gia == null) {
+                    xong()
+                    return@addOnSuccessListener
+                }
+                db.collection(Collections.TOUR).document(maTour).update("giaTu", gia)
+                    .addOnCompleteListener { xong() }
+            }
+            .addOnFailureListener {
+                android.util.Log.w("KhoQuanTriTour", "Không tính lại được giaTu của $maTour", it)
+                xong()
+            }
+    }
 }
+
+/** Lỗi khi hủy đợt đã có khách đặt */
+class LoiCoKhachDat(val daDat: Long) : Exception("Đợt đã có $daDat chỗ được đặt")
 
 // ---------- Hàm thuần (không gọi Firestore), có unit test trong KhoQuanTriTourTest ----------
 
@@ -212,3 +299,66 @@ fun tourMoiThanhMap(tour: Tour): Map<String, Any> = truongSuaTour(tour) + mapOf(
 /** "11.9404, 108.4583", hoặc null khi chưa chọn trên bản đồ (cả hai bằng 0) */
 fun chuoiToaDo(viDo: Double, kinhDo: Double): String? =
     if (viDo == 0.0 && kinhDo == 0.0) null else "$viDo, $kinhDo"
+
+// ---------- D4: hàm thuần cho đợt khởi hành ----------
+
+fun dotMoiThanhMap(dot: DotKhoiHanh): Map<String, Any> = truongSuaDot(dot) + mapOf("maTour" to dot.maTour, "daDat" to 0L)
+
+/** Các trường A15 Sửa đợt được đổi (không có daDat, maTour) */
+fun truongSuaDot(dot: DotKhoiHanh): Map<String, Any> = mapOf(
+    "ngayDi" to dot.ngayDi,
+    "ngayVe" to dot.ngayVe,
+    "giaNguoiLon" to dot.giaNguoiLon,
+    "giaTreEm" to dot.giaTreEm,
+    "tongCho" to dot.tongCho,
+    "trangThai" to dot.trangThai
+)
+
+/** Giá người lớn thấp nhất trong các đợt đang mở; null nếu không có đợt mở nào */
+fun giaTuMoi(cacDot: List<DotKhoiHanh>): Long? =
+    cacDot.filter { it.trangThai == DotKhoiHanh.MO }.minOfOrNull { it.giaNguoiLon }
+
+/** Lỗi của form A15 Sửa đợt, mỗi lỗi gắn với một ô */
+enum class LoiDot { THIEU_NGAY, NGAY_VE_TRUOC_NGAY_DI, GIA_NGUOI_LON, GIA_TRE_EM, TONG_CHO, IT_HON_DA_DAT, HUY_KHI_CO_KHACH }
+
+/**
+ * Kiểm tra đợt trước khi lưu. Trả danh sách lỗi, rỗng là hợp lệ.
+ * Giá trẻ em không lớn hơn giá người lớn; tổng chỗ không nhỏ hơn số chỗ đã đặt;
+ * đợt đã có người đặt thì không chuyển sang Hủy (chỉ Đóng).
+ */
+fun kiemTraDot(dot: DotKhoiHanh): List<LoiDot> {
+    val loi = ArrayList<LoiDot>()
+    if (dot.ngayDi == 0L || dot.ngayVe == 0L) loi += LoiDot.THIEU_NGAY
+    else if (dot.ngayVe < dot.ngayDi) loi += LoiDot.NGAY_VE_TRUOC_NGAY_DI
+    if (dot.giaNguoiLon <= 0) loi += LoiDot.GIA_NGUOI_LON
+    if (dot.giaTreEm < 0 || dot.giaTreEm > dot.giaNguoiLon) loi += LoiDot.GIA_TRE_EM
+    if (dot.tongCho <= 0) loi += LoiDot.TONG_CHO
+    else if (dot.tongCho < dot.daDat) loi += LoiDot.IT_HON_DA_DAT
+    if (dot.trangThai == DotKhoiHanh.HUY && dot.daDat > 0) loi += LoiDot.HUY_KHI_CO_KHACH
+    return loi
+}
+
+private val muiGioVN: java.util.TimeZone = java.util.TimeZone.getTimeZone("Asia/Ho_Chi_Minh")
+private val muiGioUtc: java.util.TimeZone = java.util.TimeZone.getTimeZone("UTC")
+
+/** Đổi ngày cùng ngày-tháng-năm giữa hai múi giờ, giờ đặt về 0:00 */
+private fun doiMuiGio(miliGiay: Long, tu: java.util.TimeZone, sang: java.util.TimeZone): Long {
+    val a = java.util.Calendar.getInstance(tu).apply { timeInMillis = miliGiay }
+    return java.util.Calendar.getInstance(sang).apply {
+        clear()
+        set(a.get(java.util.Calendar.YEAR), a.get(java.util.Calendar.MONTH), a.get(java.util.Calendar.DAY_OF_MONTH))
+    }.timeInMillis
+}
+
+/**
+ * MaterialDatePicker trả 0:00 giờ UTC của ngày được chọn; Firestore lưu 0:00 giờ Việt Nam
+ * (giống dữ liệu mẫu). Hai hàm này đổi qua lại để không lệch một ngày.
+ */
+fun ngayChonSangGioVN(miliGiayUtc: Long): Long = doiMuiGio(miliGiayUtc, muiGioUtc, muiGioVN)
+
+fun gioVNSangNgayChon(miliGiayVN: Long): Long = doiMuiGio(miliGiayVN, muiGioVN, muiGioUtc)
+
+/** "20/11/2026" theo giờ Việt Nam, đúng cả khi máy đặt múi giờ khác */
+fun ngayVN(miliGiay: Long): String =
+    java.text.SimpleDateFormat("dd/MM/yyyy", java.util.Locale.forLanguageTag("vi-VN")).apply { timeZone = muiGioVN }
+        .format(java.util.Date(miliGiay))

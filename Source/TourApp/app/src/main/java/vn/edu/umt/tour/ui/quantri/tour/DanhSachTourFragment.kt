@@ -122,7 +122,7 @@ class DanhSachTourFragment : Fragment() {
         menu.setOnMenuItemClickListener { muc ->
             when (muc.itemId) {
                 R.id.suaTourMenu -> moManHinh(ThemSuaTourFragment.newInstance(tour.id))
-                R.id.dotMenu -> moManHinh(DotKhoiHanhFragment())
+                R.id.dotMenu -> moManHinh(DotKhoiHanhFragment.newInstance(tour.id))
                 R.id.anHienMenu -> doiHienThi(tour)
             }
             true
