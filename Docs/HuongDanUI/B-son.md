@@ -23,7 +23,7 @@
 | A21 | [A21-yeu-thich-va-da-xem.png](../Figma/B-kham-pha/A21-yeu-thich-va-da-xem.png) | `fragment_a21_yeu_thich.xml`, `item_a21_da_xem.xml` | `YeuThichFragment`, `DaXemAdapter` | Đã xong |
 | A22 | [A22-ban-do-lich-trinh.png](../Figma/B-kham-pha/A22-ban-do-lich-trinh.png) | `fragment_a22_ban_do_lich_trinh.xml`, `item_a22_diem_dung.xml` | `BanDoLichTrinhFragment`, `DiemDungAdapter` | Đã xong |
 
-Dữ liệu mẫu của cả module nằm trong `DuLieuMau.kt`.
+Từ tuần 9, A01, A02, A03 đọc Firestore qua `KhoTour.kt` (collection `tour`, `dot_khoi_hanh`, `diem_den`, chỉ đọc). `DuLieuMau.kt` còn các lớp hiển thị (`TourMau`, `DotMau`, `LichTrinhMau`…) và dữ liệu mẫu của A22, dùng tới khi làm B8.
 
 Chỗ khác với ảnh Figma, sẽ làm khi nối chức năng:
 

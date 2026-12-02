@@ -18,12 +18,27 @@ import vn.edu.umt.tour.data.local.DaXem
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import vn.edu.umt.tour.R
+import vn.edu.umt.tour.model.DotKhoiHanh
+import vn.edu.umt.tour.model.Tour
+import vn.edu.umt.tour.ui.khach.dattour.DatTourFragment
+import vn.edu.umt.tour.util.dinhDangNgay
+import vn.edu.umt.tour.util.dinhDangTien
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
-// A03 Chi tiết tour: ảnh, tên, giá, lịch trình từng ngày, các đợt khởi hành.
-// Nhận mã tour qua newInstance rồi tìm trong dữ liệu mẫu; tuần 9 đổi sang đọc Firestore theo mã.
+// A03 Chi tiết tour (B3): ảnh, tên, giá, lịch trình từng ngày, các đợt khởi hành.
+// Nhận mã tour qua newInstance rồi đọc tour và các đợt của tour đó từ Firestore (KhoTour.kt).
 class ChiTietTourFragment : Fragment() {
 
     private var yeuThich = false
+    // Thẻ tour (tên, mô tả, giá) để lưu yêu thích và chia sẻ; null khi chưa đọc xong
+    private var the: TourMau? = null
+
+    private val lichTrinh = ArrayList<LichTrinhMau>()
+    private val cacDot = ArrayList<DotMau>()
+    private lateinit var lichTrinhAdapter: LichTrinhAdapter
+    private lateinit var dotAdapter: DotKhoiHanhAdapter
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
@@ -34,34 +49,41 @@ class ChiTietTourFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Lấy mã tour màn hình trước gửi sang, rồi tìm tour theo mã
+        // Lấy mã tour màn hình trước gửi sang
         val maTour = requireArguments().getString(MA_TOUR)!!
-        val tour = timTourMau(maTour)
-        view.findViewById<TextView>(R.id.tenTV).text = tour.ten
-        view.findViewById<TextView>(R.id.diaDiemTV).text = tour.moTa
-        view.findViewById<TextView>(R.id.giaTV).text = tour.gia
-        view.findViewById<TextView>(R.id.soAnhTV).text = getString(R.string.a03_so_anh, 1, 5)
 
-        // B6: ghi tour này vào bảng da_xem (xem lại thì cập nhật thời điểm), chỉ giữ 20 tour mới nhất
-        val daXemDao = AppDatabase.layDatabase(requireContext()).daXemDao()
-        viewLifecycleOwner.lifecycleScope.launch {
-            daXemDao.them(DaXem(maTour, tour.ten, System.currentTimeMillis()))
-            daXemDao.chiGiu20()
-        }
+        // Trong lúc chờ Firestore: hiện "Đang tải…" ở chỗ tên tour, ẩn ô đếm ảnh
+        view.findViewById<TextView>(R.id.tenTV).text = getString(R.string.khampha_dang_tai)
+        view.findViewById<TextView>(R.id.soAnhTV).visibility = View.GONE
 
         // Lịch trình từng ngày
+        lichTrinhAdapter = LichTrinhAdapter(lichTrinh)
         val lichTrinhRV = view.findViewById<RecyclerView>(R.id.lichTrinhRV)
         lichTrinhRV.layoutManager = LinearLayoutManager(requireContext())
-        lichTrinhRV.adapter = LichTrinhAdapter(taoLichTrinhMau())
+        lichTrinhRV.adapter = lichTrinhAdapter
 
         // Đợt khởi hành
-        val dotAdapter = DotKhoiHanhAdapter(taoDotMau())
+        dotAdapter = DotKhoiHanhAdapter(cacDot)
         val dotRV = view.findViewById<RecyclerView>(R.id.dotRV)
         dotRV.layoutManager = LinearLayoutManager(requireContext())
         dotRV.adapter = dotAdapter
+        // Bấm "Đặt" ở một đợt: mở A04 Đặt tour (module C của Thịnh), truyền mã tour và mã đợt
         dotAdapter.onDatClick = { dot ->
-            // Sau này mở A04 Đặt tour (module C của Thịnh)
-            Toast.makeText(requireContext(), dot.ngay, Toast.LENGTH_SHORT).show()
+            moManHinhCon(DatTourFragment.newInstance(maTour, dot.ma))
+        }
+
+        // Đọc tour và các đợt từ Firestore rồi hiện lên
+        KhoTour.layChiTiet(maTour) { tour, dotCuaTour, loi ->
+            if (daDong()) return@layChiTiet
+            if (loi != null) {
+                Toast.makeText(requireContext(), R.string.khampha_loi_tai, Toast.LENGTH_LONG).show()
+            } else if (tour == null || dotCuaTour == null) {
+                // Tour đã bị xóa hoặc ẩn (vd. mở lại từ danh sách yêu thích, đã xem): báo rồi quay lại
+                Toast.makeText(requireContext(), R.string.a03_khong_con_tour, Toast.LENGTH_LONG).show()
+                quayLai()
+            } else {
+                hienTour(view, tour, dotCuaTour)
+            }
         }
 
         // B5 nút tim: đọc trạng thái từ Room khi mở màn hình, bấm thì lưu hoặc xóa trong Room
@@ -72,6 +94,8 @@ class ChiTietTourFragment : Fragment() {
             veTim(yeuThichIV)
         }
         yeuThichIV.setOnClickListener {
+            val tour = the
+            if (tour == null) return@setOnClickListener   // chưa đọc xong thì chưa lưu được
             yeuThich = !yeuThich
             veTim(yeuThichIV)
             tour.yeuThich = yeuThich
@@ -80,6 +104,8 @@ class ChiTietTourFragment : Fragment() {
 
         // B7 Chia sẻ tour: gửi tên, nơi đi, giá cho app khác (Zalo, Messenger, Gmail…)
         view.findViewById<ImageView>(R.id.chiaSeIV).setOnClickListener {
+            val tour = the
+            if (tour == null) return@setOnClickListener
             val noiDung = getString(R.string.a03_noi_dung_chia_se, tour.ten, tour.moTa, tour.gia)
             val intent = Intent(Intent.ACTION_SEND)
             intent.type = "text/plain"
@@ -96,6 +122,50 @@ class ChiTietTourFragment : Fragment() {
 
         // Nút quay lại: về màn hình trước (A01, A02 hoặc A21)
         view.findViewById<ImageView>(R.id.quayLaiIV).setOnClickListener { quayLai() }
+    }
+
+    // Hiện tour vừa đọc: tên, giá, lịch trình, các đợt còn đặt được; ghi vào lịch sử đã xem
+    private fun hienTour(view: View, tour: Tour, dotCuaTour: List<DotKhoiHanh>) {
+        val theTour = taoTheTour(requireContext(), tour, dotCuaTour)
+        theTour.yeuThich = yeuThich
+        the = theTour
+
+        view.findViewById<TextView>(R.id.tenTV).text = tour.ten
+        view.findViewById<TextView>(R.id.diaDiemTV).text =
+            getString(R.string.the_mo_ta, tour.tenDiemDen, tour.soNgay, tour.soDem)
+        view.findViewById<TextView>(R.id.giaTV).text = theTour.gia
+        // Có ảnh thì hiện ô đếm ảnh; chưa có ảnh thật (D6 làm sau) thì để ẩn
+        if (tour.anh.isNotEmpty()) {
+            val soAnhTV = view.findViewById<TextView>(R.id.soAnhTV)
+            soAnhTV.text = getString(R.string.a03_so_anh, 1, tour.anh.size)
+            soAnhTV.visibility = View.VISIBLE
+        }
+
+        // B6: ghi tour này vào bảng da_xem (xem lại thì cập nhật thời điểm), chỉ giữ 20 tour mới nhất
+        val daXemDao = AppDatabase.layDatabase(requireContext()).daXemDao()
+        viewLifecycleOwner.lifecycleScope.launch {
+            daXemDao.them(DaXem(tour.id, tour.ten, System.currentTimeMillis()))
+            daXemDao.chiGiu20()
+        }
+
+        // Lịch trình: mỗi phần tử trong lichTrinh của tour là một ngày
+        lichTrinh.clear()
+        for (ngay in tour.lichTrinh) {
+            lichTrinh.add(LichTrinhMau(getString(R.string.a03_ngay_so, ngay.ngay), ngay.tieuDe, ngay.moTa))
+        }
+        lichTrinhAdapter.notifyDataSetChanged()
+
+        // Đợt khởi hành: chỉ các đợt đang mở, chưa khởi hành, ngày gần nhất trước
+        cacDot.clear()
+        val ngayThang = SimpleDateFormat("dd/MM", Locale.getDefault())
+        for (dot in dotSapToi(tour.id, dotCuaTour)) {
+            val ngay = getString(R.string.a03_ngay_dot, ngayThang.format(Date(dot.ngayDi)), dinhDangNgay(dot.ngayVe))
+            val gia = getString(R.string.a03_gia_dot, dinhDangTien(dot.giaNguoiLon), dinhDangTien(dot.giaTreEm))
+            cacDot.add(DotMau(dot.id, ngay, gia, choConLai(dot)))
+        }
+        dotAdapter.notifyDataSetChanged()
+        view.findViewById<TextView>(R.id.chuaCoDotTV).visibility =
+            if (cacDot.isEmpty()) View.VISIBLE else View.GONE
     }
 
     // Tim đầy khi đã thích, tim rỗng khi chưa
