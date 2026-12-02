@@ -6,28 +6,13 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import vn.edu.umt.tour.R
+import vn.edu.umt.tour.model.DonDat
+import vn.edu.umt.tour.util.dinhDangNgay
 import vn.edu.umt.tour.util.dinhDangTien
 
-data class DonHang(
-    val maDon: String,
-    val tenTour: String,
-    val ngay: String,
-    val soNguoi: String,
-    val tongTien: String,
-    val trangThai: Int, // 0: Chờ, 1: Đã xác nhận, 2: Hoàn thành, 3: Đã hủy
-    val diaDiem: String = "Việt Nam"
-)
-
-val danhSachDonMau = listOf(
-    DonHang("#HD12345", "Khám phá Vịnh Hạ Long", "20/11/2026", "2 người lớn", dinhDangTien(5_000_000), 1, "Quảng Ninh"),
-    DonHang("#HD12346", "Phố cổ Hội An", "25/11/2026", "4 người lớn", dinhDangTien(12_000_000), 0, "Quảng Nam"),
-    DonHang("#HD12347", "Sapa sương mù", "10/10/2026", "2 người lớn", dinhDangTien(4_500_000), 2, "Lào Cai"),
-    DonHang("#HD12348", "Biển Phú Quốc", "01/09/2026", "3 người lớn", dinhDangTien(15_000_000), 3, "Kiên Giang")
-)
-
 class DonAdapter(
-    private val danhSachDon: List<DonHang>,
-    private val onClick: (DonHang) -> Unit
+    private var danhSachDon: List<DonDat> = emptyList(),
+    private val onClick: (DonDat) -> Unit
 ) : RecyclerView.Adapter<DonAdapter.DonViewHolder>() {
 
     class DonViewHolder(view: View) : RecyclerView.ViewHolder(view) {
@@ -39,6 +24,11 @@ class DonAdapter(
         val tvTongTien: TextView = view.findViewById(R.id.tv_tong_tien)
     }
 
+    fun capNhat(danhSachMoi: List<DonDat>) {
+        danhSachDon = danhSachMoi
+        notifyDataSetChanged()
+    }
+
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): DonViewHolder {
         val view = LayoutInflater.from(parent.context)
             .inflate(R.layout.item_a08_don, parent, false)
@@ -47,28 +37,36 @@ class DonAdapter(
 
     override fun onBindViewHolder(holder: DonViewHolder, position: Int) {
         val don = danhSachDon[position]
-        holder.tvMaDon.text = don.maDon
+        holder.tvMaDon.text = don.id
         holder.tvTenTour.text = don.tenTour
-        holder.tvNgay.text = don.ngay
-        holder.tvSoNguoi.text = don.soNguoi
-        holder.tvTongTien.text = don.tongTien
+        holder.tvNgay.text = if (don.ngayDi > 0L) dinhDangNgay(don.ngayDi) else ""
+        holder.tvSoNguoi.text = if (don.soTreEm > 0L) {
+            "${don.soNguoiLon} người lớn, ${don.soTreEm} trẻ em"
+        } else {
+            "${don.soNguoiLon} người lớn"
+        }
+        holder.tvTongTien.text = dinhDangTien(don.tongTien)
 
         when (don.trangThai) {
-            0 -> {
+            DonDat.CHO_XAC_NHAN -> {
                 holder.tvTrangThai.text = "Chờ xác nhận"
                 holder.tvTrangThai.setBackgroundResource(R.drawable.bg_nhan_xam)
             }
-            1 -> {
+            DonDat.DA_XAC_NHAN -> {
                 holder.tvTrangThai.text = "Đã xác nhận"
                 holder.tvTrangThai.setBackgroundResource(R.drawable.bg_nhan_xanh_duong)
             }
-            2 -> {
+            DonDat.HOAN_THANH -> {
                 holder.tvTrangThai.text = "Hoàn thành"
                 holder.tvTrangThai.setBackgroundResource(R.drawable.bg_nhan_xanh)
             }
-            3 -> {
+            DonDat.DA_HUY -> {
                 holder.tvTrangThai.text = "Đã hủy"
                 holder.tvTrangThai.setBackgroundResource(R.drawable.bg_nhan_do)
+            }
+            else -> {
+                holder.tvTrangThai.text = don.trangThai
+                holder.tvTrangThai.setBackgroundResource(R.drawable.bg_nhan_xam)
             }
         }
 

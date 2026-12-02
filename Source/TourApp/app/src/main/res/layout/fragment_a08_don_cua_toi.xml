@@ -25,12 +25,14 @@
         android:layout_marginBottom="8dp">
 
         <com.google.android.material.chip.ChipGroup
+            android:id="@+id/cg_trang_thai"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             app:singleSelection="true"
             app:selectionRequired="true">
 
             <com.google.android.material.chip.Chip
+                android:id="@+id/chip_tat_ca"
                 style="@style/Widget.Material3.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -38,24 +40,28 @@
                 android:checked="true" />
 
             <com.google.android.material.chip.Chip
+                android:id="@+id/chip_cho_xac_nhan"
                 style="@style/Widget.Material3.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/a08_cho_xac_nhan" />
 
             <com.google.android.material.chip.Chip
+                android:id="@+id/chip_da_xac_nhan"
                 style="@style/Widget.Material3.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/a08_da_xac_nhan" />
 
             <com.google.android.material.chip.Chip
+                android:id="@+id/chip_hoan_thanh"
                 style="@style/Widget.Material3.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/a08_hoan_thanh" />
 
             <com.google.android.material.chip.Chip
+                android:id="@+id/chip_da_huy"
                 style="@style/Widget.Material3.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
