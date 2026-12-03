@@ -98,4 +98,8 @@
     <string name="a03_ngay_dot">%1$s to %2$s</string>
     <string name="a03_gia_dot">Adult %1$s, child %2$s</string>
     <string name="a03_chua_co_dot">No upcoming departures.</string>
+    <string name="a03_can_dang_nhap_tieu_de">Sign in required</string>
+    <string name="a03_can_dang_nhap">Please sign in to book a tour.</string>
+    <string name="a03_dang_nhap">Sign in</string>
+    <string name="a03_huy">Cancel</string>
 </resources>
