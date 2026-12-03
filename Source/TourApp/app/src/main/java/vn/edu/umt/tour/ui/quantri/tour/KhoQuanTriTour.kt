@@ -136,8 +136,8 @@ object KhoQuanTriTour {
 
     /**
      * Thêm (tour.id rỗng) hoặc sửa tour.
-     * Sửa chỉ đổi các trường có trên A14 (tên, điểm đến, số ngày, số đêm, nổi bật, hiện, điểm tập trung,
-     * lịch trình kèm điểm dừng); giaTu (D4 tính từ các đợt), moTa, anh (D6) giữ nguyên.
+     * Sửa chỉ đổi các trường có trên A14 (tên, điểm đến, số ngày, số đêm, nổi bật, hiện, ảnh, điểm tập trung,
+     * lịch trình kèm điểm dừng); giaTu (D4 tính từ các đợt), moTa giữ nguyên.
      * Thêm: đọc mã các tour đang có rồi cấp mã mới Txx.
      */
     fun luuTour(tour: Tour, xong: (maDaLuu: String?, Exception?) -> Unit) {
@@ -284,6 +284,7 @@ fun truongSuaTour(tour: Tour): Map<String, Any> = mapOf(
     "soDem" to tour.soDem,
     "noiBat" to tour.noiBat,
     "hienThi" to tour.hienThi,
+    "anh" to tour.anh,
     "diemTapTrung" to mapOf(
         "ten" to tour.diemTapTrung.ten,
         "viDo" to tour.diemTapTrung.viDo,
@@ -295,8 +296,7 @@ fun truongSuaTour(tour: Tour): Map<String, Any> = mapOf(
 /** Tour mới: thêm các trường A14 chưa có, đủ cấu trúc như Docs/Firestore.md để B, C đọc không lỗi */
 fun tourMoiThanhMap(tour: Tour): Map<String, Any> = truongSuaTour(tour) + mapOf(
     "giaTu" to tour.giaTu,
-    "moTa" to tour.moTa,
-    "anh" to tour.anh
+    "moTa" to tour.moTa
 )
 
 /** "11.9404, 108.4583", hoặc null khi chưa chọn trên bản đồ (cả hai bằng 0) */

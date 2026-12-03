@@ -175,6 +175,21 @@
     <string name="a15_loi_it_hon_da_dat">Đã có %1$d chỗ được đặt, tổng số chỗ không được ít hơn</string>
     <string name="a15_da_luu">Đã lưu đợt khởi hành</string>
 
+    <!-- D6: ảnh tour (A14) -->
+    <string name="a14_them_anh_tu">Thêm ảnh tour</string>
+    <string name="a14_chup_anh">Chụp ảnh</string>
+    <string name="a14_chon_tu_may">Chọn ảnh trong máy</string>
+    <string name="a14_toi_da_anh">Mỗi tour tối đa %1$d ảnh. Xóa bớt ảnh trước khi thêm.</string>
+    <string name="a14_dat_dai_dien">Đặt làm ảnh đại diện</string>
+    <string name="a14_xoa_anh">Xóa ảnh</string>
+    <string name="a14_da_xoa_anh">Đã xóa ảnh. Bấm Lưu để ghi lên Firestore.</string>
+    <string name="a14_khong_doc_anh">Không đọc được ảnh này</string>
+    <string name="a14_chup">Chụp</string>
+    <string name="a14_doi_camera">Đổi camera trước, sau</string>
+    <string name="a14_can_quyen_camera">Cần quyền camera để chụp ảnh tour</string>
+    <string name="a14_khong_mo_camera">Không mở được camera</string>
+    <string name="a14_loi_chup">Chụp không được: %1$s</string>
+
     <!-- D8: điểm tập trung của tour (A14) -->
     <string name="a14_diem_tap_trung">ĐIỂM TẬP TRUNG</string>
     <string name="a14_chua_chon_tap_trung">Chưa chọn điểm tập trung</string>

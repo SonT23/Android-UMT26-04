@@ -12,11 +12,14 @@ import android.widget.Spinner
 import android.widget.TextView
 import android.widget.PopupMenu
 import android.widget.Toast
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.setFragmentResultListener
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -24,7 +27,11 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.materialswitch.MaterialSwitch
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import vn.edu.umt.tour.R
+import vn.edu.umt.tour.data.AnhTour
 import vn.edu.umt.tour.model.DiemDen
 import vn.edu.umt.tour.model.DiemTapTrung
 import vn.edu.umt.tour.model.Tour
@@ -32,7 +39,7 @@ import java.util.Collections
 
 /**
  * Dữ liệu của A14 cần giữ khi xoay máy (Fragment bị tạo lại, ViewModel thì không):
- * tour gốc đọc từ Firestore, danh sách điểm đến cho Spinner, lịch trình đang soạn, điểm tập trung (D8).
+ * tour gốc đọc từ Firestore, danh sách điểm đến cho Spinner, lịch trình đang soạn, ảnh (D6), điểm tập trung (D8).
  * Các ô nhập và công tắc tự giữ giá trị khi xoay máy nên không cần để ở đây.
  */
 class ThemSuaTourViewModel : ViewModel() {
@@ -41,13 +48,15 @@ class ThemSuaTourViewModel : ViewModel() {
     var dsDiemDen: List<DiemDen> = emptyList()
     val ngay = ArrayList<NgayMau>()
     var diemTapTrung = DiemTapTrung()
+    val anh = ArrayList<String>() // chuỗi ảnh đã nén (AnhTour), ảnh đầu là ảnh đại diện
 }
 
 // A14 Thêm, sửa tour: ảnh, thông tin tour, hai công tắc, lịch trình nhiều ngày.
 // D3: mở bằng newInstance(maTour); mã null là thêm mới. Đọc tour và điểm đến từ Firestore, Lưu ghi lên Firestore.
 // D5 Lịch trình: thêm ngày, sửa tiêu đề ngày, xóa ngày (đánh số lại), kéo thả đổi thứ tự.
 // D8: điểm tập trung chọn trên bản đồ (A24); điểm dừng từng ngày sửa ở A14 Điểm dừng (menu của ngày).
-// Chụp ảnh (D6), lưu nháp khi mất mạng (D7) làm sau.
+// D6: ảnh tour chụp bằng CameraX (ChupAnhFragment) hoặc chọn trong máy, nén nhỏ rồi lưu cùng tour.
+// Lưu nháp khi mất mạng (D7) làm sau.
 class ThemSuaTourFragment : Fragment() {
 
     private val vm: ThemSuaTourViewModel by viewModels()
@@ -56,8 +65,24 @@ class ThemSuaTourFragment : Fragment() {
     private val ngay get() = vm.ngay
     private var adapter: NgayAdapter? = null
 
+    // D6: chọn ảnh trong máy bằng Photo Picker của Android (không phải xin quyền đọc bộ nhớ)
+    private val chonAnh = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        if (uri == null) return@registerForActivityResult
+        lifecycleScope.launch {
+            val ctx = requireContext().applicationContext
+            val chuoi = withContext(Dispatchers.Default) { AnhTour.docTuUri(ctx, uri)?.let { AnhTour.nen(it) } }
+            if (chuoi == null) {
+                Toast.makeText(ctx, R.string.a14_khong_doc_anh, Toast.LENGTH_SHORT).show()
+            } else {
+                themAnh(chuoi)
+            }
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // D6: ảnh vừa chụp ở ChupAnhFragment
+        setFragmentResultListener(KQ_ANH) { _, b -> b.getString(ChupAnhFragment.ANH)?.let { themAnh(it) } }
         // D8: kết quả của A24 (điểm tập trung) và của A14 Điểm dừng. Nghe theo vòng đời Fragment
         // (không phải của view) vì khi mở hai màn hình đó, view của A14 bị hủy rồi tạo lại.
         setFragmentResultListener(KQ_TAP_TRUNG) { _, b ->
@@ -193,10 +218,9 @@ class ThemSuaTourFragment : Fragment() {
             moManHinhD(moO)
         }
 
-        // Thêm ảnh: chọn ảnh từ máy hoặc chụp bằng camera làm sau
-        view.findViewById<LinearLayout>(R.id.themAnhLL).setOnClickListener {
-            Toast.makeText(requireContext(), R.string.a14_them_anh, Toast.LENGTH_SHORT).show()
-        }
+        // D6 Thêm ảnh: chụp bằng camera hoặc chọn trong máy, tối đa AnhTour.SO_ANH_TOI_DA ảnh
+        hienAnh(view)
+        view.findViewById<LinearLayout>(R.id.themAnhLL).setOnClickListener { hoiThemAnh() }
 
         // Lưu: tên không trống, số ngày từ 1, số đêm không lớn hơn số ngày, đã có điểm đến để chọn
         luuTV.setOnClickListener {
@@ -235,7 +259,7 @@ class ThemSuaTourFragment : Fragment() {
             }
 
             if (hopLe && diem != null) {
-                // Sửa: giữ các trường A14 không có (giá, mô tả, ảnh) bằng copy từ tour gốc
+                // Sửa: giữ các trường A14 không có (giá, mô tả) bằng copy từ tour gốc
                 val goc = vm.tourGoc ?: Tour()
                 val tour = goc.copy(
                     ten = ten,
@@ -245,6 +269,7 @@ class ThemSuaTourFragment : Fragment() {
                     soDem = soDem.toLong(),
                     noiBat = noiBatSW.isChecked,
                     hienThi = hienSW.isChecked,
+                    anh = vm.anh.toList(),
                     diemTapTrung = vm.diemTapTrung,
                     lichTrinh = ngay.map { it.thanhNgayLichTrinh() }
                 )
@@ -300,6 +325,9 @@ class ThemSuaTourFragment : Fragment() {
                     vm.tourGoc = tour
                     vm.diemTapTrung = tour.diemTapTrung
                     hienTapTrung(view)
+                    vm.anh.clear()
+                    vm.anh.addAll(tour.anh.filter { AnhTour.laAnhNen(it) })
+                    hienAnh(view)
                     ngay.clear()
                     ngay.addAll(tour.lichTrinh.sortedBy { it.ngay }.map { it.thanhNgayMau() })
                     adapter?.notifyDataSetChanged()
@@ -330,6 +358,7 @@ class ThemSuaTourFragment : Fragment() {
         // Khóa trong arguments: mã tour đang sửa, null là thêm mới
         const val MA_TOUR = "ma_tour"
         private const val KQ_TAP_TRUNG = "a14_tap_trung"
+        private const val KQ_ANH = "a14_anh"
 
         fun newInstance(maTour: String?) = ThemSuaTourFragment().apply {
             arguments = Bundle().apply { putString(MA_TOUR, maTour) }
@@ -339,6 +368,67 @@ class ThemSuaTourFragment : Fragment() {
     override fun onDestroyView() {
         super.onDestroyView()
         adapter = null
+    }
+
+    // ---------- D6 Ảnh tour ----------
+
+    private fun hoiThemAnh() {
+        if (vm.anh.size >= AnhTour.SO_ANH_TOI_DA) {
+            Toast.makeText(requireContext(), getString(R.string.a14_toi_da_anh, AnhTour.SO_ANH_TOI_DA), Toast.LENGTH_LONG).show()
+            return
+        }
+        val cachThem = arrayOf(getString(R.string.a14_chup_anh), getString(R.string.a14_chon_tu_may))
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.a14_them_anh_tu)
+            .setItems(cachThem) { _, i ->
+                if (i == 0) {
+                    moManHinhD(ChupAnhFragment.newInstance(KQ_ANH))
+                } else {
+                    chonAnh.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                }
+            }
+            .show()
+    }
+
+    private fun themAnh(chuoi: String) {
+        if (vm.anh.size >= AnhTour.SO_ANH_TOI_DA) return
+        vm.anh.add(chuoi)
+        view?.let { hienAnh(it) }
+    }
+
+    // Vẽ lại hàng ảnh: mỗi ảnh một ô 72dp, ảnh đầu có chữ "Đại diện"; bấm ô thì mở menu
+    private fun hienAnh(view: View) {
+        val hang = view.findViewById<LinearLayout>(R.id.anhLL)
+        hang.removeAllViews()
+        for ((i, chuoi) in vm.anh.withIndex()) {
+            val o = layoutInflater.inflate(R.layout.item_a14_anh, hang, false)
+            val anhIV = o.findViewById<ImageView>(R.id.anhIV)
+            anhIV.setImageBitmap(AnhTour.giaiMa(chuoi))
+            anhIV.clipToOutline = true // bo góc theo nền bg_anh_trong
+            o.findViewById<View>(R.id.daiDienTV).visibility = if (i == 0) View.VISIBLE else View.GONE
+            o.setOnClickListener { nut -> menuAnh(nut, i) }
+            hang.addView(o)
+        }
+        view.findViewById<LinearLayout>(R.id.themAnhLL).visibility =
+            if (vm.anh.size >= AnhTour.SO_ANH_TOI_DA) View.GONE else View.VISIBLE
+    }
+
+    private fun menuAnh(nut: View, viTri: Int) {
+        val menu = PopupMenu(requireContext(), nut)
+        if (viTri > 0) menu.menu.add(0, 1, 0, R.string.a14_dat_dai_dien)
+        menu.menu.add(0, 2, 1, R.string.a14_xoa_anh)
+        menu.setOnMenuItemClickListener { muc ->
+            if (viTri !in vm.anh.indices) return@setOnMenuItemClickListener true
+            if (muc.itemId == 1) {
+                vm.anh.add(0, vm.anh.removeAt(viTri))
+            } else {
+                vm.anh.removeAt(viTri)
+                Toast.makeText(requireContext(), R.string.a14_da_xoa_anh, Toast.LENGTH_SHORT).show()
+            }
+            view?.let { hienAnh(it) }
+            true
+        }
+        menu.show()
     }
 
     // D8: tên và tọa độ điểm tập trung; chưa chọn thì hiện "Chưa chọn điểm tập trung"

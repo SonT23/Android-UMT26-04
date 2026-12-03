@@ -1,5 +1,6 @@
 package vn.edu.umt.tour.ui.quantri.tour
 
+import android.content.res.ColorStateList
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -7,7 +8,9 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.color.MaterialColors
 import vn.edu.umt.tour.R
+import vn.edu.umt.tour.data.AnhTour
 import vn.edu.umt.tour.model.Tour
 
 // Một thẻ ở A13: tour đọc từ Firestore kèm số đợt đang mở của tour đó
@@ -24,6 +27,7 @@ class TourAdapter(private val tours: List<DongTour>) :
     var onTuyChonClick: ((nut: View, dong: DongTour) -> Unit)? = null
 
     inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        val anhIV = itemView.findViewById<ImageView>(R.id.anhIV)
         val tenTV = itemView.findViewById<TextView>(R.id.tenTV)
         val moTaTV = itemView.findViewById<TextView>(R.id.moTaTV)
         val trangThaiTV = itemView.findViewById<TextView>(R.id.trangThaiTV)
@@ -62,6 +66,24 @@ class TourAdapter(private val tours: List<DongTour>) :
         // "Đà Lạt, 3 ngày 2 đêm"
         holder.moTaTV.text = context.getString(R.string.a13_mo_ta_dong, tour.tenDiemDen, tour.soNgay, tour.soDem)
         holder.soDotTV.text = context.getString(R.string.a13_so_dot, dong.soDotMo)
+
+        // D6: ảnh đại diện (ảnh đầu của tour.anh); chưa có ảnh thì giữ hình giữ chỗ
+        val anh = tour.anh.firstOrNull()?.let { AnhTour.giaiMa(it) }
+        if (anh != null) {
+            holder.anhIV.setImageBitmap(anh)
+            holder.anhIV.setPadding(0, 0, 0, 0)
+            holder.anhIV.scaleType = ImageView.ScaleType.CENTER_CROP
+            holder.anhIV.imageTintList = null
+            holder.anhIV.clipToOutline = true
+        } else {
+            val dem = (24 * context.resources.displayMetrics.density).toInt()
+            holder.anhIV.setImageResource(R.drawable.ic_image)
+            holder.anhIV.setPadding(dem, dem, dem, dem)
+            holder.anhIV.scaleType = ImageView.ScaleType.FIT_CENTER
+            holder.anhIV.imageTintList = ColorStateList.valueOf(
+                MaterialColors.getColor(holder.anhIV, com.google.android.material.R.attr.colorOutline)
+            )
+        }
 
         // Dòng được dùng lại khi cuộn nên phải gán đủ cả hai trường hợp
         if (tour.hienThi) {
