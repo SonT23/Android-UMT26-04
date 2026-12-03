@@ -2,6 +2,7 @@ package vn.edu.umt.tour.ui.auth
 
 import androidx.lifecycle.ViewModel
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.FirebaseAuthException
 import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException
 import com.google.firebase.auth.FirebaseAuthInvalidUserException
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -34,8 +35,12 @@ internal class DangNhapViewModel : ViewModel() {
                 }
             }
             .addOnFailureListener { loi ->
-                val thongBao = when (loi) {
-                    is FirebaseAuthInvalidCredentialsException, is FirebaseAuthInvalidUserException ->
+                val maLoi = (loi as? FirebaseAuthException)?.errorCode
+                val thongBao = when {
+                    maLoi == "ERROR_OPERATION_NOT_ALLOWED" -> R.string.xac_thuc_chua_bat_email
+                    maLoi == "ERROR_USER_DISABLED" -> R.string.a06_tai_khoan_bi_khoa
+                    maLoi == "ERROR_INVALID_EMAIL" -> R.string.a07_loi_email
+                    loi is FirebaseAuthInvalidCredentialsException || loi is FirebaseAuthInvalidUserException ->
                         R.string.a06_sai_thong_tin
                     else -> R.string.a06_loi_dang_nhap
                 }

@@ -51,10 +51,10 @@ class DangNhapFragment : Fragment() {
         emailTIL.editText?.doAfterTextChanged { emailTIL.error = null }
         matKhauTIL.editText?.doAfterTextChanged { matKhauTIL.error = null }
         dangNhapBtn.setOnClickListener {
-            val email = emailTIL.editText?.text.toString().trim()
+            val email = emailTIL.editText?.text?.toString().orEmpty().trim()
             val matKhau = matKhauTIL.editText?.text?.toString().orEmpty()
-            if (!email.laEmailHopLe()) emailTIL.error = getString(R.string.a07_loi_email)
-            if (matKhau.isEmpty()) matKhauTIL.error = getString(R.string.a06_nhap_mat_khau)
+            emailTIL.error = if (email.laEmailHopLe()) null else getString(R.string.a07_loi_email)
+            matKhauTIL.error = if (matKhau.isEmpty()) getString(R.string.a06_nhap_mat_khau) else null
             if (emailTIL.error != null || matKhauTIL.error != null) return@setOnClickListener
 
             if (activity is AuthActivity) {
@@ -96,7 +96,13 @@ class DangNhapFragment : Fragment() {
                         }
                         is DangNhapViewModel.TrangThai.Loi -> {
                             dangNhap.xoaKetQua()
-                            Toast.makeText(requireContext(), trangThai.thongBao, Toast.LENGTH_LONG).show()
+                            when (trangThai.thongBao) {
+                                R.string.a07_loi_email -> emailTIL.error = getString(trangThai.thongBao)
+                                R.string.a06_sai_thong_tin -> matKhauTIL.error = getString(trangThai.thongBao)
+                                else -> Toast.makeText(
+                                    requireContext(), trangThai.thongBao, Toast.LENGTH_LONG
+                                ).show()
+                            }
                         }
                         else -> Unit
                     }

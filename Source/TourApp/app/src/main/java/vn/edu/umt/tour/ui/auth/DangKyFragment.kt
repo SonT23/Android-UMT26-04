@@ -17,6 +17,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.material.textfield.TextInputLayout
+import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.launch
 import vn.edu.umt.tour.R
 import vn.edu.umt.tour.model.NguoiDung
@@ -64,6 +65,8 @@ class DangKyFragment : Fragment() {
         }
 
         val dangKyBtn = view.findViewById<Button>(R.id.dangKyBtn)
+        val quayLai = view.findViewById<ImageView>(R.id.quayLaiIV)
+        val moDangNhap = view.findViewById<TextView>(R.id.dangNhapTV)
         val giuFormKhiDangGui = object : OnBackPressedCallback(false) {
             override fun handleOnBackPressed() = Unit
         }
@@ -91,34 +94,42 @@ class DangKyFragment : Fragment() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 dangKy.trangThai.collect { trangThai ->
-                    val dangGui = trangThai == R.string.a07_dang_gui
+                    val dangGui = trangThai == DangKyViewModel.TrangThai.DangGui
                     dangKyBtn.isEnabled = !dangGui
                     dangKyBtn.setText(if (dangGui) R.string.a07_dang_gui else R.string.a07_dang_ky)
                     giuFormKhiDangGui.isEnabled = dangGui
+                    quayLai.isEnabled = !dangGui
+                    moDangNhap.isEnabled = !dangGui
                     when (trangThai) {
-                        R.string.a07_thanh_cong -> {
+                        is DangKyViewModel.TrangThai.DaDangKy -> {
                             dangKy.xoaThongBao()
-                            Toast.makeText(requireContext(), trangThai, Toast.LENGTH_SHORT).show()
-                            quayVeDangNhap()
+                            if (FirebaseAuth.getInstance().currentUser?.uid == trangThai.uid) {
+                                vaoPhanTaiKhoan(requireActivity(), trangThai.hoSo)
+                            }
                         }
-                        R.string.a07_email_da_dung -> {
+                        is DangKyViewModel.TrangThai.Loi -> {
                             dangKy.xoaThongBao()
-                            emailTIL.error = getString(trangThai)
+                            when (trangThai.thongBao) {
+                                R.string.a07_email_da_dung, R.string.a07_loi_email ->
+                                    emailTIL.error = getString(trangThai.thongBao)
+                                R.string.a07_mat_khau_firebase ->
+                                    matKhauTIL.error = getString(trangThai.thongBao)
+                                else -> Toast.makeText(
+                                    requireContext(), trangThai.thongBao, Toast.LENGTH_LONG
+                                ).show()
+                            }
                         }
-                        R.string.a07_loi_dang_ky -> {
-                            dangKy.xoaThongBao()
-                            Toast.makeText(requireContext(), trangThai, Toast.LENGTH_LONG).show()
-                        }
+                        else -> Unit
                     }
                 }
             }
         }
 
         // Nút ← và "Đã có tài khoản? Đăng nhập": quay về A06 Đăng nhập (màn hình đã mở A07)
-        view.findViewById<ImageView>(R.id.quayLaiIV).setOnClickListener {
+        quayLai.setOnClickListener {
             quayVeDangNhap()
         }
-        view.findViewById<TextView>(R.id.dangNhapTV).setOnClickListener {
+        moDangNhap.setOnClickListener {
             quayVeDangNhap()
         }
     }

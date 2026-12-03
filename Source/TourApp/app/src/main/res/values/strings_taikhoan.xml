@@ -36,6 +36,7 @@
     <string name="a06_nhap_mat_khau">Nhập mật khẩu</string>
     <string name="a06_sai_thong_tin">Email hoặc mật khẩu không đúng.</string>
     <string name="a06_loi_dang_nhap">Chưa đăng nhập được. Hãy kiểm tra kết nối và thử lại.</string>
+    <string name="xac_thuc_chua_bat_email">Dự án Firebase chưa bật xác thực bằng email và mật khẩu.</string>
     <string name="a06_thieu_ho_so">Tài khoản chưa có hồ sơ. Hãy hoàn tất đăng ký.</string>
     <string name="a06_tai_khoan_bi_khoa">Tài khoản đã bị khóa.</string>
     <string name="a06_loi_doc_ho_so">Chưa kiểm tra được hồ sơ. Hãy kiểm tra kết nối và thử lại.</string>
@@ -60,13 +61,15 @@
     <string name="a07_loi_so_dien_thoai">Số điện thoại cần đủ 10 chữ số, bắt đầu bằng 0</string>
     <string name="a07_loi_nhap_lai">Mật khẩu nhập lại không khớp</string>
     <string name="a07_loi_dong_y">Bạn cần đồng ý với điều khoản sử dụng</string>
-    <string name="a07_thanh_cong">Đăng ký thành công. Mời bạn đăng nhập.</string>
     <string name="a07_dang_gui">Đang tạo tài khoản…</string>
     <string name="a07_email_da_dung">Email này đã được dùng. Hãy đăng nhập hoặc đặt lại mật khẩu.</string>
     <string name="a07_loi_dang_ky">Chưa tạo được tài khoản. Hãy kiểm tra kết nối và thử lại.</string>
+    <string name="a07_mat_khau_firebase">Mật khẩu chưa đạt yêu cầu bảo mật. Hãy dùng mật khẩu mạnh hơn.</string>
+    <string name="a07_loi_ghi_ho_so">Chưa lưu được hồ sơ. Hãy đăng ký lại bằng cùng email và mật khẩu.</string>
 
     <!-- A10 Tài khoản -->
     <string name="a10_tieu_de">Tài khoản</string>
+    <string name="a10_chua_dang_nhap">Đăng nhập để xem thông tin tài khoản</string>
     <string name="a10_doi_anh">Đổi ảnh đại diện</string>
     <string name="a10_thong_tin_ca_nhan">Thông tin cá nhân</string>
     <string name="a10_ho_ten">Họ và tên</string>
