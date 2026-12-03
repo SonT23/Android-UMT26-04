@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- D6: một ảnh của tour ở A14. Ảnh đầu tiên là ảnh đại diện (hiện chữ "Đại diện"). Bấm để mở menu. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="72dp"
+    android:layout_height="72dp"
+    android:layout_marginEnd="@dimen/space_s"
+    android:background="?attr/selectableItemBackground">
+
+    <ImageView
+        android:id="@+id/anhIV"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_anh_trong"
+        android:contentDescription="@string/a14_anh_tour"
+        android:scaleType="centerCrop" />
+
+    <TextView
+        android:id="@+id/daiDienTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|start"
+        android:layout_margin="@dimen/space_xs"
+        android:background="@drawable/bg_nhan_xam"
+        android:paddingStart="6dp"
+        android:paddingEnd="6dp"
+        android:text="@string/a14_dai_dien"
+        android:textAppearance="?attr/textAppearanceLabelSmall"
+        android:textColor="?attr/colorOnSurfaceVariant"
+        android:visibility="gone" />
+</FrameLayout>

@@ -13,11 +13,12 @@ import androidx.room.RoomDatabase
  * Khi version tăng, fallbackToDestructiveMigration xóa các bảng cũ rồi tạo lại,
  * nên dữ liệu Room trên máy (yêu thích, đã xem…) mất một lần. Chấp nhận được khi đang làm đồ án.
  *
- * Bảng hiện có: yeu_thich (Sơn, B5), da_xem (Sơn, B6), lich_su_tim (Sơn, B4).
+ * Bảng hiện có: yeu_thich (Sơn, B5), da_xem (Sơn, B6), lich_su_tim (Sơn, B4), nhap_tour (Phúc, D7).
+ * Version 4: thêm nhap_tour.
  */
 @Database(
-    entities = [YeuThich::class, DaXem::class, LichSuTim::class],
-    version = 3,
+    entities = [YeuThich::class, DaXem::class, LichSuTim::class, NhapTour::class],
+    version = 4,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -27,6 +28,8 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun daXemDao(): DaXemDao
 
     abstract fun lichSuTimDao(): LichSuTimDao
+
+    abstract fun nhapTourDao(): NhapTourDao
 
     companion object {
         // Chỉ tạo một database cho cả app; @Volatile để các luồng đều thấy giá trị mới nhất
