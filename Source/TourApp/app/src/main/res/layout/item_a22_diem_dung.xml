@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Một điểm dừng ở A22: số thứ tự trong vòng tròn, tên, giờ và khoảng cách -->
+<!-- Một điểm dừng ở A22: số thứ tự trong vòng tròn, tên, giờ và khoảng cách. Bấm được (đưa bản đồ tới điểm). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
     android:gravity="center_vertical"
     android:orientation="horizontal"
     android:paddingTop="6dp"

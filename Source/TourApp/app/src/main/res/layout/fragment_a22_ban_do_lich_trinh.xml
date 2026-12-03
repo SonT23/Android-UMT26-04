@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- A22 Bản đồ lịch trình. Bản đồ thật (Google Maps, chức năng B8) làm ở tuần 9;
-     giờ dùng nền xám và vài biểu tượng ghim làm hình giữ chỗ. -->
+<!-- A22 Bản đồ lịch trình (B8): bản đồ OpenStreetMap (thư viện osmdroid) phủ cả màn hình,
+     thanh tên tour, các chip chọn ngày và khối điểm dừng nổi lên trên. -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -8,85 +8,23 @@
     android:layout_height="match_parent"
     android:background="?android:attr/colorBackground">
 
-    <!-- Chỗ của bản đồ -->
-    <View
-        android:id="@+id/banDoV"
+    <!-- Bản đồ kéo dài xuống dưới khối thông tin 28dp (chỗ bo góc) để hai góc bo không lộ nền trắng -->
+    <org.osmdroid.views.MapView
+        android:id="@+id/banDoMV"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:background="?attr/colorSurfaceVariant"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toBottomOf="@+id/duoiBanDoS"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <TextView
-        android:id="@+id/banDoTV"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/a22_ban_do_giu_cho"
-        android:textAppearance="?attr/textAppearanceBodySmall"
-        android:textColor="?attr/colorOutline"
-        app:layout_constraintBottom_toBottomOf="parent"
+    <Space
+        android:id="@+id/duoiBanDoS"
+        android:layout_width="0dp"
+        android:layout_height="28dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.38" />
-
-    <ImageView
-        android:id="@+id/tapTrungIV"
-        android:layout_width="36dp"
-        android:layout_height="36dp"
-        android:contentDescription="@string/a22_diem_tap_trung"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.12"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.30"
-        app:srcCompat="@drawable/ic_place"
-        app:tint="?attr/colorTertiary" />
-
-    <ImageView
-        android:id="@+id/ghim1IV"
-        android:layout_width="36dp"
-        android:layout_height="36dp"
-        android:contentDescription="@string/a22_diem_dung"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.30"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.40"
-        app:srcCompat="@drawable/ic_place"
-        app:tint="?attr/colorPrimary" />
-
-    <ImageView
-        android:id="@+id/ghim2IV"
-        android:layout_width="36dp"
-        android:layout_height="36dp"
-        android:contentDescription="@string/a22_diem_dung"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.52"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.24"
-        app:srcCompat="@drawable/ic_place"
-        app:tint="?attr/colorPrimary" />
-
-    <ImageView
-        android:id="@+id/ghim3IV"
-        android:layout_width="36dp"
-        android:layout_height="36dp"
-        android:contentDescription="@string/a22_diem_dung"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.80"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.16"
-        app:srcCompat="@drawable/ic_place"
-        app:tint="?attr/colorPrimary" />
+        app:layout_constraintTop_toTopOf="@+id/bangDuoiLL" />
 
     <!-- Thanh tên tour nổi trên bản đồ -->
     <LinearLayout
@@ -155,61 +93,50 @@
                 style="@style/Widget.Material3.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:checked="true"
                 android:text="@string/a22_tat_ca" />
 
-            <com.google.android.material.chip.Chip
-                android:id="@+id/ngay1Chip"
-                style="@style/Widget.Material3.Chip.Filter"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/a22_ngay_1" />
-
-            <com.google.android.material.chip.Chip
-                android:id="@+id/ngay2Chip"
-                style="@style/Widget.Material3.Chip.Filter"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:checked="true"
-                android:text="@string/a22_ngay_2" />
-
-            <com.google.android.material.chip.Chip
-                android:id="@+id/ngay3Chip"
-                style="@style/Widget.Material3.Chip.Filter"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/a22_ngay_3" />
+            <!-- Các chip Ngày 1, 2, 3… thêm trong code, mỗi ngày của lịch trình một chip -->
 
         </com.google.android.material.chip.ChipGroup>
     </HorizontalScrollView>
 
+    <!-- Đưa bản đồ về vừa khít mọi điểm dừng của ngày đang chọn -->
     <ImageView
-        android:id="@+id/dinhViIV"
+        android:id="@+id/xemCaIV"
         android:layout_width="48dp"
         android:layout_height="48dp"
         android:layout_marginEnd="@dimen/space_m"
         android:layout_marginBottom="@dimen/space_m"
         android:background="@drawable/bg_tron_trang"
-        android:contentDescription="@string/a22_vi_tri_cua_toi"
+        android:contentDescription="@string/a22_xem_ca_lo_trinh"
         android:padding="12dp"
         app:layout_constraintBottom_toTopOf="@+id/bangDuoiLL"
         app:layout_constraintEnd_toEndOf="parent"
-        app:srcCompat="@drawable/ic_my_location"
+        app:srcCompat="@drawable/ic_xem_ca"
         app:tint="?attr/colorOnSurface" />
 
-    <!-- Khối thông tin sát đáy: ngày đang chọn, các điểm dừng, nút chỉ đường -->
+    <!-- Khối thông tin sát đáy: ngày đang chọn, các điểm dừng, nút chỉ đường.
+         Cao vừa đủ nội dung nhưng không lên quá dưới các chip 160dp, để luôn còn thấy bản đồ;
+         nhiều điểm dừng thì danh sách tự cuộn (diemDungRV cao 0dp, weight 1).
+         Màn hình ngang dùng layout-land/: bản đồ bên trái, khối thông tin bên phải. -->
     <LinearLayout
         android:id="@+id/bangDuoiLL"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginTop="160dp"
         android:background="@drawable/bg_a22_bang_duoi"
         android:orientation="vertical"
         android:paddingStart="@dimen/space_l"
         android:paddingTop="12dp"
         android:paddingEnd="@dimen/space_l"
         android:paddingBottom="@dimen/space_m"
+        app:layout_constrainedHeight="true"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent">
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/chipHSV"
+        app:layout_constraintVertical_bias="1.0">
 
         <View
             android:layout_width="32dp"
@@ -234,10 +161,22 @@
             android:textColor="?attr/colorOnSurface"
             tools:text="Đồi chè và thác Datanla" />
 
+        <!-- Ngày chưa có điểm dừng nào có tọa độ: báo ở đây, bản đồ chỉ hiện điểm tập trung -->
+        <TextView
+            android:id="@+id/chuaCoDiemTV"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_s"
+            android:textAppearance="?attr/textAppearanceBodyMedium"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:visibility="gone"
+            tools:text="Ngày này chưa có điểm dừng trên bản đồ." />
+
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/diemDungRV"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="0dp"
+            android:layout_weight="1"
             android:layout_marginTop="@dimen/space_s"
             tools:itemCount="3"
             tools:listitem="@layout/item_a22_diem_dung" />

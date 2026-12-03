@@ -365,6 +365,6 @@ Giữ lại tới tuần 10 để mở riêng từng màn hình khi làm và tes
 
 ## Thư viện có sẵn
 
-Material 3, Fragment, RecyclerView, SwipeRefreshLayout, ViewModel, Coroutines, Firebase (Authentication, Firestore), Room (KSP), WorkManager, Coil. Phiên bản ở `gradle/libs.versions.toml`.
+Material 3, Fragment, RecyclerView, SwipeRefreshLayout, ViewModel, Coroutines, Firebase (Authentication, Firestore), Room (KSP), WorkManager, Coil, osmdroid (bản đồ OpenStreetMap, B8 và D8 dùng chung, không cần khóa API). Phiên bản ở `gradle/libs.versions.toml`.
 
-Thư viện riêng của module (Google Maps, CameraX, ML Kit, ZXing, MPAndroidChart, Biometric) do người cần tự thêm vào `libs.versions.toml` trong PR chức năng của mình. Coil đang giữ bản 3.4.0: bản 3.5 trở lên cần Kotlin 2.4, Android Studio hiện tại chưa biên dịch được. Firebase BoM giữ bản 34.19.0 cùng lý do: BoM 35 dùng `firebase-auth` 25, cũng cần Kotlin 2.4.
+Thư viện riêng của module (CameraX, ML Kit, ZXing, MPAndroidChart, Biometric) do người cần tự thêm vào `libs.versions.toml` trong PR chức năng của mình. Coil đang giữ bản 3.4.0: bản 3.5 trở lên cần Kotlin 2.4, Android Studio hiện tại chưa biên dịch được. Firebase BoM giữ bản 34.19.0 cùng lý do: BoM 35 dùng `firebase-auth` 25, cũng cần Kotlin 2.4.
