@@ -11,6 +11,7 @@
     <string name="a01_thong_bao">Thông báo</string>
     <string name="a01_yeu_thich">Lưu vào yêu thích</string>
     <string name="a01_anh">Ảnh minh họa</string>
+    <string name="a01_anh_tour">Ảnh tour</string>
 
     <!-- A02 Tìm tour -->
     <string name="a02_tieu_de">Tìm tour</string>
@@ -53,6 +54,7 @@
     <string name="a03_quay_lai">Quay lại</string>
     <string name="a03_chia_se">Chia sẻ tour</string>
     <string name="a03_so_anh">%1$d/%2$d</string>
+    <string name="a03_anh_tiep">Ảnh tour, chạm để xem ảnh tiếp theo</string>
     <string name="a03_moi_nguoi_lon">mỗi người lớn</string>
     <string name="a03_lich_trinh">LỊCH TRÌNH</string>
     <string name="a03_xem_ban_do">Xem bản đồ lịch trình</string>

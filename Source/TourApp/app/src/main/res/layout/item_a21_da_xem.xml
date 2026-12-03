@@ -16,14 +16,29 @@
         android:orientation="vertical"
         android:padding="@dimen/space_s">
 
-        <ImageView
+        <!-- Hình giữ chỗ, ảnh thật của tour (D6) chồng lên trên; chưa có ảnh thì ảnh thật ẩn -->
+        <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="84dp"
-            android:background="@drawable/bg_anh_trong"
-            android:contentDescription="@string/a01_anh"
-            android:padding="28dp"
-            app:srcCompat="@drawable/ic_image"
-            app:tint="?attr/colorOutline" />
+            android:layout_height="84dp">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_anh_trong"
+                android:contentDescription="@string/a01_anh"
+                android:padding="28dp"
+                app:srcCompat="@drawable/ic_image"
+                app:tint="?attr/colorOutline" />
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/anhTourIV"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@string/a01_anh_tour"
+                android:scaleType="centerCrop"
+                android:visibility="gone"
+                app:shapeAppearance="?attr/shapeAppearanceCornerMedium" />
+        </FrameLayout>
 
         <TextView
             android:id="@+id/tenTV"
