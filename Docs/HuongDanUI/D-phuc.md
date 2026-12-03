@@ -23,7 +23,7 @@
 | A14 | [A14-them-sua-tour.png](../Figma/D-quan-tri-tour/A14-them-sua-tour.png) | `fragment_a14_them_sua_tour.xml`, `item_a14_ngay.xml` | `ThemSuaTourFragment`, `NgayAdapter` | Đã xong |
 | A24 | [A24-chon-vi-tri.png](../Figma/D-quan-tri-tour/A24-chon-vi-tri.png) | `fragment_a24_chon_vi_tri.xml` | `ChonViTriFragment` | Đã xong |
 
-Từ tuần 9, A12, A13, A14, A15 đọc, ghi Firestore qua `KhoQuanTriTour.kt` (xem mục "Tuần 9: nối Firestore" ở cuối). A24 vẫn dùng dữ liệu mẫu trong `DuLieuMau.kt`. Màu đều lấy từ thuộc tính theme nên giao diện tối tự đổi theo.
+Từ tuần 9, A12, A13, A14, A15 đọc, ghi Firestore qua `KhoQuanTriTour.kt` (xem mục "Tuần 9: nối Firestore" ở cuối). A24 là bản đồ OpenStreetMap thật (D8, xem mục "D8 Chọn vị trí trên bản đồ"). Màu đều lấy từ thuộc tính theme nên giao diện tối tự đổi theo.
 
 Chỗ khác với ảnh Figma:
 
@@ -31,7 +31,8 @@ Chỗ khác với ảnh Figma:
 - A13: nút ba chấm của thẻ mở menu Sửa, Đợt khởi hành, Ẩn hoặc Hiện (D2). Chip lọc và ô tìm (bấm nút tìm trên bàn phím) lọc trên dữ liệu Firestore.
 - A15: đọc các đợt của tour từ Firestore (D4). Nút "Đóng đợt", "Hủy đợt" hỏi lại rồi đổi `trangThai`; thêm, sửa đợt ở màn hình riêng `SuaDotFragment` (chọn ngày bằng MaterialDatePicker).
 - A14: ảnh là ô giữ chỗ (chụp ảnh là D6); dải báo lưu nháp ẩn cho tới khi làm D7. Lịch trình kéo thả, sửa, xóa ngày được (D5). Bấm "Lưu" kiểm tra tên trống, số ngày từ 1, số đêm không lớn hơn số ngày, rồi ghi lên Firestore (D3).
-- A24: nền xám và ghim cố định thay cho bản đồ thật.
+- A24: bản đồ OpenStreetMap (osmdroid, dùng chung với B8) thay cho Google Maps, vì không cần khóa API và tài khoản thanh toán.
+- A14 có thêm mục "Điểm tập trung" và màn hình "Điểm dừng" của từng ngày (D8), không có trong Figma.
 
 Nên làm theo thứ tự trong bảng: ba màn hình danh sách trước, form dài A14 sau, A24 cuối.
 
@@ -84,7 +85,7 @@ Dữ liệu mẫu đặt trong file `DuLieuMau.kt` của package mình: các l�
 
 ### A24 Chọn vị trí
 
-- Bản đồ thật (Google Maps, chức năng D8) làm ở tuần 9. Giờ dùng một `View` nền `?attr/colorSurfaceVariant` chiếm cả màn hình làm hình giữ chỗ.
+- Bản đồ: `org.osmdroid.views.MapView` chiếm cả màn hình (D8).
 - Ô tìm bo tròn phía trên có `ic_arrow_back`; `ImageView` `ic_place` màu `?attr/colorPrimary` ở chính giữa; dòng gợi ý "Kéo bản đồ để đặt ghim"; nút tròn `ic_my_location` (nền `bg_tron_trang`).
 - Khối thông tin sát đáy nền `?attr/colorSurface`: nhãn "Vị trí điểm đến", tên địa điểm, tọa độ, nút chính "Dùng vị trí này".
 
@@ -125,6 +126,16 @@ Các commit tiếp theo: `[+] Layout A12 Sửa điểm đến`, `[+] Layout A13 
 - D4: A15 mở bằng `DotKhoiHanhFragment.newInstance(maTour)` (menu "Đợt khởi hành" ở A13). Thêm đợt mã mới `DTxx`, `daDat = 0`; sửa không đụng `daDat`. Kiểm tra: ngày về không trước ngày đi, giá trẻ em từ 0 đến giá người lớn, tổng chỗ không ít hơn số đã đặt, đợt đã có người đặt thì chỉ đóng, không hủy. Nút "Hủy đợt" chạy trong transaction, đọc lại `daDat` ngay lúc ghi. Sau mỗi lần lưu, đóng, hủy: `giaTu` của tour = giá người lớn thấp nhất trong các đợt đang mở (không còn đợt mở thì giữ giá cũ).
 - Ngày đi, ngày về lưu là 0:00 giờ Việt Nam như dữ liệu mẫu. MaterialDatePicker trả 0:00 giờ UTC nên đổi qua `ngayChonSangGioVN`, `gioVNSangNgayChon` (có unit test), hiện bằng `ngayVN` để máy đặt múi giờ khác vẫn đúng ngày.
 
+## D8 Chọn vị trí trên bản đồ (A24)
+
+- Bản đồ OpenStreetMap bằng osmdroid, cấu hình giống B8 (`userAgentValue` là tên gói, ảnh bản đồ để trong cache). Dòng "© OpenStreetMap contributors" luôn hiện ngay trên khối dưới.
+- Ghim đứng yên, người dùng kéo bản đồ. Tọa độ là điểm nằm dưới **mũi ghim**: `setMapCenterOffset` dời tâm bản đồ về mũi ghim để `setCenter` đặt điểm đúng chỗ, còn đọc tọa độ thì dùng `projection.fromPixels` tại mũi ghim (`mapCenter` của osmdroid lấy giữa khung, không tính phần dời).
+- Dừng kéo 0,4 giây (`DelayedMapListener`) thì Geocoder tìm tên địa điểm. Ô tìm: Geocoder đổi chữ ra tọa độ, tên lấy đúng chữ người dùng gõ. Nút tròn: xin quyền vị trí rồi về vị trí của máy (`LocationManagerCompat.getCurrentLocation`). Máy không có Geocoder hoặc mất mạng thì vẫn chọn được, chỉ không có tên.
+- Mở bằng `ChonViTriFragment.newInstance(khoaKetQua, viDo, kinhDo, ten, nhan)`; bấm "Dùng vị trí này" thì gửi `ViTriChon` qua `setFragmentResult(khoaKetQua, ...)` rồi đóng. Màn hình gọi đăng ký `setFragmentResultListener` trong `onCreate` (theo vòng đời Fragment, vì view của nó bị hủy khi mở A24).
+- Tọa độ làm tròn 6 chữ số. Chưa kéo bản đồ thì giữ đúng tọa độ cũ.
+- Nơi dùng: A12 Sửa điểm đến (`diem_den.viDo`, `kinhDo`); A14 Điểm tập trung (`tour.diemTapTrung`, bấm tên để sửa); A14 Điểm dừng, mở từ menu của mỗi ngày (`tour.lichTrinh[].diemDung[]`: tên, giờ `HH:mm`, tọa độ, xếp theo giờ). Điểm dừng chỉ lên Firestore khi bấm Lưu ở A14.
+- Hàm thuần ở `ViTri.kt` (làm tròn, kiểm tra và chuẩn hóa giờ, ghép tên địa chỉ, bỏ mã Plus Code) có unit test `ViTriTest`.
+
 ## Việc làm sau
 
-D6 chụp ảnh (CameraX), D7 lưu nháp bằng Room, D8 bản đồ thật.
+D6 chụp ảnh (CameraX), D7 lưu nháp bằng Room.
