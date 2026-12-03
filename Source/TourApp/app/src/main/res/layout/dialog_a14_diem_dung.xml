@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- D8: hộp thoại nhập tên, giờ của một điểm dừng (A14 Điểm dừng).
+     Bọc LinearLayout có padding vì hộp thoại bỏ qua margin của view gốc. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/space_l"
+    android:paddingTop="@dimen/space_s"
+    android:paddingEnd="@dimen/space_l">
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/tenTIL"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/a14dd_ten">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/tenET"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="textCapSentences"
+            android:maxLength="80" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/gioTIL"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_s"
+        android:hint="@string/a14dd_gio">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/gioET"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="time"
+            android:maxLength="5" />
+    </com.google.android.material.textfield.TextInputLayout>
+</LinearLayout>

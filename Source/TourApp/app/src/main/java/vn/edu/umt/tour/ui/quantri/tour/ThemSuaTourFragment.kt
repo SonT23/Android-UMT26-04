@@ -14,6 +14,7 @@ import android.widget.PopupMenu
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.setFragmentResultListener
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.ViewModel
 import androidx.recyclerview.widget.ItemTouchHelper
@@ -25,12 +26,13 @@ import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 import vn.edu.umt.tour.R
 import vn.edu.umt.tour.model.DiemDen
+import vn.edu.umt.tour.model.DiemTapTrung
 import vn.edu.umt.tour.model.Tour
 import java.util.Collections
 
 /**
  * Dữ liệu của A14 cần giữ khi xoay máy (Fragment bị tạo lại, ViewModel thì không):
- * tour gốc đọc từ Firestore, danh sách điểm đến cho Spinner, lịch trình đang soạn.
+ * tour gốc đọc từ Firestore, danh sách điểm đến cho Spinner, lịch trình đang soạn, điểm tập trung (D8).
  * Các ô nhập và công tắc tự giữ giá trị khi xoay máy nên không cần để ở đây.
  */
 class ThemSuaTourViewModel : ViewModel() {
@@ -38,11 +40,13 @@ class ThemSuaTourViewModel : ViewModel() {
     var tourGoc: Tour? = null
     var dsDiemDen: List<DiemDen> = emptyList()
     val ngay = ArrayList<NgayMau>()
+    var diemTapTrung = DiemTapTrung()
 }
 
 // A14 Thêm, sửa tour: ảnh, thông tin tour, hai công tắc, lịch trình nhiều ngày.
 // D3: mở bằng newInstance(maTour); mã null là thêm mới. Đọc tour và điểm đến từ Firestore, Lưu ghi lên Firestore.
 // D5 Lịch trình: thêm ngày, sửa tiêu đề ngày, xóa ngày (đánh số lại), kéo thả đổi thứ tự.
+// D8: điểm tập trung chọn trên bản đồ (A24); điểm dừng từng ngày sửa ở A14 Điểm dừng (menu của ngày).
 // Chụp ảnh (D6), lưu nháp khi mất mạng (D7) làm sau.
 class ThemSuaTourFragment : Fragment() {
 
@@ -51,6 +55,24 @@ class ThemSuaTourFragment : Fragment() {
     // Lịch trình đang soạn nằm trong ViewModel để xoay máy không mất
     private val ngay get() = vm.ngay
     private var adapter: NgayAdapter? = null
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        // D8: kết quả của A24 (điểm tập trung) và của A14 Điểm dừng. Nghe theo vòng đời Fragment
+        // (không phải của view) vì khi mở hai màn hình đó, view của A14 bị hủy rồi tạo lại.
+        setFragmentResultListener(KQ_TAP_TRUNG) { _, b ->
+            val chon = b.thanhViTriChon()
+            vm.diemTapTrung = DiemTapTrung(chon.ten, chon.viDo, chon.kinhDo)
+            view?.let { hienTapTrung(it) }
+        }
+        setFragmentResultListener(DiemDungFragment.KQ_DIEM_DUNG) { _, b ->
+            val viTri = b.getInt(DiemDungFragment.VI_TRI_NGAY)
+            if (viTri in ngay.indices) {
+                ngay[viTri].diemDung = bundleThanhDiemDung(b)
+                adapter?.notifyItemChanged(viTri)
+            }
+        }
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
@@ -103,6 +125,10 @@ class ThemSuaTourFragment : Fragment() {
             menu.setOnMenuItemClickListener { muc ->
                 when (muc.itemId) {
                     R.id.suaNgayMenu -> suaNgay(viTri)
+                    R.id.diemDungMenu -> {
+                        val mot = ngay[viTri]
+                        moManHinhD(DiemDungFragment.newInstance(viTri, mot.thuTu, mot.tieuDe, mot.diemDung))
+                    }
                     R.id.xoaNgayMenu -> hoiXoaNgay(viTri)
                 }
                 true
@@ -150,6 +176,23 @@ class ThemSuaTourFragment : Fragment() {
             adapter.notifyItemInserted(ngay.size - 1)
         }
 
+        // D8 Điểm tập trung: mở A24 ở điểm đã chọn; chưa chọn thì mở ở điểm đến đang chọn trong Spinner
+        hienTapTrung(view)
+        // Bấm vào tên điểm tập trung (đã chọn vị trí) để sửa tên, ví dụ tên Geocoder trả về quá dài
+        view.findViewById<TextView>(R.id.tapTrungTenTV).setOnClickListener {
+            if (daCoToaDo(vm.diemTapTrung.viDo, vm.diemTapTrung.kinhDo)) suaTenTapTrung()
+        }
+        view.findViewById<Button>(R.id.chonTapTrungBtn).setOnClickListener {
+            val dt = vm.diemTapTrung
+            val diemDen = vm.dsDiemDen.getOrNull(diemDenSP.selectedItemPosition)
+            val moO = if (daCoToaDo(dt.viDo, dt.kinhDo) || diemDen == null) {
+                ChonViTriFragment.newInstance(KQ_TAP_TRUNG, dt.viDo, dt.kinhDo, dt.ten, R.string.a24_vi_tri_tap_trung)
+            } else {
+                ChonViTriFragment.newInstance(KQ_TAP_TRUNG, diemDen.viDo, diemDen.kinhDo, "", R.string.a24_vi_tri_tap_trung)
+            }
+            moManHinhD(moO)
+        }
+
         // Thêm ảnh: chọn ảnh từ máy hoặc chụp bằng camera làm sau
         view.findViewById<LinearLayout>(R.id.themAnhLL).setOnClickListener {
             Toast.makeText(requireContext(), R.string.a14_them_anh, Toast.LENGTH_SHORT).show()
@@ -192,7 +235,7 @@ class ThemSuaTourFragment : Fragment() {
             }
 
             if (hopLe && diem != null) {
-                // Sửa: giữ các trường A14 không có (giá, mô tả, ảnh, điểm tập trung) bằng copy từ tour gốc
+                // Sửa: giữ các trường A14 không có (giá, mô tả, ảnh) bằng copy từ tour gốc
                 val goc = vm.tourGoc ?: Tour()
                 val tour = goc.copy(
                     ten = ten,
@@ -202,6 +245,7 @@ class ThemSuaTourFragment : Fragment() {
                     soDem = soDem.toLong(),
                     noiBat = noiBatSW.isChecked,
                     hienThi = hienSW.isChecked,
+                    diemTapTrung = vm.diemTapTrung,
                     lichTrinh = ngay.map { it.thanhNgayLichTrinh() }
                 )
                 luuTV.isEnabled = false
@@ -254,6 +298,8 @@ class ThemSuaTourFragment : Fragment() {
                         return@layTour
                     }
                     vm.tourGoc = tour
+                    vm.diemTapTrung = tour.diemTapTrung
+                    hienTapTrung(view)
                     ngay.clear()
                     ngay.addAll(tour.lichTrinh.sortedBy { it.ngay }.map { it.thanhNgayMau() })
                     adapter?.notifyDataSetChanged()
@@ -283,6 +329,7 @@ class ThemSuaTourFragment : Fragment() {
     companion object {
         // Khóa trong arguments: mã tour đang sửa, null là thêm mới
         const val MA_TOUR = "ma_tour"
+        private const val KQ_TAP_TRUNG = "a14_tap_trung"
 
         fun newInstance(maTour: String?) = ThemSuaTourFragment().apply {
             arguments = Bundle().apply { putString(MA_TOUR, maTour) }
@@ -292,6 +339,48 @@ class ThemSuaTourFragment : Fragment() {
     override fun onDestroyView() {
         super.onDestroyView()
         adapter = null
+    }
+
+    // D8: tên và tọa độ điểm tập trung; chưa chọn thì hiện "Chưa chọn điểm tập trung"
+    private fun hienTapTrung(view: View) {
+        val dt = vm.diemTapTrung
+        val toaDo = chuoiToaDo(dt.viDo, dt.kinhDo)
+        val tenTV = view.findViewById<TextView>(R.id.tapTrungTenTV)
+        val toaDoTV = view.findViewById<TextView>(R.id.tapTrungToaDoTV)
+        tenTV.text = when {
+            toaDo == null -> getString(R.string.a14_chua_chon_tap_trung)
+            dt.ten.isEmpty() -> getString(R.string.a24_chua_co_ten)
+            else -> dt.ten
+        }
+        toaDoTV.text = toaDo
+        toaDoTV.visibility = if (toaDo == null) View.GONE else View.VISIBLE
+    }
+
+    // D8: hộp thoại sửa tên điểm tập trung (dùng lại layout của điểm dừng, ẩn ô giờ)
+    private fun suaTenTapTrung() {
+        val noiDung = layoutInflater.inflate(R.layout.dialog_a14_diem_dung, null)
+        noiDung.findViewById<View>(R.id.gioTIL).visibility = View.GONE
+        val tenTIL = noiDung.findViewById<TextInputLayout>(R.id.tenTIL)
+        val tenET = noiDung.findViewById<TextInputEditText>(R.id.tenET)
+        tenTIL.hint = getString(R.string.a14_ten_tap_trung)
+        tenET.setText(vm.diemTapTrung.ten)
+        tenET.setSelection(vm.diemTapTrung.ten.length)
+        val hopThoai = MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.a14_ten_tap_trung)
+            .setView(noiDung)
+            .setNegativeButton(R.string.a14_huy, null)
+            .setPositiveButton(R.string.a14_luu_ngay, null)
+            .show()
+        hopThoai.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+            val ten = tenET.text.toString().trim()
+            if (ten.isEmpty()) {
+                tenTIL.error = getString(R.string.a14dd_loi_ten)
+                return@setOnClickListener
+            }
+            vm.diemTapTrung = vm.diemTapTrung.copy(ten = ten)
+            view?.let { hienTapTrung(it) }
+            hopThoai.dismiss()
+        }
     }
 
     // Đánh số lại thuTu từ vị trí tuViTri tới cuối danh sách (ngày đầu là 1)

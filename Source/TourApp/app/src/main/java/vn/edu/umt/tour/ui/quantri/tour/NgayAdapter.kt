@@ -24,6 +24,7 @@ class NgayAdapter(private val ngay: List<NgayMau>) :
     inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val ngayTV = itemView.findViewById<TextView>(R.id.ngayTV)
         val tieuDeTV = itemView.findViewById<TextView>(R.id.tieuDeTV)
+        val soDiemTV = itemView.findViewById<TextView>(R.id.soDiemTV)
 
         init {
             val tuyChonIV = itemView.findViewById<ImageView>(R.id.tuyChonIV)
@@ -52,5 +53,9 @@ class NgayAdapter(private val ngay: List<NgayMau>) :
         val mot = ngay[position]
         holder.ngayTV.text = holder.itemView.context.getString(R.string.a14_ngay_so, mot.thuTu)
         holder.tieuDeTV.text = mot.tieuDe
+        // D8: số điểm dừng đã chọn trên bản đồ
+        val soDiem = mot.diemDung.size
+        holder.soDiemTV.visibility = if (soDiem > 0) View.VISIBLE else View.GONE
+        holder.soDiemTV.text = holder.itemView.context.getString(R.string.a14_so_diem_dung, soDiem)
     }
 }
