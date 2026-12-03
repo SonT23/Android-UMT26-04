@@ -12,11 +12,13 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import com.google.android.material.textfield.TextInputEditText
+import com.google.firebase.auth.FirebaseAuth
 import vn.edu.umt.tour.R
+import vn.edu.umt.tour.model.NguoiDung
 import vn.edu.umt.tour.ui.khung.AuthActivity
+import vn.edu.umt.tour.ui.khung.KhungTabActivity
 
-// A10 Tài khoản: ảnh đại diện, thông tin cá nhân, menu Đổi mật khẩu / Cài đặt / Đăng xuất.
-// Hiện dùng dữ liệu mẫu trong DuLieuMau.kt; lấy thông tin người dùng thật làm sau.
+// A10 hiển thị email từ phiên Firebase và thông tin cá nhân từ Firestore.
 class TaiKhoanFragment : Fragment() {
 
     override fun onCreateView(
@@ -28,14 +30,28 @@ class TaiKhoanFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Ảnh đại diện là chữ cái đầu của tên (chữ cuối trong họ tên), vd. "Nguyễn Văn An" -> "A"
-        val ten = DuLieuMau.HO_TEN.trim().substringAfterLast(' ')
-        view.findViewById<TextView>(R.id.anhDaiDienTV).text = ten.take(1).uppercase()
-
-        view.findViewById<TextView>(R.id.hoTenTV).text = DuLieuMau.HO_TEN
-        view.findViewById<TextView>(R.id.emailTV).text = DuLieuMau.EMAIL
-        view.findViewById<TextInputEditText>(R.id.hoTenET).setText(DuLieuMau.HO_TEN)
-        view.findViewById<TextInputEditText>(R.id.soDienThoaiET).setText(DuLieuMau.SO_DIEN_THOAI)
+        val auth = FirebaseAuth.getInstance()
+        val trongTourApp = activity is KhungTabActivity
+        val nguoiDung = auth.currentUser.takeIf { trongTourApp }
+        val emailTV = view.findViewById<TextView>(R.id.emailTV)
+        when {
+            !trongTourApp -> {
+                emailTV.text = DuLieuMau.EMAIL
+                hienHoSo(view, DuLieuMau.HO_TEN, DuLieuMau.SO_DIEN_THOAI)
+            }
+            nguoiDung == null -> hienTaiKhoanKhach(view)
+            else -> {
+                emailTV.text = nguoiDung.email.orEmpty()
+                hienHoSo(view, nguoiDung.displayName.orEmpty(), "")
+                hoSoTaiKhoan(nguoiDung.uid).get().addOnSuccessListener { document ->
+                    if (this.view !== view || auth.currentUser?.uid != nguoiDung.uid) {
+                        return@addOnSuccessListener
+                    }
+                    val hoSo = document.toObject(NguoiDung::class.java) ?: return@addOnSuccessListener
+                    hienHoSo(view, hoSo.hoTen, hoSo.soDienThoai)
+                }
+            }
+        }
 
         // Chụp ảnh đại diện làm sau
         view.findViewById<ImageView>(R.id.doiAnhIV).setOnClickListener {
@@ -54,12 +70,35 @@ class TaiKhoanFragment : Fragment() {
         view.findViewById<LinearLayout>(R.id.caiDatLL).setOnClickListener {
             moCaiDat()
         }
-        // Đăng xuất: về A06 Đăng nhập và đóng phần khách / quản trị đang mở.
-        // Khi nối Firebase thì gọi FirebaseAuth.getInstance().signOut() trước.
         view.findViewById<LinearLayout>(R.id.dangXuatLL).setOnClickListener {
-            startActivity(Intent(requireContext(), AuthActivity::class.java))
+            if (trongTourApp) auth.signOut()
+            startActivity(Intent(requireContext(), AuthActivity::class.java).apply {
+                if (trongTourApp) {
+                    flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                }
+            })
             requireActivity().finish()
         }
+    }
+
+    private fun hienTaiKhoanKhach(view: View) {
+        view.findViewById<TextView>(R.id.anhDaiDienTV).text = "?"
+        view.findViewById<TextView>(R.id.hoTenTV).setText(R.string.a10_chua_dang_nhap)
+        view.findViewById<TextView>(R.id.dangXuatTV).setText(R.string.a06_dang_nhap)
+        for (id in listOf(
+            R.id.doiAnhIV, R.id.thongTinTV, R.id.hoTenTIL, R.id.soDienThoaiTIL,
+            R.id.luuBtn, R.id.doiMatKhauLL
+        )) {
+            view.findViewById<View>(id).visibility = View.GONE
+        }
+    }
+
+    private fun hienHoSo(view: View, hoTen: String, soDienThoai: String) {
+        val ten = hoTen.trim().substringAfterLast(' ')
+        view.findViewById<TextView>(R.id.anhDaiDienTV).text = ten.take(1).uppercase()
+        view.findViewById<TextView>(R.id.hoTenTV).text = hoTen
+        view.findViewById<TextInputEditText>(R.id.hoTenET).setText(hoTen)
+        view.findViewById<TextInputEditText>(R.id.soDienThoaiET).setText(soDienThoai)
     }
 
     private fun moCaiDat() {

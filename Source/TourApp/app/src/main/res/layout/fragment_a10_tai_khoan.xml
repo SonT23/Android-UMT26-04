@@ -240,6 +240,7 @@
                 app:tint="?attr/colorError" />
 
             <TextView
+                android:id="@+id/dangXuatTV"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/space_m"
