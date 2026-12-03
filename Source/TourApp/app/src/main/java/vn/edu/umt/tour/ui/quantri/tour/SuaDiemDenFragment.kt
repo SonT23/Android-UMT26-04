@@ -10,6 +10,7 @@ import android.widget.Spinner
 import android.widget.TextView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.setFragmentResultListener
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 import vn.edu.umt.tour.R
@@ -21,6 +22,35 @@ class SuaDiemDenFragment : Fragment() {
 
     // Toàn bộ điểm đến, đọc một lần khi mở màn hình: để điền dữ liệu, kiểm tra trùng tên, tính mã mới
     private var dsDiemDen: List<DiemDen>? = null
+
+    // Tọa độ đang sửa (D8) và cờ đã điền form. Để ở Fragment chứ không ở view, vì mở A24 rồi quay lại
+    // thì view được tạo lại: không có cờ thì form bị điền đè bằng dữ liệu cũ, mất chữ đang gõ và tọa độ vừa chọn.
+    private var viDo = 0.0
+    private var kinhDo = 0.0
+    private var daDienForm = false
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        if (savedInstanceState != null) {
+            viDo = savedInstanceState.getDouble(VI_DO)
+            kinhDo = savedInstanceState.getDouble(KINH_DO)
+            daDienForm = savedInstanceState.getBoolean(DA_DIEN_FORM)
+        }
+        // Kết quả của A24: tọa độ được chọn
+        setFragmentResultListener(KQ_VI_TRI) { _, b ->
+            val chon = b.thanhViTriChon()
+            viDo = chon.viDo
+            kinhDo = chon.kinhDo
+            view?.findViewById<TextView>(R.id.toaDoTV)?.text = chuoiToaDo(viDo, kinhDo)
+        }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putDouble(VI_DO, viDo)
+        outState.putDouble(KINH_DO, kinhDo)
+        outState.putBoolean(DA_DIEN_FORM, daDienForm)
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
@@ -49,7 +79,7 @@ class SuaDiemDenFragment : Fragment() {
         tinhSP.adapter = tinhAdapter
 
         if (ma == null) tieuDeTV.setText(R.string.a12_them_tieu_de)
-        toaDoTV.setText(R.string.a12_chua_chon_vi_tri)
+        toaDoTV.text = chuoiToaDo(viDo, kinhDo) ?: getString(R.string.a12_chua_chon_vi_tri)
 
         // Chưa đọc xong dữ liệu thì chưa cho lưu
         luuBtn.isEnabled = false
@@ -74,19 +104,21 @@ class SuaDiemDenFragment : Fragment() {
                 tinh.add(dangSua.tinhThanh)
                 tinhAdapter.notifyDataSetChanged()
             }
-            // savedInstanceState khác null là màn hình được tạo lại (xoay máy):
-            // ô nhập tự giữ chữ người dùng đang gõ, không điền đè dữ liệu cũ.
-            if (savedInstanceState == null) {
+            // Chỉ điền lần đầu. Xoay máy hoặc quay lại từ A24: ô nhập tự giữ chữ người dùng đang gõ.
+            if (!daDienForm) {
+                daDienForm = true
                 tenET.setText(dangSua.ten)
                 moTaET.setText(dangSua.moTa)
                 tinhSP.setSelection(tinh.indexOf(dangSua.tinhThanh))
+                viDo = dangSua.viDo
+                kinhDo = dangSua.kinhDo
             }
-            toaDoTV.text = chuoiToaDo(dangSua.viDo, dangSua.kinhDo) ?: getString(R.string.a12_chua_chon_vi_tri)
+            toaDoTV.text = chuoiToaDo(viDo, kinhDo) ?: getString(R.string.a12_chua_chon_vi_tri)
         }
 
-        // Chọn tọa độ trên bản đồ là D8 (A24), làm sau
+        // D8: chọn tọa độ trên bản đồ (A24); chưa có tọa độ thì A24 mở ở cả Việt Nam
         view.findViewById<Button>(R.id.chonBanDoBtn).setOnClickListener {
-            Toast.makeText(requireContext(), R.string.a12_chon_tren_ban_do, Toast.LENGTH_SHORT).show()
+            moManHinhD(ChonViTriFragment.newInstance(KQ_VI_TRI, viDo, kinhDo, tenET.text.toString().trim()))
         }
 
         // Lưu: tên không trống, không trùng tên trong cùng tỉnh; hợp lệ thì ghi lên Firestore
@@ -103,7 +135,10 @@ class SuaDiemDenFragment : Fragment() {
                 else -> {
                     tenTIL.error = null
                     luuBtn.isEnabled = false
-                    val diem = DiemDen(id = ma ?: "", ten = ten, tinhThanh = tinhChon, moTa = moTaET.text.toString().trim())
+                    val diem = DiemDen(
+                        id = ma ?: "", ten = ten, tinhThanh = tinhChon, moTa = moTaET.text.toString().trim(),
+                        viDo = viDo, kinhDo = kinhDo
+                    )
                     KhoQuanTriTour.luuDiemDen(diem, ds) { maDaLuu, loi ->
                         if (!isAdded) return@luuDiemDen
                         if (maDaLuu == null) {
@@ -128,6 +163,10 @@ class SuaDiemDenFragment : Fragment() {
     companion object {
         // Khóa trong arguments: mã điểm đến đang sửa, null là thêm mới
         const val MA = "ma_diem_den"
+        private const val KQ_VI_TRI = "a12_vi_tri"
+        private const val VI_DO = "vi_do"
+        private const val KINH_DO = "kinh_do"
+        private const val DA_DIEN_FORM = "da_dien_form"
 
         fun newInstance(maDiemDen: String?) = SuaDiemDenFragment().apply {
             arguments = Bundle().apply { putString(MA, maDiemDen) }

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- D8: menu của nút tùy chọn trên mỗi điểm dừng (A14 Điểm dừng) -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/suaDiemMenu"
+        android:title="@string/a14dd_menu_sua" />
+    <item
+        android:id="@+id/doiViTriMenu"
+        android:title="@string/a14dd_menu_doi_vi_tri" />
+    <item
+        android:id="@+id/xoaDiemMenu"
+        android:title="@string/a14dd_menu_xoa" />
+</menu>

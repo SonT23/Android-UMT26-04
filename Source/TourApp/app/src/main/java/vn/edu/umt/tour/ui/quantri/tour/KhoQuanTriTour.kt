@@ -75,8 +75,8 @@ object KhoQuanTriTour {
 
     /**
      * Thêm (diem.id rỗng) hoặc sửa điểm đến.
-     * Thêm: cấp mã mới DDxx, ghi đủ trường; tọa độ và ảnh để trống chờ D8, D6.
-     * Sửa: chỉ đổi tên, tỉnh, mô tả (giữ tọa độ, ảnh), và đổi luôn tenDiemDen trong các tour
+     * Thêm: cấp mã mới DDxx, ghi đủ trường (tọa độ chọn ở A24, chưa chọn thì 0, 0); ảnh để trống chờ D6.
+     * Sửa: đổi tên, tỉnh, mô tả, tọa độ (giữ ảnh), và đổi luôn tenDiemDen trong các tour
      * của điểm đến này, cùng một lô ghi, để danh sách tour không hiện tên cũ.
      * dsHienCo: danh sách điểm đến đang có, để tính mã mới.
      */
@@ -93,7 +93,10 @@ object KhoQuanTriTour {
                 val lo = db.batch()
                 lo.update(
                     db.collection(Collections.DIEM_DEN).document(diem.id),
-                    mapOf("ten" to diem.ten, "tinhThanh" to diem.tinhThanh, "moTa" to diem.moTa)
+                    mapOf(
+                        "ten" to diem.ten, "tinhThanh" to diem.tinhThanh, "moTa" to diem.moTa,
+                        "viDo" to diem.viDo, "kinhDo" to diem.kinhDo
+                    )
                 )
                 for (tour in cacTour.documents) lo.update(tour.reference, "tenDiemDen", diem.ten)
                 lo.commit()
@@ -133,8 +136,8 @@ object KhoQuanTriTour {
 
     /**
      * Thêm (tour.id rỗng) hoặc sửa tour.
-     * Sửa chỉ đổi các trường có trên A14 (tên, điểm đến, số ngày, số đêm, nổi bật, hiện, lịch trình);
-     * giaTu (D4 tính từ các đợt), moTa, anh (D6), diemTapTrung (D8) giữ nguyên.
+     * Sửa chỉ đổi các trường có trên A14 (tên, điểm đến, số ngày, số đêm, nổi bật, hiện, ảnh, điểm tập trung,
+     * lịch trình kèm điểm dừng); giaTu (D4 tính từ các đợt), moTa giữ nguyên.
      * Thêm: đọc mã các tour đang có rồi cấp mã mới Txx.
      */
     fun luuTour(tour: Tour, xong: (maDaLuu: String?, Exception?) -> Unit) {
@@ -250,7 +253,7 @@ fun maTiepTheo(tienTo: String, dsMa: List<String>): String {
     return tienTo + (lonNhat + 1).toString().padStart(2, '0')
 }
 
-/** Điểm đến mới: tọa độ 0.0 nghĩa là chưa chọn trên bản đồ (D8 ghi sau) */
+/** Điểm đến mới: tọa độ 0.0 nghĩa là chưa chọn trên bản đồ (A24) */
 fun diemDenMoiThanhMap(diem: DiemDen): Map<String, Any> = mapOf(
     "ten" to diem.ten,
     "tinhThanh" to diem.tinhThanh,
@@ -281,19 +284,19 @@ fun truongSuaTour(tour: Tour): Map<String, Any> = mapOf(
     "soDem" to tour.soDem,
     "noiBat" to tour.noiBat,
     "hienThi" to tour.hienThi,
+    "anh" to tour.anh,
+    "diemTapTrung" to mapOf(
+        "ten" to tour.diemTapTrung.ten,
+        "viDo" to tour.diemTapTrung.viDo,
+        "kinhDo" to tour.diemTapTrung.kinhDo
+    ),
     "lichTrinh" to lichTrinhThanhMap(tour.lichTrinh)
 )
 
 /** Tour mới: thêm các trường A14 chưa có, đủ cấu trúc như Docs/Firestore.md để B, C đọc không lỗi */
 fun tourMoiThanhMap(tour: Tour): Map<String, Any> = truongSuaTour(tour) + mapOf(
     "giaTu" to tour.giaTu,
-    "moTa" to tour.moTa,
-    "anh" to tour.anh,
-    "diemTapTrung" to mapOf(
-        "ten" to tour.diemTapTrung.ten,
-        "viDo" to tour.diemTapTrung.viDo,
-        "kinhDo" to tour.diemTapTrung.kinhDo
-    )
+    "moTa" to tour.moTa
 )
 
 /** "11.9404, 108.4583", hoặc null khi chưa chọn trên bản đồ (cả hai bằng 0) */

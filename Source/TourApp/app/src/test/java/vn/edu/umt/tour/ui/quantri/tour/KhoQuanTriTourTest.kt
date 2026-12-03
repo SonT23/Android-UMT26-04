@@ -27,11 +27,12 @@ class KhoQuanTriTourTest {
         val tour = Tour(id = "T01", ten = "Đà Lạt", maDiemDen = "DD01", tenDiemDen = "Đà Lạt", soNgay = 3, soDem = 2, giaTu = 2_500_000)
         val truong = truongSuaTour(tour)
         assertEquals(
-            setOf("ten", "maDiemDen", "tenDiemDen", "soNgay", "soDem", "noiBat", "hienThi", "lichTrinh"),
+            setOf("ten", "maDiemDen", "tenDiemDen", "soNgay", "soDem", "noiBat", "hienThi", "anh", "diemTapTrung", "lichTrinh"),
             truong.keys
         )
-        // Sửa tour không được ghi đè giá (D4 tính), ảnh (D6), điểm tập trung (D8)
+        // Sửa tour không được ghi đè giá (D4 tính) và mô tả. Ảnh (D6), điểm tập trung (D8) sửa ở A14.
         assertFalse(truong.containsKey("giaTu"))
+        assertFalse(truong.containsKey("moTa"))
         assertFalse(truong.containsKey("id"))
         assertEquals(3L, truong["soNgay"])
     }

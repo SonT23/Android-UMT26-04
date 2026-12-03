@@ -112,13 +112,18 @@
     <!-- A24 Chọn vị trí -->
     <string name="a24_quay_lai">Quay lại</string>
     <string name="a24_tim">Tìm địa chỉ hoặc địa điểm</string>
-    <string name="a24_ban_do_giu_cho">Bản đồ Google Maps sẽ hiển thị ở đây</string>
     <string name="a24_goi_y">Kéo bản đồ để đặt ghim</string>
     <string name="a24_ghim">Ghim vị trí</string>
     <string name="a24_vi_tri_cua_toi">Về vị trí của tôi</string>
     <string name="a24_vi_tri_diem_den">Vị trí điểm đến</string>
     <string name="a24_dung_vi_tri">Dùng vị trí này</string>
-    <string name="a24_da_chon">Đã chọn: %1$s (%2$s)</string>
+    <string name="a24_vi_tri_tap_trung">Điểm tập trung</string>
+    <string name="a24_vi_tri_diem_dung">Vị trí điểm dừng</string>
+    <string name="a24_chua_co_ten">Vị trí đã chọn</string>
+    <string name="a24_dang_tim_ten">Đang tìm tên địa điểm…</string>
+    <string name="a24_khong_tim_thay">Không tìm thấy \"%1$s\"</string>
+    <string name="a24_can_quyen_vi_tri">Cần quyền vị trí để về vị trí của bạn</string>
+    <string name="a24_bat_dinh_vi">Chưa lấy được vị trí. Hãy bật định vị rồi thử lại.</string>
 
     <!-- Tiện ích nạp dữ liệu mẫu lên Firestore (NapDuLieuMauFragment, chỉ có trong danh sách Xem thử) -->
     <string name="nap_tieu_de">Nạp dữ liệu mẫu lên Firestore</string>
@@ -169,4 +174,53 @@
     <string name="a15_loi_tong_cho">Tổng số chỗ phải từ 1 trở lên</string>
     <string name="a15_loi_it_hon_da_dat">Đã có %1$d chỗ được đặt, tổng số chỗ không được ít hơn</string>
     <string name="a15_da_luu">Đã lưu đợt khởi hành</string>
+
+    <!-- D7: nháp khi mất mạng (A14) -->
+    <string name="a14_nhap_cho_gui">Đã lưu nháp lúc %1$s. Mất mạng, sẽ gửi khi có mạng lại.</string>
+    <string name="a14_nhap_chua_luu">Đang mở bản nháp lưu lúc %1$s. Bấm Lưu để ghi lên Firestore, chạm vào đây để bỏ nháp.</string>
+    <string name="a14_da_luu_nhap">Mất mạng: đã lưu nháp, sẽ tự gửi khi có mạng lại</string>
+    <string name="a14_bo_nhap_hoi">Bỏ bản nháp?</string>
+    <string name="a14_bo_nhap_giai_thich">Các thay đổi trong bản nháp sẽ mất, màn hình đọc lại dữ liệu trên Firestore.</string>
+    <string name="a14_bo_nhap">Bỏ nháp</string>
+
+    <!-- D6: ảnh tour (A14) -->
+    <string name="a14_them_anh_tu">Thêm ảnh tour</string>
+    <string name="a14_chup_anh">Chụp ảnh</string>
+    <string name="a14_chon_tu_may">Chọn ảnh trong máy</string>
+    <string name="a14_toi_da_anh">Mỗi tour tối đa %1$d ảnh. Xóa bớt ảnh trước khi thêm.</string>
+    <string name="a14_dat_dai_dien">Đặt làm ảnh đại diện</string>
+    <string name="a14_xoa_anh">Xóa ảnh</string>
+    <string name="a14_da_xoa_anh">Đã xóa ảnh. Bấm Lưu để ghi lên Firestore.</string>
+    <string name="a14_khong_doc_anh">Không đọc được ảnh này</string>
+    <string name="a14_chup">Chụp</string>
+    <string name="a14_doi_camera">Đổi camera trước, sau</string>
+    <string name="a14_can_quyen_camera">Cần quyền camera để chụp ảnh tour</string>
+    <string name="a14_khong_mo_camera">Không mở được camera</string>
+    <string name="a14_loi_chup">Chụp không được: %1$s</string>
+
+    <!-- D8: điểm tập trung của tour (A14) -->
+    <string name="a14_diem_tap_trung">ĐIỂM TẬP TRUNG</string>
+    <string name="a14_chua_chon_tap_trung">Chưa chọn điểm tập trung</string>
+    <string name="a14_chon_tren_ban_do">Chọn trên bản đồ</string>
+    <string name="a14_menu_diem_dung">Điểm dừng</string>
+    <string name="a14_ten_tap_trung">Tên điểm tập trung</string>
+    <string name="a14_so_diem_dung">%1$d điểm</string>
+
+    <!-- D8: A14 Điểm dừng của một ngày -->
+    <string name="a14dd_tieu_de">Điểm dừng ngày %1$d</string>
+    <string name="a14dd_goi_y">Điểm dừng xếp theo giờ. Thay đổi được ghi lên Firestore khi bấm Lưu ở trang tour.</string>
+    <string name="a14dd_trong">Chưa có điểm dừng. Bấm Thêm điểm dừng rồi chọn vị trí trên bản đồ.</string>
+    <string name="a14dd_them">Thêm điểm dừng</string>
+    <string name="a14dd_tuy_chon">Tùy chọn điểm dừng</string>
+    <string name="a14dd_menu_sua">Sửa tên, giờ</string>
+    <string name="a14dd_menu_doi_vi_tri">Đổi vị trí</string>
+    <string name="a14dd_menu_xoa">Xóa</string>
+    <string name="a14dd_diem_moi">Điểm dừng mới</string>
+    <string name="a14dd_sua_diem">Sửa điểm dừng</string>
+    <string name="a14dd_ten">Tên điểm dừng</string>
+    <string name="a14dd_gio">Giờ, ví dụ 08:00</string>
+    <string name="a14dd_loi_ten">Vui lòng nhập tên điểm dừng</string>
+    <string name="a14dd_loi_gio">Giờ dạng 08:00 (00:00 đến 23:59)</string>
+    <string name="a14dd_xoa_hoi">Xóa điểm dừng %1$s?</string>
+    <string name="a14dd_da_xoa">Đã xóa %1$s</string>
 </resources>

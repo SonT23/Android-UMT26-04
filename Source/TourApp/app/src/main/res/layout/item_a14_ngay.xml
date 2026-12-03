@@ -47,6 +47,22 @@
             android:textColor="?attr/colorOnSurface"
             tools:text="Khởi hành, nhận phòng" />
 
+        <!-- D8: số điểm dừng của ngày, ẩn khi chưa có -->
+        <TextView
+            android:id="@+id/soDiemTV"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_xs"
+            android:drawablePadding="2dp"
+            android:gravity="center_vertical"
+            android:textAppearance="?attr/textAppearanceLabelMedium"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:visibility="gone"
+            app:drawableStartCompat="@drawable/ic_place"
+            app:drawableTint="?attr/colorOnSurfaceVariant"
+            tools:text="3 điểm"
+            tools:visibility="visible" />
+
         <ImageView
             android:id="@+id/tuyChonIV"
             android:layout_width="40dp"

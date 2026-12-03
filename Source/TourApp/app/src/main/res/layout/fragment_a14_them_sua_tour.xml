@@ -103,59 +103,18 @@
                     android:layout_height="wrap_content"
                     android:orientation="horizontal">
 
-                    <!-- Ảnh thứ nhất là ảnh đại diện: có chữ "Đại diện" ở góc dưới -->
-                    <FrameLayout
-                        android:layout_width="72dp"
-                        android:layout_height="72dp">
+                    <!-- D6: các ảnh của tour, thêm bằng code (item_a14_anh.xml). Ảnh đầu là ảnh đại diện. -->
+                    <LinearLayout
+                        android:id="@+id/anhLL"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal" />
 
-                        <ImageView
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:background="@drawable/bg_anh_trong"
-                            android:contentDescription="@string/a14_anh_tour"
-                            android:padding="22dp"
-                            app:srcCompat="@drawable/ic_image"
-                            app:tint="?attr/colorOutline" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="bottom|start"
-                            android:layout_margin="@dimen/space_xs"
-                            android:background="@drawable/bg_nhan_xam"
-                            android:paddingStart="6dp"
-                            android:paddingEnd="6dp"
-                            android:text="@string/a14_dai_dien"
-                            android:textAppearance="?attr/textAppearanceLabelSmall"
-                            android:textColor="?attr/colorOnSurfaceVariant" />
-                    </FrameLayout>
-
-                    <ImageView
-                        android:layout_width="72dp"
-                        android:layout_height="72dp"
-                        android:layout_marginStart="@dimen/space_s"
-                        android:background="@drawable/bg_anh_trong"
-                        android:contentDescription="@string/a14_anh_tour"
-                        android:padding="22dp"
-                        app:srcCompat="@drawable/ic_image"
-                        app:tint="?attr/colorOutline" />
-
-                    <ImageView
-                        android:layout_width="72dp"
-                        android:layout_height="72dp"
-                        android:layout_marginStart="@dimen/space_s"
-                        android:background="@drawable/bg_anh_trong"
-                        android:contentDescription="@string/a14_anh_tour"
-                        android:padding="22dp"
-                        app:srcCompat="@drawable/ic_image"
-                        app:tint="?attr/colorOutline" />
-
-                    <!-- Ô "Thêm ảnh": chụp hoặc chọn ảnh thật (D3, D6) làm sau -->
+                    <!-- Ô "Thêm ảnh": chụp bằng camera hoặc chọn ảnh trong máy (D6) -->
                     <LinearLayout
                         android:id="@+id/themAnhLL"
                         android:layout_width="72dp"
                         android:layout_height="72dp"
-                        android:layout_marginStart="@dimen/space_s"
                         android:background="@drawable/bg_a14_o_them"
                         android:gravity="center"
                         android:orientation="vertical">
@@ -278,6 +237,61 @@
                 android:checked="true"
                 android:text="@string/a14_hien_cho_khach"
                 android:textAppearance="?attr/textAppearanceBodyLarge" />
+
+            <!-- ĐIỂM TẬP TRUNG (D8): tên, tọa độ, nút mở A24 -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_m"
+                android:layout_marginTop="@dimen/space_m"
+                android:text="@string/a14_diem_tap_trung"
+                android:textAppearance="?attr/textAppearanceLabelMedium"
+                android:textColor="?attr/colorOnSurfaceVariant" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_m"
+                android:layout_marginTop="@dimen/space_xs"
+                android:layout_marginEnd="@dimen/space_m"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/space_s"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tapTrungTenTV"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="?attr/selectableItemBackground"
+                        android:text="@string/a14_chua_chon_tap_trung"
+                        android:textAppearance="?attr/textAppearanceBodyLarge"
+                        android:textColor="?attr/colorOnSurface" />
+
+                    <TextView
+                        android:id="@+id/tapTrungToaDoTV"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="?attr/textAppearanceBodySmall"
+                        android:textColor="?attr/colorOnSurfaceVariant"
+                        android:visibility="gone"
+                        tools:text="10.8155, 106.7112"
+                        tools:visibility="visible" />
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/chonTapTrungBtn"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/a14_chon_tren_ban_do"
+                    app:icon="@drawable/ic_map" />
+            </LinearLayout>
 
             <!-- LỊCH TRÌNH: danh sách ngày nằm trong ScrollView nên tắt cuộn riêng của RecyclerView -->
             <TextView
