@@ -72,6 +72,11 @@ dependencies {
     // Bản đồ OpenStreetMap: B8 Bản đồ lịch trình (A22), D8 Chọn tọa độ (A24) dùng chung
     implementation(libs.osmdroid.android)
 
+    // Chụp ảnh bằng camera: D6 chụp ảnh tour ở A14
+    implementation(libs.androidx.camera.camera2)
+    implementation(libs.androidx.camera.lifecycle)
+    implementation(libs.androidx.camera.view)
+
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
