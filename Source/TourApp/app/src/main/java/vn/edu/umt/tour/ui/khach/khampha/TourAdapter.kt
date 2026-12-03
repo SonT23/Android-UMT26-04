@@ -23,6 +23,7 @@ class TourAdapter(private val tours: List<TourMau>) :
         val giaTV = itemView.findViewById<TextView>(R.id.giaTV)
         val nhanTV = itemView.findViewById<TextView>(R.id.nhanTV)
         val yeuThichIV = itemView.findViewById<ImageView>(R.id.yeuThichIV)
+        val anhTourIV = itemView.findViewById<ImageView>(R.id.anhTourIV)
 
         init {
             itemView.setOnClickListener {
@@ -51,6 +52,7 @@ class TourAdapter(private val tours: List<TourMau>) :
         holder.moTaTV.text = tour.moTa
         holder.giaTV.text = tour.gia
         holder.nhanTV.text = tour.conCho
+        hienAnhTour(holder.anhTourIV, tour.anh, ANH_NHO)   // ảnh đại diện, chưa có thì hiện hình giữ chỗ
 
         // Dòng được dùng lại khi cuộn nên phải gán đủ cả hai trường hợp
         if (tour.nhanXam) {

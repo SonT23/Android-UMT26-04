@@ -27,6 +27,19 @@
             app:srcCompat="@drawable/ic_image"
             app:tint="?attr/colorOutline" />
 
+        <!-- Ảnh thật của tour (D6) chồng lên hình giữ chỗ; chạm để xem ảnh tiếp theo. Chưa có ảnh thì ẩn. -->
+        <ImageView
+            android:id="@+id/anhTourIV"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:contentDescription="@string/a03_anh_tiep"
+            android:scaleType="centerCrop"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="@+id/anhIV"
+            app:layout_constraintEnd_toEndOf="@+id/anhIV"
+            app:layout_constraintStart_toStartOf="@+id/anhIV"
+            app:layout_constraintTop_toTopOf="@+id/anhIV" />
+
         <ImageView
             android:id="@+id/quayLaiIV"
             android:layout_width="40dp"

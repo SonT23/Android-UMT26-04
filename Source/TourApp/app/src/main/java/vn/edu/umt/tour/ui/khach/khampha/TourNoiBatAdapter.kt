@@ -22,6 +22,7 @@ class TourNoiBatAdapter(private val tours: List<TourMau>) :
         val giaTV = itemView.findViewById<TextView>(R.id.giaTV)
         val conChoTV = itemView.findViewById<TextView>(R.id.conChoTV)
         val yeuThichIV = itemView.findViewById<ImageView>(R.id.yeuThichIV)
+        val anhTourIV = itemView.findViewById<ImageView>(R.id.anhTourIV)
 
         init {
             itemView.setOnClickListener {
@@ -49,6 +50,7 @@ class TourNoiBatAdapter(private val tours: List<TourMau>) :
         holder.moTaTV.text = tour.moTa
         holder.giaTV.text = tour.gia
         holder.conChoTV.text = tour.conCho
+        hienAnhTour(holder.anhTourIV, tour.anh, ANH_LON)   // ảnh đại diện, chưa có thì hiện hình giữ chỗ
         if (tour.yeuThich) {
             holder.yeuThichIV.setImageResource(R.drawable.ic_favorite)
         } else {
