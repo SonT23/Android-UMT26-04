@@ -76,16 +76,18 @@
     <string name="a21_hom_nay">Today</string>
     <string name="a21_hom_qua">Yesterday</string>
 
-    <!-- A22 Itinerary map -->
-    <string name="a22_ban_do_giu_cho">Google Maps will be shown here</string>
-    <string name="a22_diem_dung">Stop</string>
+    <!-- A22 Itinerary map (B8). "Day %d" chips reuse a03_ngay_so. -->
     <string name="a22_diem_tap_trung">Meeting point</string>
     <string name="a22_tat_ca">All</string>
-    <string name="a22_ngay_1">Day 1</string>
-    <string name="a22_ngay_2">Day 2</string>
-    <string name="a22_ngay_3">Day 3</string>
-    <string name="a22_vi_tri_cua_toi">My location</string>
+    <string name="a22_ca_hanh_trinh">Whole trip</string>
+    <string name="a22_ngay_gio">Day %1$d, %2$s</string>
+    <string name="a22_cach_km">%1$d km from the previous stop (straight line)</string>
+    <string name="a22_cach_duoi_1km">less than 1 km from the previous stop</string>
+    <string name="a22_chua_co_diem">No stops on the map for this day yet.</string>
+    <string name="a22_tap_trung_tai">Meeting point: %1$s</string>
+    <string name="a22_xem_ca_lo_trinh">Show the whole route</string>
     <string name="a22_chi_duong">Directions in Google Maps</string>
+    <string name="a22_khong_mo_ban_do">No app on this phone can open the map</string>
 
     <!-- Firestore (KhoTour.kt): tour cards on A01, A02 and A03 texts -->
     <string name="the_mo_ta">%1$s · %2$d days %3$d nights</string>

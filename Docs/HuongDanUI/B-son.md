@@ -21,9 +21,9 @@
 | A02 | [A02-tim-tour-bo-loc.png](../Figma/B-kham-pha/A02-tim-tour-bo-loc.png) | `dialog_a02_bo_loc.xml` | `BoLocFragment` | Đã xong |
 | A03 | [A03-chi-tiet-tour.png](../Figma/B-kham-pha/A03-chi-tiet-tour.png) | `fragment_a03_chi_tiet_tour.xml`, `item_a03_lich_trinh.xml`, `item_a03_dot_khoi_hanh.xml` | `ChiTietTourFragment`, `LichTrinhAdapter`, `DotKhoiHanhAdapter` | Đã xong |
 | A21 | [A21-yeu-thich-va-da-xem.png](../Figma/B-kham-pha/A21-yeu-thich-va-da-xem.png) | `fragment_a21_yeu_thich.xml`, `item_a21_da_xem.xml` | `YeuThichFragment`, `DaXemAdapter` | Đã xong |
-| A22 | [A22-ban-do-lich-trinh.png](../Figma/B-kham-pha/A22-ban-do-lich-trinh.png) | `fragment_a22_ban_do_lich_trinh.xml`, `item_a22_diem_dung.xml` | `BanDoLichTrinhFragment`, `DiemDungAdapter` | Đã xong |
+| A22 | [A22-ban-do-lich-trinh.png](../Figma/B-kham-pha/A22-ban-do-lich-trinh.png) | `fragment_a22_ban_do_lich_trinh.xml` (dọc và `layout-land/` ngang), `item_a22_diem_dung.xml`, `item_a22_chip_ngay.xml` | `BanDoLichTrinhFragment`, `DiemDungAdapter`, `BanDo.kt` | Đã xong (B8) |
 
-Từ tuần 9, A01, A02, A03 đọc Firestore qua `KhoTour.kt` (collection `tour`, `dot_khoi_hanh`, `diem_den`, chỉ đọc). `DuLieuMau.kt` còn các lớp hiển thị (`TourMau`, `DotMau`, `LichTrinhMau`…) và dữ liệu mẫu của A22, dùng tới khi làm B8.
+Từ tuần 9, A01, A02, A03 đọc Firestore qua `KhoTour.kt` (collection `tour`, `dot_khoi_hanh`, `diem_den`, chỉ đọc). `DuLieuMau.kt` còn các lớp hiển thị (`TourMau`, `DotMau`, `LichTrinhMau`, `DiemDungMau`…). A22 cũng đọc tour qua `KhoTour.kt` (B8).
 
 Chỗ khác với ảnh Figma, sẽ làm khi nối chức năng:
 
@@ -67,9 +67,9 @@ Chỗ khác với ảnh Figma, sẽ làm khi nối chức năng:
 
 ### A22 Bản đồ lịch trình
 
-- Bản đồ thật (Google Maps) làm ở tuần 9. Giờ dùng một `View` nền `?attr/colorSurfaceVariant` chiếm cả màn hình làm hình giữ chỗ, đặt vài `ImageView` `ic_place` lên trên.
-- Ô tiêu đề bo tròn phía trên có `ic_arrow_back`, hàng chip chọn ngày, nút tròn `ic_my_location`.
-- Khối thông tin phía dưới: tên ngày, `RecyclerView` các điểm dừng (số thứ tự trong vòng tròn `bg_tron_nhat`, tên, giờ), nút chính "Chỉ đường bằng Google Maps".
+- Bản đồ thật bằng thư viện osmdroid (bản đồ OpenStreetMap, không cần khóa API, không cần tài khoản thanh toán như Google Maps SDK): `org.osmdroid.views.MapView` chiếm cả màn hình, ghim `ic_ghim_ban_do`, đường nối các điểm (`Polyline`), dòng "© OpenStreetMap contributors" (`CopyrightOverlay`, bắt buộc).
+- Ô tiêu đề bo tròn phía trên có `ic_arrow_back`; chip "Tất cả" có sẵn, chip "Ngày 1, 2…" tạo trong code theo `lichTrinh` của tour; nút tròn `ic_xem_ca` đưa bản đồ về vừa khít các điểm (thay cho `ic_my_location` của Figma, vì "vị trí của tôi" phải xin quyền vị trí).
+- Khối thông tin phía dưới: tên ngày, `RecyclerView` các điểm dừng (số thứ tự trong vòng tròn `bg_tron_nhat`, tên, giờ, khoảng cách đường thẳng tới điểm trước), nút chính "Chỉ đường bằng Google Maps" (mở app Google Maps bằng Intent, không cần khóa API). Màn hình ngang: khối này nằm bên phải (`layout-land/`).
 
 ## Đăng ký màn hình và commit
 

@@ -69,6 +69,9 @@ dependencies {
     implementation(libs.coil)
     implementation(libs.coil.network.okhttp)
 
+    // Bản đồ OpenStreetMap: B8 Bản đồ lịch trình (A22), D8 Chọn tọa độ (A24) dùng chung
+    implementation(libs.osmdroid.android)
+
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)

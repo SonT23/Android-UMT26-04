@@ -78,16 +78,18 @@
     <string name="a21_hom_nay">Hôm nay</string>
     <string name="a21_hom_qua">Hôm qua</string>
 
-    <!-- A22 Bản đồ lịch trình -->
-    <string name="a22_ban_do_giu_cho">Bản đồ Google Maps sẽ hiển thị ở đây</string>
-    <string name="a22_diem_dung">Điểm dừng</string>
+    <!-- A22 Bản đồ lịch trình (B8). Chip "Ngày %d" dùng lại a03_ngay_so. -->
     <string name="a22_diem_tap_trung">Điểm tập trung</string>
     <string name="a22_tat_ca">Tất cả</string>
-    <string name="a22_ngay_1">Ngày 1</string>
-    <string name="a22_ngay_2">Ngày 2</string>
-    <string name="a22_ngay_3">Ngày 3</string>
-    <string name="a22_vi_tri_cua_toi">Vị trí của tôi</string>
+    <string name="a22_ca_hanh_trinh">Cả hành trình</string>
+    <string name="a22_ngay_gio">Ngày %1$d, %2$s</string>
+    <string name="a22_cach_km">cách điểm trước %1$d km (đường thẳng)</string>
+    <string name="a22_cach_duoi_1km">cách điểm trước dưới 1 km</string>
+    <string name="a22_chua_co_diem">Ngày này chưa có điểm dừng trên bản đồ.</string>
+    <string name="a22_tap_trung_tai">Điểm tập trung: %1$s</string>
+    <string name="a22_xem_ca_lo_trinh">Xem cả lộ trình</string>
     <string name="a22_chi_duong">Chỉ đường bằng Google Maps</string>
+    <string name="a22_khong_mo_ban_do">Máy chưa có ứng dụng mở được bản đồ</string>
 
     <!-- Đọc Firestore (KhoTour.kt): thẻ tour ở A01, A02 và chữ của A03 -->
     <string name="the_mo_ta">%1$s · %2$d ngày %3$d đêm</string>

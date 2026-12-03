@@ -1,0 +1,10 @@
+<!-- Ghim điểm dừng trên bản đồ A22 (to hơn ic_place, tô đặc). Màu tô đổi trong code: điểm dừng màu chính,
+     điểm tập trung màu phụ. Đáy nhọn của ghim nằm đúng vị trí điểm. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="40dp"
+    android:height="40dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path android:fillColor="#FF000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="1" android:pathData="M12,22.5s-7,-6.4 -7,-12a7,7 0,1 1,14 0C19,16.1 12,22.5 12,22.5z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M12,10.5m-2.5,0a2.5,2.5 0,1 1,5 0a2.5,2.5 0,1 1,-5 0" />
+</vector>
