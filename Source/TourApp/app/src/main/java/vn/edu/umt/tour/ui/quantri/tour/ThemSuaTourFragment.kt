@@ -32,8 +32,10 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import vn.edu.umt.tour.R
 import vn.edu.umt.tour.data.AnhTour
+import vn.edu.umt.tour.data.local.NhapTour
 import vn.edu.umt.tour.model.DiemDen
 import vn.edu.umt.tour.model.DiemTapTrung
+import vn.edu.umt.tour.model.NgayLichTrinh
 import vn.edu.umt.tour.model.Tour
 import java.util.Collections
 
@@ -49,6 +51,13 @@ class ThemSuaTourViewModel : ViewModel() {
     val ngay = ArrayList<NgayMau>()
     var diemTapTrung = DiemTapTrung()
     val anh = ArrayList<String>() // chuỗi ảnh đã nén (AnhTour), ảnh đầu là ảnh đại diện
+
+    // D7: form ngay sau khi nạp (JSON), bản nháp đang dùng, đã lưu xong chưa
+    var banGoc: String? = null
+    var jsonNhap: String? = null
+    var nhapLuc = 0L        // thời điểm lưu bản nháp đang hiện; 0 là không có bản nháp
+    var choGui = false      // bản nháp đã bấm Lưu lúc mất mạng, chờ WorkManager gửi
+    var daLuuXong = false
 }
 
 // A14 Thêm, sửa tour: ảnh, thông tin tour, hai công tắc, lịch trình nhiều ngày.
@@ -56,7 +65,8 @@ class ThemSuaTourViewModel : ViewModel() {
 // D5 Lịch trình: thêm ngày, sửa tiêu đề ngày, xóa ngày (đánh số lại), kéo thả đổi thứ tự.
 // D8: điểm tập trung chọn trên bản đồ (A24); điểm dừng từng ngày sửa ở A14 Điểm dừng (menu của ngày).
 // D6: ảnh tour chụp bằng CameraX (ChupAnhFragment) hoặc chọn trong máy, nén nhỏ rồi lưu cùng tour.
-// Lưu nháp khi mất mạng (D7) làm sau.
+// D7: rời màn hình khi còn sửa dở thì lưu nháp vào Room (bảng nhap_tour), mở lại thì khôi phục;
+// bấm Lưu lúc mất mạng thì lưu nháp và hẹn WorkManager gửi khi có mạng lại (KhoNhapTour).
 class ThemSuaTourFragment : Fragment() {
 
     private val vm: ThemSuaTourViewModel by viewModels()
@@ -64,6 +74,8 @@ class ThemSuaTourFragment : Fragment() {
     // Lịch trình đang soạn nằm trong ViewModel để xoay máy không mất
     private val ngay get() = vm.ngay
     private var adapter: NgayAdapter? = null
+    private val tenDiemDen = ArrayList<String>()
+    private var diemDenAdapter: ArrayAdapter<String>? = null
 
     // D6: chọn ảnh trong máy bằng Photo Picker của Android (không phải xin quyền đọc bộ nhớ)
     private val chonAnh = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
@@ -121,20 +133,15 @@ class ThemSuaTourFragment : Fragment() {
 
         view.findViewById<TextView>(R.id.tieuDeTV)
             .setText(if (maTour == null) R.string.a14_them_tieu_de else R.string.a14_tieu_de)
-        // Dải "đã lưu nháp" là của D7, chưa làm nên ẩn đi
-        view.findViewById<TextView>(R.id.luuNhapTV).visibility = View.GONE
+        // D7: dải báo bản nháp (ẩn khi không có nháp)
+        hienDaiNhap(view)
 
         // Spinner điểm đến: tên các điểm đến trên Firestore (A12)
-        val tenDiemDen = ArrayList<String>()
         val diemDenAdapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_item, tenDiemDen)
         diemDenAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        this.diemDenAdapter = diemDenAdapter
         val diemDenSP = view.findViewById<Spinner>(R.id.diemDenSP)
         diemDenSP.adapter = diemDenAdapter
-        fun doDiemDenVaoSpinner() {
-            tenDiemDen.clear()
-            tenDiemDen.addAll(vm.dsDiemDen.map { it.ten })
-            diemDenAdapter.notifyDataSetChanged()
-        }
 
         // Lịch trình
         val adapter = NgayAdapter(ngay)
@@ -258,6 +265,14 @@ class ThemSuaTourFragment : Fragment() {
                 hopLe = false
             }
 
+            // D7: mất mạng thì lưu nháp, hẹn gửi khi có mạng lại (dải báo hiện ngay trên màn hình)
+            if (hopLe && diem != null && !KhoNhapTour.coMang(requireContext())) {
+                luuNhap(view, choGui = true)
+                KhoNhapTour.henGui(requireContext())
+                Toast.makeText(requireContext(), R.string.a14_da_luu_nhap, Toast.LENGTH_LONG).show()
+                return@setOnClickListener
+            }
+
             if (hopLe && diem != null) {
                 // Sửa: giữ các trường A14 không có (giá, mô tả) bằng copy từ tour gốc
                 val goc = vm.tourGoc ?: Tour()
@@ -280,6 +295,9 @@ class ThemSuaTourFragment : Fragment() {
                         luuTV.isEnabled = true
                         Toast.makeText(requireContext(), getString(R.string.d_loi_ghi, loi?.localizedMessage ?: ""), Toast.LENGTH_LONG).show()
                     } else {
+                        // Đã lên Firestore: bỏ bản nháp (nếu có), không lưu nháp khi rời màn hình
+                        vm.daLuuXong = true
+                        KhoNhapTour.xoa(requireContext(), khoaNhap(maTour))
                         Toast.makeText(requireContext(), getString(R.string.a14_da_luu, ten), Toast.LENGTH_SHORT).show()
                         requireActivity().onBackPressedDispatcher.onBackPressed()
                     }
@@ -289,9 +307,7 @@ class ThemSuaTourFragment : Fragment() {
 
         // Đọc dữ liệu một lần. Xoay máy thì ViewModel đã có sẵn, chỉ đổ lại vào Spinner;
         // các ô nhập, công tắc và lựa chọn của Spinner tự giữ giá trị người dùng đang sửa.
-        if (vm.daNap) {
-            doDiemDenVaoSpinner()
-        } else {
+        fun napTuFirestore() {
             luuTV.isEnabled = false
             KhoQuanTriTour.layDiemDen { dsDiem, loiDiem ->
                 if (!isAdded) return@layDiemDen
@@ -303,14 +319,14 @@ class ThemSuaTourFragment : Fragment() {
                 if (maTour == null) {
                     // Tour mới: lịch trình có sẵn Ngày 1, hiện cho khách, chưa nổi bật
                     // (layout để cả hai công tắc bật như ảnh Figma nên phải đặt lại ở đây)
-                    ngay.clear()
-                    ngay.add(NgayMau(1, getString(R.string.a14_ngay_moi)))
-                    adapter?.notifyDataSetChanged()
+                    // Đặt lại cả form (cần khi bỏ bản nháp của tour mới rồi nạp lại)
+                    dienForm(view, BanNhap(lichTrinh = listOf(NgayLichTrinh(1, getString(R.string.a14_ngay_moi)))))
                     noiBatSW.isChecked = false
                     hienSW.isChecked = true
                     doDiemDenVaoSpinner()
                     vm.daNap = true
                     luuTV.isEnabled = true
+                    sauKhiNap(view, maTour)
                     return@layDiemDen
                 }
                 KhoQuanTriTour.layTour(maTour) { tour, loiTour ->
@@ -344,8 +360,28 @@ class ThemSuaTourFragment : Fragment() {
                     diemDenSP.setSelection(vm.dsDiemDen.indexOfFirst { it.id == tour.maDiemDen })
                     vm.daNap = true
                     luuTV.isEnabled = true
+                    sauKhiNap(view, maTour)
                 }
             }
+        }
+        if (vm.daNap) doDiemDenVaoSpinner() else napTuFirestore()
+
+        // D7: chạm dải báo bản nháp (chưa gửi) để bỏ nháp và đọc lại dữ liệu trên Firestore
+        view.findViewById<TextView>(R.id.luuNhapTV).setOnClickListener {
+            if (vm.nhapLuc == 0L || vm.choGui) return@setOnClickListener
+            MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.a14_bo_nhap_hoi)
+                .setMessage(R.string.a14_bo_nhap_giai_thich)
+                .setNegativeButton(R.string.a14_huy, null)
+                .setPositiveButton(R.string.a14_bo_nhap) { _, _ ->
+                    KhoNhapTour.xoa(requireContext(), khoaNhap(maTour))
+                    vm.nhapLuc = 0L
+                    vm.jsonNhap = null
+                    vm.daNap = false
+                    hienDaiNhap(view)
+                    napTuFirestore()
+                }
+                .show()
         }
 
         // Quay lại: như bấm nút Back của máy (README, mục "Nút Quay lại")
@@ -365,9 +401,113 @@ class ThemSuaTourFragment : Fragment() {
         }
     }
 
+    // D7: rời màn hình (Back, mở màn hình khác, tắt app) khi form khác lúc mở thì lưu nháp
+    override fun onStop() {
+        super.onStop()
+        val v = view ?: return
+        if (!vm.daNap || vm.daLuuXong) return
+        val json = docForm(v).thanhJson()
+        if (json == vm.banGoc || json == vm.jsonNhap) return
+        luuNhap(v, vm.choGui)
+    }
+
     override fun onDestroyView() {
         super.onDestroyView()
         adapter = null
+        diemDenAdapter = null
+    }
+
+    // ---------- D7 Nháp ----------
+
+    private fun doDiemDenVaoSpinner() {
+        tenDiemDen.clear()
+        tenDiemDen.addAll(vm.dsDiemDen.map { it.ten })
+        diemDenAdapter?.notifyDataSetChanged()
+    }
+
+    /** Đọc cả form hiện tại thành bản nháp */
+    private fun docForm(view: View): BanNhap {
+        val diem = vm.dsDiemDen.getOrNull(view.findViewById<Spinner>(R.id.diemDenSP).selectedItemPosition)
+        return BanNhap(
+            ten = view.findViewById<TextInputEditText>(R.id.tenET).text.toString(),
+            maDiemDen = diem?.id.orEmpty(),
+            tenDiemDen = diem?.ten.orEmpty(),
+            soNgay = view.findViewById<TextInputEditText>(R.id.soNgayET).text.toString(),
+            soDem = view.findViewById<TextInputEditText>(R.id.soDemET).text.toString(),
+            noiBat = view.findViewById<MaterialSwitch>(R.id.noiBatSW).isChecked,
+            hienThi = view.findViewById<MaterialSwitch>(R.id.hienSW).isChecked,
+            anh = vm.anh.toList(),
+            diemTapTrung = vm.diemTapTrung,
+            lichTrinh = ngay.map { it.thanhNgayLichTrinh() }
+        )
+    }
+
+    /** Đổ bản nháp vào form */
+    private fun dienForm(view: View, bn: BanNhap) {
+        view.findViewById<TextInputEditText>(R.id.tenET).setText(bn.ten)
+        view.findViewById<TextInputEditText>(R.id.soNgayET).setText(bn.soNgay)
+        view.findViewById<TextInputEditText>(R.id.soDemET).setText(bn.soDem)
+        view.findViewById<MaterialSwitch>(R.id.noiBatSW).isChecked = bn.noiBat
+        view.findViewById<MaterialSwitch>(R.id.hienSW).isChecked = bn.hienThi
+        if (bn.maDiemDen.isNotEmpty() && vm.dsDiemDen.none { it.id == bn.maDiemDen }) {
+            vm.dsDiemDen = vm.dsDiemDen + DiemDen(id = bn.maDiemDen, ten = bn.tenDiemDen)
+        }
+        doDiemDenVaoSpinner()
+        // Chưa có điểm đến trong bản nháp (tour mới) thì chọn sẵn mục đầu, để form gốc và form lúc rời
+        // màn hình giống nhau (Spinner tự chọn mục đầu sau khi vẽ, nếu không chọn trước sẽ bị coi là đã sửa)
+        val viTri = vm.dsDiemDen.indexOfFirst { it.id == bn.maDiemDen }
+        if (viTri >= 0) {
+            view.findViewById<Spinner>(R.id.diemDenSP).setSelection(viTri)
+        } else if (vm.dsDiemDen.isNotEmpty()) {
+            view.findViewById<Spinner>(R.id.diemDenSP).setSelection(0)
+        }
+        vm.anh.clear()
+        vm.anh.addAll(bn.anh)
+        hienAnh(view)
+        vm.diemTapTrung = bn.diemTapTrung
+        hienTapTrung(view)
+        ngay.clear()
+        ngay.addAll(bn.lichTrinh.map { it.thanhNgayMau() })
+        adapter?.notifyDataSetChanged()
+    }
+
+    /** Nạp xong từ Firestore: nhớ form gốc, rồi xem trong Room có bản nháp của tour này không */
+    private fun sauKhiNap(view: View, maTour: String?) {
+        vm.banGoc = docForm(view).thanhJson()
+        viewLifecycleOwner.lifecycleScope.launch {
+            val nhap = KhoNhapTour.lay(requireContext(), khoaNhap(maTour)) ?: return@launch
+            val bn = banNhapTuJson(nhap.duLieu) ?: return@launch
+            dienForm(view, bn)
+            vm.jsonNhap = nhap.duLieu
+            vm.nhapLuc = nhap.luuLuc
+            vm.choGui = nhap.choGui
+            hienDaiNhap(view)
+        }
+    }
+
+    private fun luuNhap(view: View, choGui: Boolean) {
+        val bn = docForm(view)
+        val json = bn.thanhJson()
+        val luc = System.currentTimeMillis()
+        val maTour = arguments?.getString(MA_TOUR)
+        KhoNhapTour.luu(requireContext(), NhapTour(khoaNhap(maTour), bn.ten, json, choGui, luc))
+        vm.jsonNhap = json
+        vm.nhapLuc = luc
+        vm.choGui = choGui
+        hienDaiNhap(view)
+    }
+
+    // Dải báo: chờ gửi khi có mạng, hoặc đang mở bản nháp chưa lưu (chạm để bỏ)
+    private fun hienDaiNhap(view: View) {
+        val dai = view.findViewById<TextView>(R.id.luuNhapTV)
+        if (vm.nhapLuc == 0L) {
+            dai.visibility = View.GONE
+            return
+        }
+        val gio = java.text.SimpleDateFormat("HH:mm dd/MM", java.util.Locale.forLanguageTag("vi-VN"))
+            .format(java.util.Date(vm.nhapLuc))
+        dai.text = getString(if (vm.choGui) R.string.a14_nhap_cho_gui else R.string.a14_nhap_chua_luu, gio)
+        dai.visibility = View.VISIBLE
     }
 
     // ---------- D6 Ảnh tour ----------

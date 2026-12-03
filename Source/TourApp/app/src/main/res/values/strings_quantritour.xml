@@ -175,6 +175,14 @@
     <string name="a15_loi_it_hon_da_dat">Đã có %1$d chỗ được đặt, tổng số chỗ không được ít hơn</string>
     <string name="a15_da_luu">Đã lưu đợt khởi hành</string>
 
+    <!-- D7: nháp khi mất mạng (A14) -->
+    <string name="a14_nhap_cho_gui">Đã lưu nháp lúc %1$s. Mất mạng, sẽ gửi khi có mạng lại.</string>
+    <string name="a14_nhap_chua_luu">Đang mở bản nháp lưu lúc %1$s. Bấm Lưu để ghi lên Firestore, chạm vào đây để bỏ nháp.</string>
+    <string name="a14_da_luu_nhap">Mất mạng: đã lưu nháp, sẽ tự gửi khi có mạng lại</string>
+    <string name="a14_bo_nhap_hoi">Bỏ bản nháp?</string>
+    <string name="a14_bo_nhap_giai_thich">Các thay đổi trong bản nháp sẽ mất, màn hình đọc lại dữ liệu trên Firestore.</string>
+    <string name="a14_bo_nhap">Bỏ nháp</string>
+
     <!-- D6: ảnh tour (A14) -->
     <string name="a14_them_anh_tu">Thêm ảnh tour</string>
     <string name="a14_chup_anh">Chụp ảnh</string>
