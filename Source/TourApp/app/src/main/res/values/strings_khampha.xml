@@ -100,4 +100,8 @@
     <string name="a03_ngay_dot">%1$s đến %2$s</string>
     <string name="a03_gia_dot">Người lớn %1$s, trẻ em %2$s</string>
     <string name="a03_chua_co_dot">Chưa có đợt khởi hành sắp tới.</string>
+    <string name="a03_can_dang_nhap_tieu_de">Cần đăng nhập</string>
+    <string name="a03_can_dang_nhap">Bạn cần đăng nhập để đặt tour.</string>
+    <string name="a03_dang_nhap">Đăng nhập</string>
+    <string name="a03_huy">Hủy</string>
 </resources>

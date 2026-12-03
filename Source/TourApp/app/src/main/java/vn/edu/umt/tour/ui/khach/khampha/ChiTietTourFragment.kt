@@ -12,6 +12,8 @@ import android.widget.Toast
 import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.launch
 import vn.edu.umt.tour.data.local.AppDatabase
 import vn.edu.umt.tour.data.local.DaXem
@@ -21,6 +23,7 @@ import vn.edu.umt.tour.R
 import vn.edu.umt.tour.model.DotKhoiHanh
 import vn.edu.umt.tour.model.Tour
 import vn.edu.umt.tour.ui.khach.dattour.DatTourFragment
+import vn.edu.umt.tour.ui.khung.AuthActivity
 import vn.edu.umt.tour.util.dinhDangNgay
 import vn.edu.umt.tour.util.dinhDangTien
 import java.text.SimpleDateFormat
@@ -67,9 +70,15 @@ class ChiTietTourFragment : Fragment() {
         val dotRV = view.findViewById<RecyclerView>(R.id.dotRV)
         dotRV.layoutManager = LinearLayoutManager(requireContext())
         dotRV.adapter = dotAdapter
-        // Bấm "Đặt" ở một đợt: mở A04 Đặt tour (module C của Thịnh), truyền mã tour và mã đợt
+        // Bấm "Đặt" ở một đợt: khách phải đăng nhập (Firebase Authentication, module A) mới được đặt.
+        // Đã đăng nhập thì mở A04 Đặt tour (module C của Thịnh), truyền mã tour và mã đợt;
+        // chưa đăng nhập (vào bằng "Xem tour không cần đăng nhập") thì hỏi rồi mở màn hình Đăng nhập.
         dotAdapter.onDatClick = { dot ->
-            moManHinhCon(DatTourFragment.newInstance(maTour, dot.ma))
+            if (FirebaseAuth.getInstance().currentUser != null) {
+                moManHinhCon(DatTourFragment.newInstance(maTour, dot.ma))
+            } else {
+                hoiDangNhap()
+            }
         }
 
         // Đọc tour và các đợt từ Firestore rồi hiện lên
@@ -166,6 +175,22 @@ class ChiTietTourFragment : Fragment() {
         dotAdapter.notifyDataSetChanged()
         view.findViewById<TextView>(R.id.chuaCoDotTV).visibility =
             if (cacDot.isEmpty()) View.VISIBLE else View.GONE
+    }
+
+    // Chưa đăng nhập mà bấm Đặt: báo cần đăng nhập. Chọn "Đăng nhập" thì mở AuthActivity (A06)
+    // và đóng phần khách đang xem, giống nút Đăng nhập ở A10. Đăng nhập xong A06 tự mở lại
+    // phần khách; nếu không đóng phần cũ thì sẽ có hai phần khách chồng lên nhau.
+    private fun hoiDangNhap() {
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.a03_can_dang_nhap_tieu_de)
+            .setMessage(R.string.a03_can_dang_nhap)
+            .setNegativeButton(R.string.a03_huy, null)
+            .setPositiveButton(R.string.a03_dang_nhap) { _, _ ->
+                val intent = Intent(requireContext(), AuthActivity::class.java)
+                intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                startActivity(intent)
+            }
+            .show()
     }
 
     // Tim đầy khi đã thích, tim rỗng khi chưa
