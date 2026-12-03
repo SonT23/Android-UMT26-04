@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- A24 Chọn vị trí trên bản đồ. Bản đồ thật (Google Maps, chức năng D8) làm ở tuần 9;
-     giờ dùng một View nền xám chiếm cả màn hình làm hình giữ chỗ, ghim cố định ở giữa. -->
+<!-- A24 Chọn vị trí trên bản đồ (D8). Bản đồ OpenStreetMap (osmdroid, dùng chung với B8) chiếm cả màn hình;
+     ghim đứng yên, người dùng kéo bản đồ, tọa độ là điểm nằm dưới mũi ghim. -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -8,9 +8,9 @@
     android:layout_height="match_parent"
     android:background="?android:attr/colorBackground">
 
-    <!-- Chỗ của bản đồ -->
-    <View
-        android:id="@+id/banDoV"
+    <!-- Bản đồ OpenStreetMap -->
+    <org.osmdroid.views.MapView
+        android:id="@+id/banDoMV"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:background="?attr/colorSurfaceVariant"
@@ -18,19 +18,6 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
-
-    <TextView
-        android:id="@+id/banDoTV"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/a24_ban_do_giu_cho"
-        android:textAppearance="?attr/textAppearanceBodySmall"
-        android:textColor="?attr/colorOutline"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.25" />
 
     <!-- Ô tìm bo tròn: nút quay lại và ô nhập địa chỉ -->
     <LinearLayout
@@ -149,6 +136,7 @@
             android:background="?attr/colorOutline" />
 
         <TextView
+            android:id="@+id/nhanTV"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_m"
