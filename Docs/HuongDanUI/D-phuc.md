@@ -30,7 +30,7 @@ Chỗ khác với ảnh Figma:
 - A12: "Sửa điểm đến" là màn hình riêng thay cho bảng trượt. Nút ba chấm mở menu Sửa, Xóa (D1).
 - A13: nút ba chấm của thẻ mở menu Sửa, Đợt khởi hành, Ẩn hoặc Hiện (D2). Chip lọc và ô tìm (bấm nút tìm trên bàn phím) lọc trên dữ liệu Firestore.
 - A15: đọc các đợt của tour từ Firestore (D4). Nút "Đóng đợt", "Hủy đợt" hỏi lại rồi đổi `trangThai`; thêm, sửa đợt ở màn hình riêng `SuaDotFragment` (chọn ngày bằng MaterialDatePicker).
-- A14: ảnh chụp bằng CameraX hoặc chọn trong máy (D6); dải báo lưu nháp ẩn cho tới khi làm D7. Lịch trình kéo thả, sửa, xóa ngày được (D5). Bấm "Lưu" kiểm tra tên trống, số ngày từ 1, số đêm không lớn hơn số ngày, rồi ghi lên Firestore (D3).
+- A14: ảnh chụp bằng CameraX hoặc chọn trong máy (D6); dải báo lưu nháp hiện khi có bản nháp (D7). Lịch trình kéo thả, sửa, xóa ngày được (D5). Bấm "Lưu" kiểm tra tên trống, số ngày từ 1, số đêm không lớn hơn số ngày, rồi ghi lên Firestore (D3).
 - A24: bản đồ OpenStreetMap (osmdroid, dùng chung với B8) thay cho Google Maps, vì không cần khóa API và tài khoản thanh toán.
 - A14 có thêm mục "Điểm tập trung" và màn hình "Điểm dừng" của từng ngày (D8), không có trong Figma.
 
@@ -144,6 +144,10 @@ Các commit tiếp theo: `[+] Layout A12 Sửa điểm đến`, `[+] Layout A13 
 - Bấm một ảnh: Đặt làm ảnh đại diện (chuyển lên đầu) hoặc Xóa. Ảnh lên Firestore khi bấm Lưu ở A14. A13 hiện ảnh đại diện trên thẻ tour.
 - Unit test `AnhTourTest` (kích thước thu nhỏ, hệ số lấy mẫu, nhận dạng chuỗi ảnh).
 
-## Việc làm sau
+## D7 Nháp khi mất mạng (A14)
 
-D7 lưu nháp bằng Room.
+- Bảng Room `nhap_tour` (`data/local/NhapTour.kt`, `NhapTourDao.kt`), `AppDatabase` lên version 4. Mỗi tour một dòng: khóa là mã tour, tour đang thêm mới dùng khóa `MOI`; cột `du_lieu` là cả form dạng JSON (`BanNhap.kt`, có unit test `BanNhapTest`).
+- Rời A14 (Back, mở màn hình khác, tắt app) khi form khác lúc mở thì tự lưu nháp. Mở lại tour đó thì đổ bản nháp vào form, dải báo "Đang mở bản nháp lưu lúc…"; chạm dải để bỏ nháp và đọc lại Firestore.
+- Bấm Lưu lúc mất mạng (`KhoNhapTour.coMang`): lưu nháp với `cho_gui = 1`, dải báo "Đã lưu nháp lúc… sẽ gửi khi có mạng lại", và hẹn WorkManager (`GuiNhapTourWorker`, điều kiện có mạng). Có mạng lại (kể cả đã đóng app) thì worker gửi bằng `KhoQuanTriTour.luuTour` rồi xóa bản nháp.
+- Lưu lên Firestore thành công thì xóa bản nháp của tour đó.
+- Giới hạn: chỉ giữ một bản nháp cho tour thêm mới (khóa `MOI`).
