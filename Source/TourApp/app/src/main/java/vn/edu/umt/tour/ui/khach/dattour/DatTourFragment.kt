@@ -21,15 +21,15 @@ class DatTourFragment : Fragment() {
 
     private var maTour = "T01"
     private var maDot = "DT02"
-    private var tenTourHienTai = "Đà Lạt 3 ngày 2 đêm"
+    private var tenTourHienTai = ""
     private var ngayDiMillis = 0L
     private var ngayKhoiHanhHienTai = ""
 
     private var soNguoiLon = 1
     private var soTreEm = 0
-    private var soChoConLai = 5
-    private var giaNguoiLon = 2_500_000L
-    private var giaTreEm = 1_500_000L
+    private var soChoConLai = 0
+    private var giaNguoiLon = 0L
+    private var giaTreEm = 0L
 
     private lateinit var tvTenTour: TextView
     private lateinit var tvNgayKhoiHanh: TextView
@@ -57,7 +57,6 @@ class DatTourFragment : Fragment() {
             soTreEm = savedInstanceState.getInt(KEY_SO_TRE_EM, 0)
         }
 
-        // Nhận maTour, maDot từ A03; nếu mở từ XemThuActivity thì dùng mặc định T01 / DT02
         maTour = arguments?.getString(ARG_MA_TOUR)?.takeIf { it.isNotBlank() } ?: "T01"
         maDot = arguments?.getString(ARG_MA_DOT)?.takeIf { it.isNotBlank() } ?: "DT02"
 
@@ -75,7 +74,6 @@ class DatTourFragment : Fragment() {
         view.findViewById<TextView>(R.id.tv_giam_gia).text = dinhDangTien(0L)
         view.findViewById<ImageView>(R.id.btn_back).setOnClickListener { quayLai() }
 
-        // Tải thông tin tour và đợt khởi hành từ Firestore
         taiThongTinTuFirestore()
 
         val btnTruNL = view.findViewById<ImageView>(R.id.btn_tru_nl)
@@ -97,7 +95,7 @@ class DatTourFragment : Fragment() {
             } else {
                 Toast.makeText(
                     requireContext(),
-                    "Chỉ còn $soChoConLai chỗ trống cho đợt này",
+                    getString(R.string.c_loi_vuot_cho_fmt, soChoConLai),
                     Toast.LENGTH_SHORT
                 ).show()
             }
@@ -117,7 +115,7 @@ class DatTourFragment : Fragment() {
             } else {
                 Toast.makeText(
                     requireContext(),
-                    "Chỉ còn $soChoConLai chỗ trống cho đợt này",
+                    getString(R.string.c_loi_vuot_cho_fmt, soChoConLai),
                     Toast.LENGTH_SHORT
                 ).show()
             }
@@ -139,11 +137,11 @@ class DatTourFragment : Fragment() {
 
             var hopLe = true
             if (hoTen.isEmpty()) {
-                tilHoTen.error = "Vui lòng nhập họ và tên"
+                tilHoTen.error = getString(R.string.c_loi_ho_ten_trong)
                 hopLe = false
             }
             if (!sdt.laSoDienThoaiHopLe()) {
-                tilSoDienThoai.error = "Số điện thoại phải gồm 10 chữ số, bắt đầu bằng 0"
+                tilSoDienThoai.error = getString(R.string.c_loi_sdt_khong_hop_le)
                 hopLe = false
             }
             if (!hopLe) return@setOnClickListener
@@ -151,29 +149,27 @@ class DatTourFragment : Fragment() {
             if (soChoConLai <= 0 || soNguoiLon + soTreEm > soChoConLai) {
                 Toast.makeText(
                     requireContext(),
-                    "Đợt này không đủ chỗ trống",
+                    getString(R.string.c_loi_khong_du_cho),
                     Toast.LENGTH_SHORT
                 ).show()
                 return@setOnClickListener
             }
 
             val tongTien = tinhTongTien()
-            val chuoiSoNguoi = if (soTreEm > 0) {
-                "$soNguoiLon người lớn, $soTreEm trẻ em"
-            } else {
-                "$soNguoiLon người lớn"
-            }
+            val chuoiSoNguoi = KhoDatTour.dinhDangSoNguoi(requireContext(), soNguoiLon, soTreEm)
 
             MaterialAlertDialogBuilder(requireContext())
-                .setTitle("Xác nhận đặt tour")
+                .setTitle(R.string.c_dialog_xac_nhan_tieu_de)
                 .setMessage(
-                    "Tour: $tenTourHienTai\n" +
-                            "Số người: $chuoiSoNguoi\n" +
-                            "Tổng tiền: ${dinhDangTien(tongTien)}\n\n" +
-                            "Bạn có chắc chắn muốn đặt tour này?"
+                    getString(
+                        R.string.c_dialog_xac_nhan_noi_dung,
+                        tenTourHienTai,
+                        chuoiSoNguoi,
+                        dinhDangTien(tongTien)
+                    )
                 )
-                .setNegativeButton("Hủy", null)
-                .setPositiveButton("Xác nhận") { _, _ ->
+                .setNegativeButton(R.string.c_huy, null)
+                .setPositiveButton(R.string.c_xac_nhan) { _, _ ->
                     thucHienDatTour(hoTen, sdt, ghiChu, tongTien)
                 }
                 .show()
@@ -183,7 +179,7 @@ class DatTourFragment : Fragment() {
     }
 
     private fun taiThongTinTuFirestore() {
-        tvTenTour.text = "Đang tải..."
+        tvTenTour.text = getString(R.string.c_dang_tai)
         tvNgayKhoiHanh.text = ""
         btnXacNhan.isEnabled = false
 
@@ -193,7 +189,7 @@ class DatTourFragment : Fragment() {
             if (loi != null) {
                 Toast.makeText(
                     requireContext(),
-                    "Không tải được dữ liệu tour: ${loi.message}",
+                    getString(R.string.c_loi_tai_tour_fmt, loi.message ?: getString(R.string.c_loi_khong_xac_dinh)),
                     Toast.LENGTH_SHORT
                 ).show()
                 return@layThongTinDatTour
@@ -211,8 +207,12 @@ class DatTourFragment : Fragment() {
             }
 
             tvTenTour.text = tenTourHienTai
-            tvNgayKhoiHanh.text = "Khởi hành: $ngayKhoiHanhHienTai"
-            tvConCho.text = if (soChoConLai > 0) "Còn $soChoConLai chỗ" else "Hết chỗ"
+            tvNgayKhoiHanh.text = getString(R.string.c_khoi_hanh_fmt, ngayKhoiHanhHienTai)
+            tvConCho.text = if (soChoConLai > 0) {
+                getString(R.string.c_con_cho_fmt, soChoConLai)
+            } else {
+                getString(R.string.c_het_cho)
+            }
             btnXacNhan.isEnabled = soChoConLai > 0
             capNhatGiaoDien()
         }
@@ -227,6 +227,7 @@ class DatTourFragment : Fragment() {
         btnXacNhan.isEnabled = false
 
         KhoDatTour.datTour(
+            context = requireContext(),
             maTour = maTour,
             tenTour = tenTourHienTai,
             maDot = maDot,
@@ -244,7 +245,7 @@ class DatTourFragment : Fragment() {
                 btnXacNhan.isEnabled = true
                 Toast.makeText(
                     requireContext(),
-                    "Đặt tour thất bại: ${loi?.message ?: "Lỗi không xác định"}",
+                    getString(R.string.c_loi_dat_tour_fmt, loi?.message ?: getString(R.string.c_loi_khong_xac_dinh)),
                     Toast.LENGTH_LONG
                 ).show()
                 return@datTour

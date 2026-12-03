@@ -1,8 +1,10 @@
 package vn.edu.umt.tour.ui.khach.dattour
 
+import android.content.Context
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.ListenerRegistration
+import vn.edu.umt.tour.R
 import vn.edu.umt.tour.data.Collections
 import vn.edu.umt.tour.model.DonDat
 import vn.edu.umt.tour.model.DotKhoiHanh
@@ -10,15 +12,11 @@ import vn.edu.umt.tour.model.Tour
 
 object KhoDatTour {
 
-    /** UID khách cố định để test khi chưa ghép đăng nhập (Firebase Auth). */
-    const val UID_KHACH_MAC_DINH = "khach_test"
-
     private val db: FirebaseFirestore get() = FirebaseFirestore.getInstance()
 
-    val uidKhachHienTai: String
-        get() = FirebaseAuth.getInstance().currentUser?.uid ?: UID_KHACH_MAC_DINH
+    val uidKhachHienTai: String?
+        get() = FirebaseAuth.getInstance().currentUser?.uid
 
-    /** Đọc thông tin Tour và DotKhoiHanh từ Firestore để hiển thị ở A04. */
     fun layThongTinDatTour(
         maTour: String,
         maDot: String,
@@ -41,10 +39,11 @@ object KhoDatTour {
     }
 
     /**
-     * C1: Tạo đơn mới trong don_dat và cộng daDat của dot_khoi_hanh trong cùng 1 transaction
-     * để 2 người đặt cùng lúc không vượt quá tongCho.
+     * C1: Dùng ID tự sinh của Firestore (document().id) và runTransaction
+     * để tạo đơn + cộng daDat an toàn khi nhiều người đặt cùng lúc.
      */
     fun datTour(
+        context: Context,
         maTour: String,
         tenTour: String,
         maDot: String,
@@ -57,31 +56,37 @@ object KhoDatTour {
         tongTien: Long,
         xong: (maDon: String?, loi: Exception?) -> Unit
     ) {
+        val appContext = context.applicationContext
+        val uid = uidKhachHienTai
+        if (uid.isNullOrBlank()) {
+            xong(null, IllegalStateException(appContext.getString(R.string.c_loi_chua_dang_nhap)))
+            return
+        }
+
         val tongNguoi = (soNguoiLon + soTreEm).toLong()
         val lucDat = System.currentTimeMillis()
-        val maDonMoi = "DH${(lucDat % 1_000_000L).toString().padStart(6, '0')}"
-
         val dotRef = db.collection(Collections.DOT_KHOI_HANH).document(maDot)
-        val donRef = db.collection(Collections.DON_DAT).document(maDonMoi)
+        val donRef = db.collection(Collections.DON_DAT).document()
+        val maDonMoi = donRef.id
 
         db.runTransaction { giaoDich ->
             val dotSnap = giaoDich.get(dotRef)
             if (!dotSnap.exists()) {
-                throw IllegalStateException("Không tìm thấy đợt khởi hành $maDot")
+                throw IllegalStateException(appContext.getString(R.string.c_loi_khong_tim_thay_dot_fmt, maDot))
             }
             val trangThaiDot = dotSnap.getString("trangThai") ?: DotKhoiHanh.MO
             if (trangThaiDot != DotKhoiHanh.MO) {
-                throw IllegalStateException("Đợt khởi hành này hiện không còn mở đặt")
+                throw IllegalStateException(appContext.getString(R.string.c_loi_dot_khong_mo))
             }
             val tongCho = dotSnap.getLong("tongCho") ?: 0L
             val daDatHienTai = dotSnap.getLong("daDat") ?: 0L
             val conCho = tongCho - daDatHienTai
             if (tongNguoi > conCho) {
-                throw IllegalStateException("Chỉ còn $conCho chỗ trống cho đợt này")
+                throw IllegalStateException(appContext.getString(R.string.c_loi_vuot_cho_fmt, conCho.toInt()))
             }
 
             val donMoi = DonDat(
-                maKhach = uidKhachHienTai,
+                maKhach = uid,
                 tenKhach = tenKhach,
                 soDienThoai = soDienThoai,
                 maTour = maTour,
@@ -107,13 +112,18 @@ object KhoDatTour {
             .addOnFailureListener { loi -> xong(null, loi) }
     }
 
-    /** C3: Đọc danh sách đơn của khách hiện tại (whereEqualTo maKhach), mới nhất lên đầu. */
+    /** C3: Nghe danh sách đơn của người dùng đang đăng nhập. */
     fun ngheDonCuaToi(
-        maKhach: String = uidKhachHienTai,
+        context: Context,
         xong: (List<DonDat>?, Exception?) -> Unit
-    ): ListenerRegistration =
-        db.collection(Collections.DON_DAT)
-            .whereEqualTo("maKhach", maKhach)
+    ): ListenerRegistration? {
+        val uid = uidKhachHienTai
+        if (uid.isNullOrBlank()) {
+            xong(null, IllegalStateException(context.applicationContext.getString(R.string.c_loi_chua_dang_nhap)))
+            return null
+        }
+        return db.collection(Collections.DON_DAT)
+            .whereEqualTo("maKhach", uid)
             .addSnapshotListener { ketQua, loi ->
                 if (ketQua == null) {
                     xong(null, loi)
@@ -124,6 +134,7 @@ object KhoDatTour {
                     xong(danhSach, null)
                 }
             }
+    }
 
     /** C4: Nghe chi tiết một đơn theo mã đơn. */
     fun ngheDon(maDon: String, xong: (DonDat?, Exception?) -> Unit): ListenerRegistration =
@@ -138,23 +149,21 @@ object KhoDatTour {
                 }
             }
 
-    /**
-     * C4: Khách hủy đơn khi đang ở trạng thái CHO_XAC_NHAN -> đổi sang DA_HUY
-     * và trả chỗ (dot_khoi_hanh.daDat trừ số người).
-     */
-    fun huyDon(maDon: String, xong: (Exception?) -> Unit) {
+    /** C4: Khách hủy đơn khi đang CHO_XAC_NHAN và trả chỗ trong transaction. */
+    fun huyDon(context: Context, maDon: String, xong: (Exception?) -> Unit) {
+        val appContext = context.applicationContext
         val donRef = db.collection(Collections.DON_DAT).document(maDon)
 
         db.runTransaction { giaoDich ->
             val donSnap = giaoDich.get(donRef)
             if (!donSnap.exists()) {
-                throw IllegalStateException("Không tìm thấy đơn $maDon")
+                throw IllegalStateException(appContext.getString(R.string.c_loi_khong_tim_thay_don_fmt, maDon))
             }
             val don = donSnap.toObject(DonDat::class.java)
-                ?: throw IllegalStateException("Dữ liệu đơn không hợp lệ")
+                ?: throw IllegalStateException(appContext.getString(R.string.c_loi_du_lieu_don_khong_hop_le))
 
             if (don.trangThai != DonDat.CHO_XAC_NHAN) {
-                throw IllegalStateException("Chỉ có thể hủy đơn đang chờ xác nhận")
+                throw IllegalStateException(appContext.getString(R.string.c_loi_chi_huy_cho_xac_nhan))
             }
 
             val dotRef = if (don.maDot.isNotBlank()) {
@@ -175,5 +184,30 @@ object KhoDatTour {
         }
             .addOnSuccessListener { xong(null) }
             .addOnFailureListener { loi -> xong(loi) }
+    }
+
+    // ---------- Hàm định dạng dùng chung (đọc từ strings_dattour.xml) ----------
+
+    fun dinhDangSoNguoi(context: Context, soNguoiLon: Int, soTreEm: Int): String =
+        if (soTreEm > 0) {
+            context.getString(R.string.c_so_nguoi_day_du_fmt, soNguoiLon, soTreEm)
+        } else {
+            context.getString(R.string.c_so_nguoi_lon_fmt, soNguoiLon)
+        }
+
+    fun tenTrangThaiDon(context: Context, trangThai: String): String = when (trangThai) {
+        DonDat.CHO_XAC_NHAN -> context.getString(R.string.c_trang_thai_cho_xac_nhan)
+        DonDat.DA_XAC_NHAN -> context.getString(R.string.c_trang_thai_da_xac_nhan)
+        DonDat.HOAN_THANH -> context.getString(R.string.c_trang_thai_hoan_thanh)
+        DonDat.DA_HUY -> context.getString(R.string.c_trang_thai_da_huy)
+        else -> trangThai
+    }
+
+    fun nenTrangThaiDon(trangThai: String): Int = when (trangThai) {
+        DonDat.CHO_XAC_NHAN -> R.drawable.bg_nhan_xam
+        DonDat.DA_XAC_NHAN -> R.drawable.bg_nhan_xanh_duong
+        DonDat.HOAN_THANH -> R.drawable.bg_nhan_xanh
+        DonDat.DA_HUY -> R.drawable.bg_nhan_do
+        else -> R.drawable.bg_nhan_xam
     }
 }
