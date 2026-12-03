@@ -30,7 +30,7 @@ Chỗ khác với ảnh Figma:
 - A12: "Sửa điểm đến" là màn hình riêng thay cho bảng trượt. Nút ba chấm mở menu Sửa, Xóa (D1).
 - A13: nút ba chấm của thẻ mở menu Sửa, Đợt khởi hành, Ẩn hoặc Hiện (D2). Chip lọc và ô tìm (bấm nút tìm trên bàn phím) lọc trên dữ liệu Firestore.
 - A15: đọc các đợt của tour từ Firestore (D4). Nút "Đóng đợt", "Hủy đợt" hỏi lại rồi đổi `trangThai`; thêm, sửa đợt ở màn hình riêng `SuaDotFragment` (chọn ngày bằng MaterialDatePicker).
-- A14: ảnh là ô giữ chỗ (chụp ảnh là D6); dải báo lưu nháp ẩn cho tới khi làm D7. Lịch trình kéo thả, sửa, xóa ngày được (D5). Bấm "Lưu" kiểm tra tên trống, số ngày từ 1, số đêm không lớn hơn số ngày, rồi ghi lên Firestore (D3).
+- A14: ảnh chụp bằng CameraX hoặc chọn trong máy (D6); dải báo lưu nháp ẩn cho tới khi làm D7. Lịch trình kéo thả, sửa, xóa ngày được (D5). Bấm "Lưu" kiểm tra tên trống, số ngày từ 1, số đêm không lớn hơn số ngày, rồi ghi lên Firestore (D3).
 - A24: bản đồ OpenStreetMap (osmdroid, dùng chung với B8) thay cho Google Maps, vì không cần khóa API và tài khoản thanh toán.
 - A14 có thêm mục "Điểm tập trung" và màn hình "Điểm dừng" của từng ngày (D8), không có trong Figma.
 
@@ -136,6 +136,14 @@ Các commit tiếp theo: `[+] Layout A12 Sửa điểm đến`, `[+] Layout A13 
 - Nơi dùng: A12 Sửa điểm đến (`diem_den.viDo`, `kinhDo`); A14 Điểm tập trung (`tour.diemTapTrung`, bấm tên để sửa); A14 Điểm dừng, mở từ menu của mỗi ngày (`tour.lichTrinh[].diemDung[]`: tên, giờ `HH:mm`, tọa độ, xếp theo giờ). Điểm dừng chỉ lên Firestore khi bấm Lưu ở A14.
 - Hàm thuần ở `ViTri.kt` (làm tròn, kiểm tra và chuẩn hóa giờ, ghép tên địa chỉ, bỏ mã Plus Code) có unit test `ViTriTest`.
 
+## D6 Ảnh tour (A14)
+
+- Không dùng Firebase Storage (cần gói trả phí). Ảnh được nén nhỏ rồi lưu thẳng trong `tour.anh` trên Firestore, dạng `data:image/jpeg;base64,...`, nên khách ở máy khác cũng thấy. Mỗi ảnh cạnh dài tối đa 720 px, JPEG giảm chất lượng từ 80 tới khi không quá 70 KB; tối đa 5 ảnh để document không vượt 1 MB. Hàm nén, giải mã ở `data/AnhTour.kt` (dùng chung, module B gọi `AnhTour.giaiMa` để hiện ảnh).
+- Ô "Thêm ảnh" hỏi: Chụp ảnh (màn hình `ChupAnhFragment`: CameraX `PreviewView` + `ImageCapture`, đổi camera trước/sau, xin quyền camera khi mở) hoặc Chọn ảnh trong máy (Photo Picker, không phải xin quyền bộ nhớ).
+- Ảnh camera trả về kèm số độ cần xoay (`imageInfo.rotationDegrees`), `AnhTour.nen` xoay lại cho đúng chiều. Ảnh chọn trong máy đọc bằng `ImageDecoder` (tự xoay theo EXIF từ Android 9).
+- Bấm một ảnh: Đặt làm ảnh đại diện (chuyển lên đầu) hoặc Xóa. Ảnh lên Firestore khi bấm Lưu ở A14. A13 hiện ảnh đại diện trên thẻ tour.
+- Unit test `AnhTourTest` (kích thước thu nhỏ, hệ số lấy mẫu, nhận dạng chuỗi ảnh).
+
 ## Việc làm sau
 
-D6 chụp ảnh (CameraX), D7 lưu nháp bằng Room.
+D7 lưu nháp bằng Room.

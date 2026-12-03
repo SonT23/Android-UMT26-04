@@ -49,7 +49,7 @@
 | `soNgay`, `soDem` | Long | |
 | `giaTu` | Long | Giá người lớn thấp nhất trong các đợt đang mở |
 | `moTa` | String | |
-| `anh` | List\<String\> | Ảnh đầu tiên là ảnh đại diện |
+| `anh` | List\<String\> | Ảnh đầu tiên là ảnh đại diện. Mỗi phần tử là ảnh JPEG nén nhỏ dạng `data:image/jpeg;base64,...` (cạnh dài ≤ 720 px, khoảng 70 KB), tối đa 5 ảnh, D6 ghi. Hiện ảnh: `AnhTour.giaiMa(chuoi)` trong `data/AnhTour.kt` trả Bitmap |
 | `noiBat` | Boolean | Hiện ở mục Tour nổi bật của A01 |
 | `hienThi` | Boolean | `false` thì khách không thấy (D2 ẩn tour) |
 | `diemTapTrung` | Map: `ten`, `viDo`, `kinhDo` | D8 ghi, B8 đọc |
