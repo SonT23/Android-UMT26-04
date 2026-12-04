@@ -1,7 +1,9 @@
 package vn.edu.umt.tour.ui.quantri.don
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import vn.edu.umt.tour.model.DonDat
 import vn.edu.umt.tour.model.DotKhoiHanh
@@ -112,5 +114,43 @@ class KhoQuanTriDonTest {
         ).split("\r\n")
         assertEquals(4, dong.size) // tiêu đề + 2 khách + chuỗi rỗng sau dòng cuối
         assertEquals("1,y,\"Anh, C\",0901234567,2,1,3000000,,ăn chay", dong[1])
+    }
+
+    @Test
+    fun kiemTraCheckIn_cacTruongHop() {
+        val don = DonDat(id = "abc123", maDot = "DT01", soNguoiLon = 2, trangThai = DonDat.DA_XAC_NHAN)
+        assertEquals(KhoQuanTriDon.CHECK_IN_KHONG_CO_DON, KhoQuanTriDon.kiemTraCheckIn(null, "DT01"))
+        assertEquals(KhoQuanTriDon.CHECK_IN_SAI_DOT, KhoQuanTriDon.kiemTraCheckIn(don, "DT02"))
+        assertEquals(
+            KhoQuanTriDon.CHECK_IN_CHUA_XAC_NHAN,
+            KhoQuanTriDon.kiemTraCheckIn(don.copy(trangThai = DonDat.CHO_XAC_NHAN), "DT01")
+        )
+        assertEquals(
+            KhoQuanTriDon.CHECK_IN_DON_DA_HUY,
+            KhoQuanTriDon.kiemTraCheckIn(don.copy(trangThai = DonDat.DA_HUY), "DT01")
+        )
+        assertEquals(
+            KhoQuanTriDon.CHECK_IN_DA_CHECK_IN,
+            KhoQuanTriDon.kiemTraCheckIn(don.copy(daCheckIn = true), "DT01")
+        )
+        assertEquals(KhoQuanTriDon.CHECK_IN_THANH_CONG, KhoQuanTriDon.kiemTraCheckIn(don, "DT01"))
+    }
+
+    @Test
+    fun laMaDonHopLe_chanChuoiRongVaDauGach() {
+        assertTrue(KhoQuanTriDon.laMaDonHopLe("Srzc7xsEST9SqYZZ1aQL"))
+        assertFalse(KhoQuanTriDon.laMaDonHopLe(""))
+        assertFalse(KhoQuanTriDon.laMaDonHopLe("https://vd.com/a"))
+    }
+
+    @Test
+    fun demKhachDaDen_chiTinhDonDaXacNhan() {
+        val don = DonDat(id = "a", maDot = "DT01", soNguoiLon = 2, soTreEm = 1, trangThai = DonDat.DA_XAC_NHAN)
+        val ds = listOf(
+            don.copy(daCheckIn = true),
+            don.copy(id = "b", soNguoiLon = 1, soTreEm = 0),
+            don.copy(id = "c", trangThai = DonDat.CHO_XAC_NHAN)
+        )
+        assertEquals(Pair(3L, 4L), KhoQuanTriDon.demKhachDaDen(ds))
     }
 }
