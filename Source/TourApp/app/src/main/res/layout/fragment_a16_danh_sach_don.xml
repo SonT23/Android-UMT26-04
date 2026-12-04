@@ -7,7 +7,7 @@
     android:background="?android:attr/colorBackground"
     android:padding="@dimen/space_m">
 
-    <!-- Hàng tiêu đề + nút lọc -->
+    <!-- Hàng tiêu đề + nút quét QR, xuất CSV, lọc -->
     <TextView
         android:id="@+id/tieuDeTV"
         android:layout_width="0dp"
@@ -15,8 +15,30 @@
         android:text="@string/e_title_danh_sach_don"
         android:textAppearance="?attr/textAppearanceHeadlineSmall"
         android:textColor="?attr/colorOnSurface"
-        app:layout_constraintEnd_toStartOf="@+id/btnLocDon"
+        app:layout_constraintEnd_toStartOf="@+id/btnQuetQr"
         app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageView
+        android:id="@+id/btnQuetQr"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:contentDescription="@string/e_quet_qr"
+        android:padding="@dimen/space_s"
+        app:srcCompat="@drawable/ic_photo_camera"
+        app:tint="?attr/colorOnSurface"
+        app:layout_constraintEnd_toStartOf="@+id/btnXuatCsv"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageView
+        android:id="@+id/btnXuatCsv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:contentDescription="@string/e_xuat_csv"
+        android:padding="@dimen/space_s"
+        app:srcCompat="@drawable/ic_share"
+        app:tint="?attr/colorOnSurface"
+        app:layout_constraintEnd_toStartOf="@+id/btnLocDon"
         app:layout_constraintTop_toTopOf="parent" />
 
     <ImageView

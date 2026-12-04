@@ -112,4 +112,25 @@
     <string name="a11_nhan_thang">T%1$d</string>
     <string name="a11_chua_co_du_lieu">Chưa có dữ liệu đơn đặt tour</string>
     <string name="a11_loi_tai_du_lieu">Không tải được thống kê: %1$s</string>
+
+    <!-- E7: Xuất CSV -->
+    <string name="e_dong">Đóng</string>
+    <string name="e_quet_qr">Quét QR check-in</string>
+    <string name="e_xuat_csv">Xuất CSV danh sách khách</string>
+    <string name="e_chon_dot">Chọn đợt khởi hành</string>
+    <string name="e_nhan_dot">%1$s · %2$s · %3$d đơn</string>
+    <string name="e_chua_co_dot">Chưa có đơn nào để chọn đợt</string>
+    <string name="e_gui_csv_qua">Gửi file CSV qua</string>
+    <string name="e_tieu_de_csv">Danh sách khách %1$s</string>
+    <string-array name="e_cot_csv">
+        <item>STT</item>
+        <item>Mã đơn</item>
+        <item>Họ tên</item>
+        <item>Số điện thoại</item>
+        <item>Người lớn</item>
+        <item>Trẻ em</item>
+        <item>Còn phải thu</item>
+        <item>Đã đến</item>
+        <item>Ghi chú</item>
+    </string-array>
 </resources>

@@ -75,4 +75,25 @@
     <string name="a11_nhan_thang">M%1$d</string>
     <string name="a11_chua_co_du_lieu">No booking data yet</string>
     <string name="a11_loi_tai_du_lieu">Failed to load dashboard data: %1$s</string>
+
+    <!-- E7: Export CSV -->
+    <string name="e_dong">Close</string>
+    <string name="e_quet_qr">Scan QR check-in</string>
+    <string name="e_xuat_csv">Export guest list CSV</string>
+    <string name="e_chon_dot">Select departure</string>
+    <string name="e_nhan_dot">%1$s · %2$s · %3$d orders</string>
+    <string name="e_chua_co_dot">No orders available to select a departure</string>
+    <string name="e_gui_csv_qua">Send CSV file via</string>
+    <string name="e_tieu_de_csv">Guest list %1$s</string>
+    <string-array name="e_cot_csv">
+        <item>No.</item>
+        <item>Order ID</item>
+        <item>Full Name</item>
+        <item>Phone</item>
+        <item>Adults</item>
+        <item>Children</item>
+        <item>Balance Due</item>
+        <item>Checked In</item>
+        <item>Notes</item>
+    </string-array>
 </resources>

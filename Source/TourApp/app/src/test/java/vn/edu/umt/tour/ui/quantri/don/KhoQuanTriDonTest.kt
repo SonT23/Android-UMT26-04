@@ -80,4 +80,37 @@ class KhoQuanTriDonTest {
         )
         assertEquals(2, KhoQuanTriDon.demDotKhoiHanh7NgayToi(dsDot, hienTaiMs = hienTai))
     }
+
+    @Test
+    fun oCsv_bocKhiCoDauPhayVaNgoacKep() {
+        assertEquals("Lê Văn B", KhoQuanTriDon.oCsv("Lê Văn B"))
+        assertEquals("\"Hà Nội, VN\"", KhoQuanTriDon.oCsv("Hà Nội, VN"))
+        assertEquals("\"Nói \"\"chào\"\"\"", KhoQuanTriDon.oCsv("Nói \"chào\""))
+    }
+
+    @Test
+    fun taoCsv_boDonHuy_sapTheoTen() {
+        val don = DonDat(
+            id = "abc123",
+            tenKhach = "Lê Văn B",
+            soDienThoai = "0901234567",
+            maDot = "DT01",
+            soNguoiLon = 2,
+            soTreEm = 1,
+            tongTien = 5_000_000,
+            daThanhToan = 2_000_000,
+            trangThai = DonDat.DA_XAC_NHAN
+        )
+        val ds = listOf(
+            don,
+            don.copy(id = "x", tenKhach = "An", trangThai = DonDat.DA_HUY),
+            don.copy(id = "y", tenKhach = "Anh, C", ghiChu = "ăn chay")
+        )
+        val dong = KhoQuanTriDon.taoCsvKhachCuaDot(
+            ds,
+            listOf("STT", "Mã đơn", "Họ tên", "SĐT", "NL", "TE", "Còn thu", "Đã đến", "Ghi chú")
+        ).split("\r\n")
+        assertEquals(4, dong.size) // tiêu đề + 2 khách + chuỗi rỗng sau dòng cuối
+        assertEquals("1,y,\"Anh, C\",0901234567,2,1,3000000,,ăn chay", dong[1])
+    }
 }

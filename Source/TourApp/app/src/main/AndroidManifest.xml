@@ -65,6 +65,17 @@
             android:name=".xemthu.XemThuActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <!-- E7: cho app khác (Zalo, Gmail, Drive) đọc file CSV trong cacheDir/csv qua content:// -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
     </application>
 
 </manifest>
