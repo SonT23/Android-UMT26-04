@@ -342,4 +342,38 @@ object KhoQuanTriDon {
         DonDat.DA_HUY -> R.drawable.bg_nhan_do
         else -> R.drawable.bg_nhan
     }
+
+    // ---------- E7: Xuất CSV ----------
+
+    /** Một ô của file CSV: có dấu phẩy, dấu ngoặc kép hoặc xuống dòng thì bọc trong "..." và nhân đôi dấu ". */
+    fun oCsv(giaTri: String): String =
+        if (giaTri.contains(',') || giaTri.contains('"') || giaTri.contains('\n')) {
+            "\"" + giaTri.replace("\"", "\"\"") + "\""
+        } else {
+            giaTri
+        }
+
+    /** Nội dung file CSV danh sách khách của một đợt: bỏ đơn đã hủy, sắp theo tên khách. */
+    fun taoCsvKhachCuaDot(donCuaDot: List<DonDat>, tieuDe: List<String>): String {
+        val ketQua = StringBuilder()
+        ketQua.append(tieuDe.joinToString(",") { oCsv(it) }).append("\r\n")
+        val conHieuLuc = donCuaDot
+            .filter { it.trangThai != DonDat.DA_HUY }
+            .sortedBy { it.tenKhach.lowercase() }
+        conHieuLuc.forEachIndexed { viTri, don ->
+            val dong = listOf(
+                (viTri + 1).toString(),
+                don.id,
+                don.tenKhach,
+                don.soDienThoai,
+                don.soNguoiLon.toString(),
+                don.soTreEm.toString(),
+                (don.tongTien - don.daThanhToan).toString(),
+                if (don.daCheckIn) "x" else "",
+                don.ghiChu
+            )
+            ketQua.append(dong.joinToString(",") { oCsv(it) }).append("\r\n")
+        }
+        return ketQua.toString()
+    }
 }

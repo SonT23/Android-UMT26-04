@@ -96,6 +96,21 @@ git push -u origin feature/layout-quan-tri-don
 
 Các commit tiếp theo: `[+] Layout A18 Khách hàng`, `[+] Layout A17 Xử lý đơn`, `[+] Layout A11 Tổng quan`, `[+] Layout A23 Quét QR check-in`.
 
-## Việc làm sau, không thuộc giai đoạn này
+## E7 Xuất CSV danh sách khách của một đợt (A16)
 
-`util/` (kiểm tra email, định dạng tiền và ngày), gọi API đơn và khách hàng, ghi nhận thanh toán, gọi và nhắn khách, biểu đồ thật, xuất CSV, quét QR bằng camera.
+- **Thư viện / thành phần Android**: `androidx.core.content.FileProvider` (khai báo trong `AndroidManifest.xml`, đường dẫn trong `res/xml/file_paths.xml`), `Intent.ACTION_SEND` + `Intent.createChooser`.
+- **File đã tạo / sửa**:
+  - `AndroidManifest.xml` (khai báo `FileProvider` dùng chung `${applicationId}.fileprovider`), `res/xml/file_paths.xml` (`<cache-path name="csv" path="csv/" />`).
+  - `ui/quantri/don/KhoQuanTriDon.kt` (`oCsv`, `taoCsvKhachCuaDot`).
+  - `res/layout/fragment_a16_danh_sach_don.xml` (thêm nút `btnXuatCsv` và `btnQuetQr` trên thanh tiêu đề).
+  - `ui/quantri/don/DanhSachDonFragment.kt` (`chonDot`, `xuatCsv`).
+  - `res/values/strings_quantridon.xml`, `res/values-en/strings_quantridon.xml`.
+  - `test/.../ui/quantri/don/KhoQuanTriDonTest.kt` (`oCsv_bocKhiCoDauPhayVaNgoacKep`, `taoCsv_boDonHuy_sapTheoTen`).
+- **Cách làm**:
+  - Bấm nút chia sẻ ở A16 → hộp thoại `chonDot` gom các đơn chưa hủy theo `maDot`, xếp đợt đi sớm nhất lên đầu.
+  - Tạo nội dung CSV gồm 9 cột (`STT`, `Mã đơn`, `Họ tên`, `Số điện thoại`, `Người lớn`, `Trẻ em`, `Còn phải thu`, `Đã đến`, `Ghi chú`), bỏ đơn `DA_HUY`, sắp theo tên khách. Ô chứa dấu phẩy, ngoặc kép hoặc xuống dòng được bọc trong `"..."` và nhân đôi `"`.
+  - Ghi file `cacheDir/csv/khach_<maDot>.csv` kèm ký tự BOM (`\uFEFF`) ở đầu để Excel đọc đúng UTF-8 tiếng Việt; lưu trong `cacheDir` nên không cần xin quyền bộ nhớ.
+  - Đổi `File` sang `content://` qua `FileProvider.getUriForFile`, gắn `FLAG_GRANT_READ_URI_PERMISSION`, rồi mở bảng chia sẻ Android (`text/csv`).
+- **Cách thử**:
+  - Mở A16 → bấm nút chia sẻ → chọn một đợt → bảng chia sẻ hiện file `khach_<maDot>.csv`.
+  - Gửi qua Gmail hoặc Drive, mở bằng Google Sheets hoặc Excel kiểm tra 9 cột, bỏ đơn đã hủy và hiển thị đúng tiếng Việt.
