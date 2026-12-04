@@ -12,5 +12,5 @@ val manHinhE: List<ManHinh> = listOf(
     ManHinh("A16", "Danh sách đơn đặt tour") { DanhSachDonFragment() },
     ManHinh("A17", "Xử lý đơn đặt tour") { XuLyDonFragment.newInstance("DH00124") },
     ManHinh("A18", "Quản lý khách hàng") { KhachHangFragment() },
-    ManHinh("A23", "Quét QR Check-in") { QuetQrFragment() },
+    ManHinh("A23", "Quét QR Check-in") { QuetQrFragment.newInstance("DT02") },
 )

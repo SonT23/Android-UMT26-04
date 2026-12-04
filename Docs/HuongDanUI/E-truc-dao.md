@@ -114,3 +114,25 @@ Các commit tiếp theo: `[+] Layout A18 Khách hàng`, `[+] Layout A17 Xử lý
 - **Cách thử**:
   - Mở A16 → bấm nút chia sẻ → chọn một đợt → bảng chia sẻ hiện file `khach_<maDot>.csv`.
   - Gửi qua Gmail hoặc Drive, mở bằng Google Sheets hoặc Excel kiểm tra 9 cột, bỏ đơn đã hủy và hiển thị đúng tiếng Việt.
+
+## ★E8 Quét QR check-in (A23)
+
+- **Thư viện**: `com.journeyapps:zxing-android-embedded:4.3.0` (`gradle/libs.versions.toml`, `app/build.gradle.kts`), dùng chung với C5 (tạo QR ở A09). Quyền `CAMERA` đã có sẵn trong `AndroidManifest.xml` (từ D6).
+- **Lý do đổi từ CameraX + ML Kit (ghi trong Proposal) sang zxing-android-embedded**: dùng một thư viện duy nhất cho cả tạo mã (`BarcodeEncoder` ở C5) và quét mã (`BarcodeView` ở E8), ít code hơn, không phải tự phân tích từng khung hình camera.
+- **File đã sửa**:
+  - `gradle/libs.versions.toml`, `app/build.gradle.kts`.
+  - `ui/quantri/don/KhoQuanTriDon.kt` (`kiemTraCheckIn`, `laMaDonHopLe`, `checkIn`, `ngheDonCuaDot`, `demKhachDaDen`).
+  - `res/layout/fragment_a23_quet_qr.xml` (thêm `BarcodeView` làm view con đầu tiên nằm dưới khung ngắm; thêm id `dotTV`, `daDenTV`, `phanTramTV`, `tienDoPB`, `checkInTV`).
+  - `ui/quantri/don/QuetQrFragment.kt` (`newInstance(maDot)`, xin quyền camera lúc chạy, vòng đời `onResume`/`onPause`, chống quét lặp, nhập mã thủ công trên Firestore, xem danh sách đã check-in).
+  - `ui/quantri/don/DanhSachDonFragment.kt` (gắn `btnQuetQr` chọn đợt rồi mở A23), `ui/quantri/don/ManHinhE.kt` (`QuetQrFragment.newInstance("DT02")`).
+  - `res/values/strings_quantridon.xml`, `res/values-en/strings_quantridon.xml`.
+  - `test/.../ui/quantri/don/KhoQuanTriDonTest.kt` (`kiemTraCheckIn_cacTruongHop`, `laMaDonHopLe_chanChuoiRongVaDauGach`, `demKhachDaDen_chiTinhDonDaXacNhan`).
+- **Cách làm**:
+  - Xin quyền `CAMERA` lúc chạy bằng `ActivityResultContracts.RequestPermission()`. Nếu người dùng từ chối vẫn dùng được nút nhập mã thủ công.
+  - Vòng đời camera: `onResume` mở `quetQrView.resume()` (khi đã có quyền), `onPause` tắt `quetQrView.pause()` để trả camera và tiết kiệm pin.
+  - Chống quét lặp bằng cờ `dangXuLy` và `maVuaQuet` (nhập tay đặt lại `maVuaQuet = ""`, không gọi `.uppercase()` vì ID Firestore phân biệt hoa thường).
+  - `KhoQuanTriDon.checkIn` kiểm tra `laMaDonHopLe` (chặn chuỗi rỗng, chứa `/`, quá 100 ký tự), sau đó chạy `db.runTransaction` đọc đơn, gọi `kiemTraCheckIn` (kiểm tra tồn tại, đúng `maDot`, không hủy, đã xác nhận, chưa check-in), hợp lệ thì cập nhật `daCheckIn = true` và `checkInLuc`.
+  - `ngheDonCuaDot` dùng `whereEqualTo("maDot", maDot)` + `addSnapshotListener` (không thêm `orderBy` để không phải tạo composite index) nên nhiều máy cùng check-in một đợt sẽ tự cập nhật số khách đã đến theo thời gian thực.
+- **Cách thử**:
+  - **Máy ảo**: A16 → nút camera → chọn đợt (hoặc Xem thử → A23) → cấp quyền camera → thấy hình camera giả; nhập tay mã không tồn tại báo "Không tìm thấy", chuỗi chứa `/` không văng, mã đơn chờ xác nhận báo "chưa được xác nhận"; xoay máy không văng.
+  - **Điện thoại thật**: tạo mã QR chứa đúng ID một đơn đã xác nhận (hoặc dùng QR từ A09 của C5) → quét lần 1 hiện thẻ xanh tên + số khách và tăng thanh tiến độ; quét lại báo "đã check-in lúc…"; quét đơn đợt khác báo "không thuộc đợt này"; mở A23 trên 2 máy cùng đợt để kiểm tra đồng bộ số đếm.

@@ -96,4 +96,16 @@
         <item>Checked In</item>
         <item>Notes</item>
     </string-array>
+
+    <!-- E8: QR check-in (A23) -->
+    <string name="a23_hint_ma_don">Order ID (case-sensitive)</string>
+    <string name="a23_da_den">Checked in %1$d/%2$d guests</string>
+    <string name="a23_can_quyen_camera">Camera permission is required to scan QR. You can still enter the code manually.</string>
+    <string name="a23_check_in_ok">%1$s · %2$d guests</string>
+    <string name="a23_sai_dot">Order %1$s does not belong to this departure</string>
+    <string name="a23_chua_xac_nhan">Order %1$s has not been confirmed yet</string>
+    <string name="a23_don_da_huy">Order %1$s was cancelled</string>
+    <string name="a23_da_check_in">%1$s already checked in at %2$s</string>
+    <string name="a23_loi">Check-in failed: %1$s</string>
+    <string name="a23_chua_ai_den">No guests checked in yet</string>
 </resources>
