@@ -52,6 +52,11 @@ class DanhSachDonFragment : Fragment() {
             chonDot { maDot -> xuatCsv(maDot) }
         }
 
+        // E8: chọn đợt rồi mở A23 quét QR
+        view.findViewById<View>(R.id.btnQuetQr).setOnClickListener {
+            chonDot { maDot -> moManHinhCon(QuetQrFragment.newInstance(maDot)) }
+        }
+
         val timKiemET = view.findViewById<EditText>(R.id.timKiemET)
         timKiemET.addTextChangedListener { text ->
             locDanhSach(view, text.toString(), layTrangThaiHienTai(view))
