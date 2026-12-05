@@ -14,6 +14,9 @@ internal fun docHoSoDeDangNhap(uid: String) =
 
 internal fun vaoPhanTaiKhoan(activity: Activity, hoSo: NguoiDung) {
     val manHinh = if (hoSo.vaiTro == NguoiDung.QUAN_TRI) QuanTriActivity::class.java else KhachActivity::class.java
-    activity.startActivity(Intent(activity, manHinh))
+    val intent = Intent(activity, manHinh).apply {
+        flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+    }
+    activity.startActivity(intent)
     activity.finish()
 }
