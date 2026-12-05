@@ -1,5 +1,6 @@
 package vn.edu.umt.tour.ui.khung
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
@@ -15,7 +16,6 @@ import vn.edu.umt.tour.R
 import vn.edu.umt.tour.ui.auth.CaiDatLuu
 import vn.edu.umt.tour.ui.auth.EXTRA_UID_DA_NHAP_MAT_KHAU
 import vn.edu.umt.tour.ui.auth.XacThucVanTay
-import vn.edu.umt.tour.ui.auth.veManHinhDangNhap
 
 abstract class ActivityMoKhoa : AppCompatActivity() {
     protected open val choPhepMoBangMatKhau = false
@@ -97,7 +97,10 @@ abstract class ActivityMoKhoa : AppCompatActivity() {
     private fun veDangNhapNeuBiKhoa(uid: String) {
         if (auth.currentUser?.uid != uid) return
         auth.signOut()
-        veManHinhDangNhap(this)
+        startActivity(Intent(this, AuthActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+        })
+        finish()
     }
 }
 
