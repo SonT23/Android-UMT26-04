@@ -14,7 +14,7 @@
         android:name="android.hardware.camera.any"
         android:required="false" />
 
-    <!-- android:name: lớp TourApp chạy lúc app khởi động, áp dụng lại giao diện Sáng / Tối đã lưu (A19) -->
+    <!-- TourApp áp dụng lại giao diện và ngôn ngữ đã lưu ở A19 khi mở app. -->
     <application
         android:name=".TourApp"
         android:allowBackup="true"
@@ -67,7 +67,6 @@
             android:name=".xemthu.XemThuActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
-
     </application>
 
 </manifest>
