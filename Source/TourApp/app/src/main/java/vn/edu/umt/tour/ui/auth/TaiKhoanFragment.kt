@@ -2,6 +2,7 @@ package vn.edu.umt.tour.ui.auth
 
 import android.Manifest
 import android.content.ActivityNotFoundException
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.os.Bundle
@@ -29,6 +30,7 @@ import kotlinx.coroutines.withContext
 import vn.edu.umt.tour.R
 import vn.edu.umt.tour.data.AnhTour
 import vn.edu.umt.tour.model.NguoiDung
+import vn.edu.umt.tour.ui.khung.AuthActivity
 import vn.edu.umt.tour.ui.khung.KhungTabActivity
 import vn.edu.umt.tour.util.laMatKhauHopLe
 import vn.edu.umt.tour.util.laSoDienThoaiHopLe
@@ -75,10 +77,7 @@ class TaiKhoanFragment : Fragment(R.layout.fragment_a10_tai_khoan) {
         view.findViewById<View>(R.id.caiDatIV).setOnClickListener { moCaiDat() }
         view.findViewById<View>(R.id.caiDatLL).setOnClickListener { moCaiDat() }
         if (!trongTourApp) {
-            hienTen(view, DuLieuMau.HO_TEN)
-            view.findViewById<TextView>(R.id.emailTV).text = DuLieuMau.EMAIL
-            view.findViewById<TextInputLayout>(R.id.hoTenTIL).editText?.setText(DuLieuMau.HO_TEN)
-            view.findViewById<TextInputLayout>(R.id.soDienThoaiTIL).editText?.setText(DuLieuMau.SO_DIEN_THOAI)
+            hienBanXemThu(view)
             return
         }
         dangXuat.setOnClickListener {
@@ -97,6 +96,20 @@ class TaiKhoanFragment : Fragment(R.layout.fragment_a10_tai_khoan) {
         hopThoaiMatKhau?.dismiss()
         hopThoaiMatKhau = null
         super.onDestroyView()
+    }
+
+    private fun hienBanXemThu(view: View) {
+        hienTen(view, DuLieuMau.HO_TEN)
+        view.findViewById<TextView>(R.id.emailTV).text = DuLieuMau.EMAIL
+        view.findViewById<TextInputLayout>(R.id.hoTenTIL).editText?.setText(DuLieuMau.HO_TEN)
+        view.findViewById<TextInputLayout>(R.id.soDienThoaiTIL).editText?.setText(DuLieuMau.SO_DIEN_THOAI)
+        view.findViewById<View>(R.id.doiAnhIV).setOnClickListener { thongBao(R.string.a10_doi_anh) }
+        view.findViewById<View>(R.id.luuBtn).setOnClickListener { thongBao(R.string.a10_luu_thay_doi) }
+        view.findViewById<View>(R.id.doiMatKhauLL).setOnClickListener { thongBao(R.string.a10_doi_mat_khau) }
+        view.findViewById<View>(R.id.dangXuatLL).setOnClickListener {
+            startActivity(Intent(requireContext(), AuthActivity::class.java))
+            requireActivity().finish()
+        }
     }
 
     private fun hienTaiKhoanKhach(view: View) {
