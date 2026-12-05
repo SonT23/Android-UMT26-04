@@ -7,14 +7,44 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.RadioGroup
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.biometric.BiometricPrompt
+import androidx.core.content.ContextCompat
 import androidx.core.os.LocaleListCompat
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.ViewModel
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.materialswitch.MaterialSwitch
+import com.google.firebase.auth.FirebaseAuth
 import vn.edu.umt.tour.R
+import vn.edu.umt.tour.ui.khung.KhungTabActivity
 
 // A19 Cài đặt: ngôn ngữ, giao diện sáng / tối, thông báo, mở khóa bằng vân tay.
 class CaiDatFragment : Fragment() {
+
+    private val vanTay: CaiDatVanTayViewModel by viewModels()
+    private lateinit var yeuCauVanTay: BiometricPrompt
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        yeuCauVanTay = BiometricPrompt(this, ContextCompat.getMainExecutor(requireContext()),
+            object : BiometricPrompt.AuthenticationCallback() {
+                override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
+                    val uid = vanTay.uidDangXacThuc
+                    if (uid != null && uid == uidHienTai()) {
+                        context?.let { CaiDatLuu.luuVanTay(it, uid, true) }
+                    }
+                    capNhatVanTaySauXacThuc()
+                }
+
+                override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
+                    capNhatVanTaySauXacThuc()
+                }
+            }
+        )
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
@@ -54,7 +84,41 @@ class CaiDatFragment : Fragment() {
             AppCompatDelegate.setDefaultNightMode(cheDo)
         }
 
-        // Ba công tắc thông báo và vân tay hiện chỉ bật / tắt trên giao diện, chức năng thật làm sau.
+        val vanTaySW = view.findViewById<MaterialSwitch>(R.id.vanTaySW)
+        vanTaySW.isSaveEnabled = false
+        hienTrangThaiVanTay(vanTaySW)
+        vanTaySW.setOnClickListener {
+            val uid = uidHienTai() ?: return@setOnClickListener
+            val context = requireContext()
+            when {
+                !vanTaySW.isChecked -> CaiDatLuu.luuVanTay(context, uid, false)
+                !XacThucVanTay.khaDung(context) -> {
+                    hienTrangThaiVanTay(vanTaySW)
+                    Toast.makeText(context, R.string.van_tay_khong_kha_dung, Toast.LENGTH_LONG).show()
+                }
+                else -> {
+                    vanTay.uidDangXacThuc = uid
+                    hienTrangThaiVanTay(vanTaySW)
+                    yeuCauVanTay.authenticate(
+                        XacThucVanTay.thongTin(context, R.string.a19_xac_nhan_van_tay, R.string.a19_huy)
+                    )
+                }
+            }
+        }
+    }
+
+    private fun uidHienTai(): String? =
+        if (activity is KhungTabActivity) FirebaseAuth.getInstance().currentUser?.uid else null
+
+    private fun capNhatVanTaySauXacThuc() {
+        vanTay.uidDangXacThuc = null
+        view?.findViewById<MaterialSwitch>(R.id.vanTaySW)?.let(::hienTrangThaiVanTay)
+    }
+
+    private fun hienTrangThaiVanTay(congTac: MaterialSwitch) {
+        val uid = uidHienTai()
+        congTac.isChecked = uid != null && CaiDatLuu.daBatVanTay(congTac.context, uid)
+        congTac.isEnabled = uid != null && vanTay.uidDangXacThuc == null
     }
 
     private fun chonNgonNgu() {
@@ -75,4 +139,8 @@ class CaiDatFragment : Fragment() {
             .setNegativeButton(R.string.a19_huy, null)
             .show()
     }
+}
+
+internal class CaiDatVanTayViewModel : ViewModel() {
+    var uidDangXacThuc: String? = null
 }

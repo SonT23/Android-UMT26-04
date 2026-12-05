@@ -5,15 +5,15 @@ import android.os.Bundle
 import android.widget.ArrayAdapter
 import android.widget.ListView
 import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import vn.edu.umt.tour.ui.khung.ActivityMoKhoa
 import vn.edu.umt.tour.xemthu.DanhSachManHinh
 import vn.edu.umt.tour.xemthu.XemThuActivity
 
 // Màn hình tạm: danh sách các màn hình đã làm, bấm vào để xem thử.
 // Mở bằng biểu tượng thứ hai "Xem thử". App chính bắt đầu từ ui/khung/SplashActivity (A00).
-class MainActivity : AppCompatActivity() {
+class MainActivity : ActivityMoKhoa() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()

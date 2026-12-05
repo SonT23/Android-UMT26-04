@@ -30,4 +30,14 @@ object CaiDatLuu {
             putString(NGON_NGU, ngonNgu)
         }
     }
+
+    fun daBatVanTay(context: Context, uid: String): Boolean =
+        context.getSharedPreferences(TEN_FILE, Context.MODE_PRIVATE)
+            .getBoolean("van_tay_$uid", false)
+
+    fun luuVanTay(context: Context, uid: String, daBat: Boolean) {
+        context.getSharedPreferences(TEN_FILE, Context.MODE_PRIVATE).edit {
+            if (daBat) putBoolean("van_tay_$uid", true) else remove("van_tay_$uid")
+        }
+    }
 }

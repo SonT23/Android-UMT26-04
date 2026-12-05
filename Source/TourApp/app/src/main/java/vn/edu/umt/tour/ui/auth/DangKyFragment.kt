@@ -104,7 +104,7 @@ class DangKyFragment : Fragment() {
                         is DangKyViewModel.TrangThai.DaDangKy -> {
                             dangKy.xoaThongBao()
                             if (FirebaseAuth.getInstance().currentUser?.uid == trangThai.uid) {
-                                vaoPhanTaiKhoan(requireActivity(), trangThai.hoSo)
+                                vaoPhanTaiKhoan(requireActivity(), trangThai.uid, trangThai.hoSo)
                             }
                         }
                         is DangKyViewModel.TrangThai.Loi -> {
