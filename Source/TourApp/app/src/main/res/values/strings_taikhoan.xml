@@ -82,7 +82,6 @@
     <string name="a10_doi_mat_khau">Đổi mật khẩu</string>
     <string name="a10_cai_dat">Cài đặt</string>
     <string name="a10_dang_xuat">Đăng xuất</string>
-    <string name="a10_chua_dang_nhap">Đăng nhập để xem thông tin tài khoản</string>
     <string name="a10_dang_tai">Đang tải thông tin tài khoản…</string>
     <string name="a10_da_luu">Đã lưu thông tin tài khoản.</string>
     <string name="a10_loi_luu">Chưa lưu được thông tin. Hãy thử lại.</string>

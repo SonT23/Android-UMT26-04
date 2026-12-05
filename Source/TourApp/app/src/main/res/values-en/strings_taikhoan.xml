@@ -83,7 +83,6 @@
     <string name="a10_doi_mat_khau">Change password</string>
     <string name="a10_cai_dat">Settings</string>
     <string name="a10_dang_xuat">Sign out</string>
-    <string name="a10_chua_dang_nhap">Sign in to view your account</string>
     <string name="a10_dang_tai">Loading account details…</string>
     <string name="a10_da_luu">Account details saved.</string>
     <string name="a10_loi_luu">Could not save your details. Try again.</string>
