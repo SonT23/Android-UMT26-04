@@ -71,6 +71,10 @@
     <string name="a10_tieu_de">Tài khoản</string>
     <string name="a10_chua_dang_nhap">Đăng nhập để xem thông tin tài khoản</string>
     <string name="a10_doi_anh">Đổi ảnh đại diện</string>
+    <string name="a10_anh_dai_dien">Ảnh đại diện</string>
+    <string name="a10_khong_co_may_anh">Thiết bị chưa có ứng dụng máy ảnh.</string>
+    <string name="a10_can_quyen_may_anh">Hãy cấp quyền máy ảnh để chụp ảnh đại diện.</string>
+    <string name="a10_loi_luu_anh">Chưa lưu được ảnh đại diện. Hãy thử lại.</string>
     <string name="a10_thong_tin_ca_nhan">Thông tin cá nhân</string>
     <string name="a10_ho_ten">Họ và tên</string>
     <string name="a10_so_dien_thoai">Số điện thoại</string>
