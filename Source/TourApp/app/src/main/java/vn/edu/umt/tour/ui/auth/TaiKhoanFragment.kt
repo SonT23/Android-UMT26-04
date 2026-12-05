@@ -1,15 +1,22 @@
 package vn.edu.umt.tour.ui.auth
 
+import android.Manifest
+import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.graphics.Bitmap
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
+import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.textfield.TextInputLayout
 import com.google.firebase.auth.EmailAuthProvider
@@ -17,7 +24,11 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException
 import com.google.firebase.auth.FirebaseAuthRecentLoginRequiredException
 import com.google.firebase.auth.FirebaseUser
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import vn.edu.umt.tour.R
+import vn.edu.umt.tour.data.AnhTour
 import vn.edu.umt.tour.model.NguoiDung
 import vn.edu.umt.tour.ui.khung.AuthActivity
 import vn.edu.umt.tour.ui.khung.KhungTabActivity
@@ -27,6 +38,33 @@ import vn.edu.umt.tour.util.laSoDienThoaiHopLe
 class TaiKhoanFragment : Fragment(R.layout.fragment_a10_tai_khoan) {
 
     private var hopThoaiMatKhau: AlertDialog? = null
+    private var uidChupAnh: String? = null
+    private val chupAnh = registerForActivityResult(ActivityResultContracts.TakePicturePreview()) { anh ->
+        val uid = uidChupAnh
+        uidChupAnh = null
+        if (uid != null && anh != null && FirebaseAuth.getInstance().currentUser?.uid == uid) {
+            luuAnhDaiDien(uid, anh)
+        }
+    }
+
+    private val xinQuyenMayAnh = registerForActivityResult(ActivityResultContracts.RequestPermission()) { daCap ->
+        if (daCap && uidChupAnh == FirebaseAuth.getInstance().currentUser?.uid && uidChupAnh != null) {
+            moMayAnh()
+        } else {
+            uidChupAnh = null
+            if (!daCap && isAdded) thongBao(R.string.a10_can_quyen_may_anh)
+        }
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        uidChupAnh = savedInstanceState?.getString("uid_chup_anh")
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        outState.putString("uid_chup_anh", uidChupAnh)
+        super.onSaveInstanceState(outState)
+    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -125,6 +163,14 @@ class TaiKhoanFragment : Fragment(R.layout.fragment_a10_tai_khoan) {
             dienThoaiTIL.isEnabled = true
             doiMatKhau.isEnabled = true
             doiMatKhau.setOnClickListener { moDoiMatKhau(nguoiDung) }
+            doiAnh.setOnClickListener { batDauChupAnh(nguoiDung.uid) }
+            viewLifecycleOwner.lifecycleScope.launch {
+                val anh = withContext(Dispatchers.Default) { AnhTour.giaiMa(hoSo.anhDaiDien) }
+                if (dangHien(view, nguoiDung.uid)) {
+                    if (anh != null) hienAnh(view, anh)
+                    doiAnh.isEnabled = true
+                }
+            }
             luuBtn.isEnabled = true
             luuBtn.setText(R.string.a10_luu_thay_doi)
             luuBtn.setOnClickListener {
@@ -169,6 +215,53 @@ class TaiKhoanFragment : Fragment(R.layout.fragment_a10_tai_khoan) {
         view.findViewById<TextView>(R.id.hoTenTV).text = hoTen
         val kyTuTen = hoTen.trim().substringAfterLast(' ').take(1).uppercase()
         view.findViewById<TextView>(R.id.anhDaiDienTV).text = kyTuTen
+    }
+
+    private fun batDauChupAnh(uid: String) {
+        uidChupAnh = uid
+        if (ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+            moMayAnh()
+        } else {
+            xinQuyenMayAnh.launch(Manifest.permission.CAMERA)
+        }
+    }
+
+    private fun moMayAnh() {
+        try {
+            chupAnh.launch(null)
+        } catch (_: ActivityNotFoundException) {
+            uidChupAnh = null
+            thongBao(R.string.a10_khong_co_may_anh)
+        }
+    }
+
+    private fun luuAnhDaiDien(uid: String, anh: Bitmap) {
+        val doiAnh = view?.findViewById<ImageView>(R.id.doiAnhIV)
+        doiAnh?.isEnabled = false
+        lifecycleScope.launch {
+            val anhNen = withContext(Dispatchers.Default) { AnhTour.nen(anh) }
+            if (FirebaseAuth.getInstance().currentUser?.uid != uid) return@launch
+
+            hoSoTaiKhoan(uid).update("anhDaiDien", anhNen).addOnSuccessListener {
+                val giaoDien = view ?: return@addOnSuccessListener
+                if (!dangHien(giaoDien, uid)) return@addOnSuccessListener
+                hienAnh(giaoDien, anh)
+                giaoDien.findViewById<ImageView>(R.id.doiAnhIV).isEnabled = true
+            }.addOnFailureListener {
+                val giaoDien = view ?: return@addOnFailureListener
+                if (!dangHien(giaoDien, uid)) return@addOnFailureListener
+                giaoDien.findViewById<ImageView>(R.id.doiAnhIV).isEnabled = true
+                thongBao(R.string.a10_loi_luu_anh)
+            }
+        }
+    }
+
+    private fun hienAnh(view: View, anh: Bitmap) {
+        val anhIV = view.findViewById<ImageView>(R.id.anhDaiDienIV)
+        anhIV.clipToOutline = true
+        anhIV.setImageBitmap(anh)
+        anhIV.isVisible = true
+        view.findViewById<TextView>(R.id.anhDaiDienTV).isVisible = false
     }
 
     private fun moDoiMatKhau(nguoiDung: FirebaseUser) {
