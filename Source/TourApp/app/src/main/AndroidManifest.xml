@@ -14,7 +14,9 @@
         android:name="android.hardware.camera.any"
         android:required="false" />
 
+    <!-- TourApp áp dụng lại giao diện và ngôn ngữ đã lưu ở A19 khi mở app. -->
     <application
+        android:name=".TourApp"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
