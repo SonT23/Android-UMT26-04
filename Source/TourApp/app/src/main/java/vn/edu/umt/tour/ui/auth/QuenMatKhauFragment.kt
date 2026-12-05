@@ -87,12 +87,14 @@ internal class QuenMatKhauViewModel : ViewModel() {
         ketQua.value = R.string.a20_dang_gui
         val auth = FirebaseAuth.getInstance()
         auth.setLanguageCode(ngonNgu)
-        auth.sendPasswordResetEmail(email).addOnCompleteListener { tacVu ->
-            ketQua.value = if (tacVu.isSuccessful || tacVu.exception is FirebaseAuthInvalidUserException) {
-                R.string.a20_da_gui
-            } else {
-                R.string.a20_loi_gui
+        auth.sendPasswordResetEmail(email)
+            .addOnSuccessListener { ketQua.value = R.string.a20_da_gui }
+            .addOnFailureListener { loi ->
+                ketQua.value = if (loi is FirebaseAuthInvalidUserException) {
+                    R.string.a20_da_gui
+                } else {
+                    R.string.a20_loi_gui
+                }
             }
-        }
     }
 }
