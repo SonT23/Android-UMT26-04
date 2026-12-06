@@ -64,7 +64,7 @@ class SplashActivity : AppCompatActivity() {
                             when {
                                 hoSo == null -> thoatPhien(R.string.a06_thieu_ho_so)
                                 hoSo.biKhoa -> thoatPhien(R.string.a06_tai_khoan_bi_khoa)
-                                else -> vaoPhanTaiKhoan(this@SplashActivity, hoSo)
+                                else -> vaoPhanTaiKhoan(this@SplashActivity, uid, hoSo)
                             }
                         }
                     }
