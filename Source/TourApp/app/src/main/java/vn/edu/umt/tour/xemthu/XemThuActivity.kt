@@ -2,14 +2,14 @@ package vn.edu.umt.tour.xemthu
 
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import vn.edu.umt.tour.R
+import vn.edu.umt.tour.ui.khung.ActivityMoKhoa
 
 // Mở một Fragment để xem thử khi chưa có khung điều hướng.
 // Khi KhachActivity và QuanTriActivity xong, Fragment được gắn vào đó mà không phải sửa gì.
-class XemThuActivity : AppCompatActivity() {
+class XemThuActivity : ActivityMoKhoa() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()

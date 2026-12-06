@@ -27,8 +27,6 @@
     <string name="a06_mat_khau">Password</string>
     <string name="a06_quen_mat_khau">Forgot password?</string>
     <string name="a06_dang_nhap">Sign in</string>
-    <string name="a06_hoac">or</string>
-    <string name="a06_dang_nhap_van_tay">Sign in with fingerprint</string>
     <string name="a06_chua_co_tai_khoan">Don\'t have an account?</string>
     <string name="a06_dang_ky">Sign up</string>
     <string name="a06_xem_tour">Browse tours without signing in</string>
@@ -98,7 +96,13 @@
     <string name="a19_bao_mat">Security</string>
     <string name="a19_van_tay">Unlock with fingerprint</string>
     <string name="a19_van_tay_mo_ta">No password needed when reopening</string>
+    <string name="a19_xac_nhan_van_tay">Confirm biometrics to turn on app lock</string>
+    <string name="van_tay_khong_kha_dung">Biometrics are unavailable or not set up on this device.</string>
+    <string name="van_tay_mo_khoa">Unlock Book Tours</string>
+    <string name="van_tay_dung_mat_khau">Use password</string>
     <string name="a19_phien_ban">Version 1.0.0</string>
+    <string name="a19_chon_ngon_ngu">Choose language</string>
+    <string name="a19_huy">Cancel</string>
 
     <!-- A20 Forgot password (step 2: enter OTP) -->
     <string name="a20_quay_lai">Back</string>

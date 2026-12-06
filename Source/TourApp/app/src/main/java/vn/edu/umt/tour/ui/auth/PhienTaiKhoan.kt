@@ -7,13 +7,24 @@ import vn.edu.umt.tour.model.NguoiDung
 import vn.edu.umt.tour.ui.khung.KhachActivity
 import vn.edu.umt.tour.ui.khung.QuanTriActivity
 
+internal const val EXTRA_UID_TAI_KHOAN = "vn.edu.umt.tour.uid_tai_khoan"
+internal const val EXTRA_UID_DA_NHAP_MAT_KHAU = "vn.edu.umt.tour.uid_da_nhap_mat_khau"
+
 internal fun docHoSoDeDangNhap(uid: String) =
     hoSoTaiKhoan(uid).get(Source.SERVER).continueWith { tacVu ->
         tacVu.result.toObject(NguoiDung::class.java)
     }
 
-internal fun vaoPhanTaiKhoan(activity: Activity, hoSo: NguoiDung) {
+internal fun vaoPhanTaiKhoan(
+    activity: Activity,
+    uid: String,
+    hoSo: NguoiDung,
+    daNhapMatKhau: Boolean = false
+) {
     val manHinh = if (hoSo.vaiTro == NguoiDung.QUAN_TRI) QuanTriActivity::class.java else KhachActivity::class.java
-    activity.startActivity(Intent(activity, manHinh))
+    activity.startActivity(Intent(activity, manHinh).apply {
+        putExtra(EXTRA_UID_TAI_KHOAN, uid)
+        if (daNhapMatKhau) putExtra(EXTRA_UID_DA_NHAP_MAT_KHAU, uid)
+    })
     activity.finish()
 }
