@@ -81,4 +81,10 @@ dependencies {
     testImplementation(libs.json)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
+
+    // C5: Tạo và quét mã QR (dùng chung với E8 của Trúc Đào)
+    implementation("com.journeyapps:zxing-android-embedded:4.3.0")
+
+    // C7: WorkManager nhắc lịch (bỏ qua dòng này nếu file đã khai báo work-runtime-ktx)
+    implementation("androidx.work:work-runtime-ktx:2.9.0")
 }

@@ -44,4 +44,14 @@
 
     <string name="c_lich_mo_ta_fmt">Booking ID: %1$s - %2$s</string>
     <string name="c_loi_khong_co_lich">No Calendar app installed on this device</string>
+
+    <!-- C5 & C7: QR Code & Reminder -->
+    <string name="c_qr_mo_ta">Booking check-in QR code</string>
+    <string name="c_qr_loi_tao">Unable to generate QR code</string>
+    <string name="c_nhac_lich_kenh_ten">Departure reminders</string>
+    <string name="c_nhac_lich_kenh_mo_ta">Notifications 1 day before tour departure</string>
+    <string name="c_nhac_lich_tieu_de">Your tour departs tomorrow!</string>
+    <string name="c_nhac_lich_noi_dung">Tour %1$s (Booking ID: %2$s) departs tomorrow.</string>
+    <string name="c_nhac_lich_da_dat">Reminder scheduled for 1 day before departure</string>
+    <string name="c_nhac_lich_khong_co_quyen">Notification permission is required for departure reminders</string>
 </resources>

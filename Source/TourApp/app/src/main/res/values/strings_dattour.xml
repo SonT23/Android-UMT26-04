@@ -47,6 +47,7 @@
     <string name="a04_tam_tinh">Tạm tính</string>
     <string name="a04_giam_gia">Giảm giá</string>
     <string name="a04_tong_tien">Tổng tiền</string>
+Updated upstream
     <!-- Chuỗi dùng chung Module C (Toast, Dialog, Trạng thái) -->
     <string name="c_dang_tai">Đang tải…</string>
     <string name="c_khoi_hanh_fmt">Khởi hành: %1$s</string>
@@ -92,4 +93,15 @@
 
     <string name="c_lich_mo_ta_fmt">Mã đơn: %1$s - %2$s</string>
     <string name="c_loi_khong_co_lich">Thiết bị chưa cài ứng dụng Lịch</string>
+
+    <!-- C5 & C7: Mã QR & Nhắc lịch -->
+    <string name="c_qr_mo_ta">Mã QR check-in đơn đặt tour</string>
+    <string name="c_qr_loi_tao">Không thể tạo mã QR</string>
+    <string name="c_nhac_lich_kenh_ten">Nhắc lịch khởi hành</string>
+    <string name="c_nhac_lich_kenh_mo_ta">Thông báo nhắc trước ngày đi tour 1 ngày</string>
+    <string name="c_nhac_lich_tieu_de">Ngày mai khởi hành tour!</string>
+    <string name="c_nhac_lich_noi_dung">Tour %1$s (Mã đơn: %2$s) sẽ khởi hành vào ngày mai.</string>
+    <string name="c_nhac_lich_da_dat">Đã bật thông báo nhắc trước ngày khởi hành 1 ngày</string>
+    <string name="c_nhac_lich_khong_co_quyen">Cần cấp quyền thông báo để nhận lời nhắc khởi hành</string>
+
 </resources>
