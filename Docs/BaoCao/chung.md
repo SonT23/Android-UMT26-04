@@ -85,3 +85,22 @@
 - [Kotlin coroutines on Android](https://developer.android.com/kotlin/coroutines) — truy cập 06/12/2026
 - [osmdroid – OpenStreetMap-Tools for Android](https://github.com/osmdroid/osmdroid) — truy cập 06/12/2026
 - [ZXing Android Embedded](https://github.com/journeyapps/zxing-android-embedded) — truy cập 06/12/2026
+
+### Ảnh minh họa tour (dữ liệu demo)
+
+> Ảnh lấy từ Wikimedia Commons, giấy phép cho dùng lại, đã thu nhỏ và nén để lưu trong tour.anh (D6). Giấy phép CC BY, CC BY-SA bắt buộc ghi tác giả và nguồn.
+
+- [Da Lat - Xuan Huong Lake.jpg](https://commons.wikimedia.org/wiki/File:Da_Lat_-_Xuan_Huong_Lake.jpg) — P. Hughes, CC BY 4.0; ảnh tour T01 Đà Lạt 3 ngày 2 đêm
+- [Datanla Waterfall 1.jpg](https://commons.wikimedia.org/wiki/File:Datanla_Waterfall_1.jpg) — Du Tran, CC BY 2.0; ảnh tour T01 Đà Lạt 3 ngày 2 đêm
+- [Templo Po Nagar 13.jpg](https://commons.wikimedia.org/wiki/File:Templo_Po_Nagar_13.jpg) — RG72, CC BY-SA 4.0; ảnh tour T02 Nha Trang biển đảo 4 ngày
+- [Nha Trang Beach 10.jpg](https://commons.wikimedia.org/wiki/File:Nha_Trang_Beach_10.jpg) — Christophe95, CC BY-SA 4.0; ảnh tour T02 Nha Trang biển đảo 4 ngày
+- [Hon Mun island (Hòn Mun), Cam Ranh, Nha Trang, Việt Nam 20140518 105634 (taken with Samsung Galaxy Note 3).jpg](https://commons.wikimedia.org/wiki/File:Hon_Mun_island_(H%C3%B2n_Mun),_Cam_Ranh,_Nha_Trang,_Vi%E1%BB%87t_Nam_20140518_105634_(taken_with_Samsung_Galaxy_Note_3).jpg) — Nguyen Hung Vu, CC BY 2.0; ảnh tour T02 Nha Trang biển đảo 4 ngày
+- [1 Phu Quoc beach Saigon Phu Quoc Resort and Spa.jpg](https://commons.wikimedia.org/wiki/File:1_Phu_Quoc_beach_Saigon_Phu_Quoc_Resort_and_Spa.jpg) — Elmschrat, CC0; ảnh tour T03 Phú Quốc nghỉ dưỡng 4 ngày
+- [Bai-sao-phu-quoc-tuonglamphotos.jpg](https://commons.wikimedia.org/wiki/File:Bai-sao-phu-quoc-tuonglamphotos.jpg) — Trantuonglam, CC BY-SA 4.0; ảnh tour T03 Phú Quốc nghỉ dưỡng 4 ngày
+- [Dinh Cậu Phú Quốc.jpg](https://commons.wikimedia.org/wiki/File:Dinh_C%E1%BA%ADu_Ph%C3%BA_Qu%E1%BB%91c.jpg) — Hoangvantoanajc, CC BY-SA 3.0; ảnh tour T03 Phú Quốc nghỉ dưỡng 4 ngày
+- [Halong Bay in Vietnam.jpg](https://commons.wikimedia.org/wiki/File:Halong_Bay_in_Vietnam.jpg) — Thomas Hirsch, CC BY-SA 3.0; ảnh tour T04 Hạ Long du thuyền 2 ngày
+- [Sung Sot Cave, Ha Long Bay, Vietnam, 20240128 1607 3880.jpg](https://commons.wikimedia.org/wiki/File:Sung_Sot_Cave,_Ha_Long_Bay,_Vietnam,_20240128_1607_3880.jpg) — Jakub Hałun, CC BY 4.0; ảnh tour T04 Hạ Long du thuyền 2 ngày
+- [View of sea from Titov Island, Ha Long Bay, Vietnam, 20240128 1337 3732.jpg](https://commons.wikimedia.org/wiki/File:View_of_sea_from_Titov_Island,_Ha_Long_Bay,_Vietnam,_20240128_1337_3732.jpg) — Jakub Hałun, CC BY 4.0; ảnh tour T04 Hạ Long du thuyền 2 ngày
+- [Golden Valley in morning fog.jpg](https://commons.wikimedia.org/wiki/File:Golden_Valley_in_morning_fog.jpg) — Nguyễn Tấn Phát, CC BY-SA 3.0; ảnh tour T05 Đà Lạt săn mây 2 ngày 1 đêm
+- [Thien vien Truc Lam o Da Lat.jpg](https://commons.wikimedia.org/wiki/File:Thien_vien_Truc_Lam_o_Da_Lat.jpg) — Trần Huy Phương, CC BY 3.0; ảnh tour T05 Đà Lạt săn mây 2 ngày 1 đêm
+- [Tuyen Lam Lake 01.jpg](https://commons.wikimedia.org/wiki/File:Tuyen_Lam_Lake_01.jpg) — Diane Selwyn, Public domain; ảnh tour T05 Đà Lạt săn mây 2 ngày 1 đêm
