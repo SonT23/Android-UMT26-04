@@ -47,4 +47,49 @@
     <string name="a04_tam_tinh">Tạm tính</string>
     <string name="a04_giam_gia">Giảm giá</string>
     <string name="a04_tong_tien">Tổng tiền</string>
+    <!-- Chuỗi dùng chung Module C (Toast, Dialog, Trạng thái) -->
+    <string name="c_dang_tai">Đang tải…</string>
+    <string name="c_khoi_hanh_fmt">Khởi hành: %1$s</string>
+    <string name="c_con_cho_fmt">Còn %1$d chỗ</string>
+    <string name="c_het_cho">Hết chỗ</string>
+    <string name="c_ma_don_fmt">Mã đơn: %1$s</string>
+    <string name="c_so_nguoi_lon_fmt">%1$d người lớn</string>
+    <string name="c_so_nguoi_day_du_fmt">%1$d người lớn, %2$d trẻ em</string>
+
+    <string name="c_trang_thai_cho_xac_nhan">Chờ xác nhận</string>
+    <string name="c_trang_thai_da_xac_nhan">Đã xác nhận</string>
+    <string name="c_trang_thai_hoan_thanh">Hoàn thành</string>
+    <string name="c_trang_thai_da_huy">Đã hủy</string>
+
+    <string name="c_huy">Hủy</string>
+    <string name="c_khong">Không</string>
+    <string name="c_xac_nhan">Xác nhận</string>
+    <string name="c_huy_don">Hủy đơn</string>
+
+    <string name="c_dialog_xac_nhan_tieu_de">Xác nhận đặt tour</string>
+    <string name="c_dialog_xac_nhan_noi_dung">Tour: %1$s\nSố người: %2$s\nTổng tiền: %3$s\n\nBạn có chắc chắn muốn đặt tour này?</string>
+    <string name="c_dialog_huy_tieu_de">Hủy đơn đặt tour</string>
+    <string name="c_dialog_huy_noi_dung">Bạn có chắc chắn muốn hủy đơn %1$s không?</string>
+
+    <string name="c_loi_chua_dang_nhap">Vui lòng đăng nhập để tiếp tục</string>
+    <string name="c_loi_ho_ten_trong">Vui lòng nhập họ và tên</string>
+    <string name="c_loi_sdt_khong_hop_le">Số điện thoại phải gồm 10 chữ số, bắt đầu bằng 0</string>
+    <string name="c_loi_vuot_cho_fmt">Chỉ còn %1$d chỗ trống cho đợt này</string>
+    <string name="c_loi_khong_du_cho">Đợt này không đủ chỗ trống</string>
+    <string name="c_loi_khong_tim_thay_dot_fmt">Không tìm thấy đợt khởi hành %1$s</string>
+    <string name="c_loi_dot_khong_mo">Đợt khởi hành này hiện không còn mở đặt</string>
+    <string name="c_loi_tai_tour_fmt">Không tải được dữ liệu tour: %1$s</string>
+    <string name="c_loi_dat_tour_fmt">Đặt tour thất bại: %1$s</string>
+    <string name="c_loi_tai_ds_don_fmt">Lỗi tải danh sách đơn: %1$s</string>
+    <string name="c_loi_tai_chi_tiet_don_fmt">Lỗi tải chi tiết đơn: %1$s</string>
+    <string name="c_loi_khong_tim_thay_don_fmt">Không tìm thấy đơn %1$s</string>
+    <string name="c_loi_du_lieu_don_khong_hop_le">Dữ liệu đơn không hợp lệ</string>
+    <string name="c_loi_chi_huy_cho_xac_nhan">Chỉ có thể hủy đơn đang chờ xác nhận</string>
+    <string name="c_loi_huy_don_fmt">Hủy đơn thất bại: %1$s</string>
+    <string name="c_loi_khong_xac_dinh">Lỗi không xác định</string>
+    <string name="c_chua_co_don">Chưa có đơn đặt nào</string>
+    <string name="c_da_huy_don_fmt">Đã hủy đơn %1$s</string>
+
+    <string name="c_lich_mo_ta_fmt">Mã đơn: %1$s - %2$s</string>
+    <string name="c_loi_khong_co_lich">Thiết bị chưa cài ứng dụng Lịch</string>
 </resources>

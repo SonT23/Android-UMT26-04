@@ -61,36 +61,38 @@ class ChiTietDonFragment : Fragment() {
         if (!maDon.isNullOrBlank()) {
             ngheChiTietDon(maDon)
         } else {
-            // Mở trực tiếp từ XemThuActivity: lấy đơn mới nhất của khách hiện tại để xem thử
-            listener = KhoDatTour.ngheDonCuaToi { danhSach, loi ->
+            listener = KhoDatTour.ngheDonCuaToi(requireContext()) { danhSach, loi ->
                 if (!isAdded) return@ngheDonCuaToi
                 if (loi != null) {
-                    Toast.makeText(requireContext(), "Lỗi tải đơn: ${loi.message}", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(
+                        requireContext(),
+                        getString(R.string.c_loi_tai_chi_tiet_don_fmt, loi.message ?: getString(R.string.c_loi_khong_xac_dinh)),
+                        Toast.LENGTH_SHORT
+                    ).show()
                     return@ngheDonCuaToi
                 }
                 val donDau = danhSach?.firstOrNull()
                 if (donDau != null) {
                     hienThiDon(donDau)
                 } else {
-                    Toast.makeText(requireContext(), "Chưa có đơn đặt nào", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(requireContext(), R.string.c_chua_co_don, Toast.LENGTH_SHORT).show()
                 }
             }
         }
 
-        // C6: Thêm ngày khởi hành vào Lịch máy
         btnThemLich.setOnClickListener {
             val don = donHienTai ?: return@setOnClickListener
             val (batDauMillis, ketThucMillis) = khoangThoiGianTrongNgay(don.ngayDi)
-            val soNguoiText = if (don.soTreEm > 0L) {
-                "${don.soNguoiLon} người lớn, ${don.soTreEm} trẻ em"
-            } else {
-                "${don.soNguoiLon} người lớn"
-            }
+            val soNguoiText = KhoDatTour.dinhDangSoNguoi(
+                requireContext(),
+                don.soNguoiLon.toInt(),
+                don.soTreEm.toInt()
+            )
 
             val intent = Intent(Intent.ACTION_INSERT).apply {
                 data = CalendarContract.Events.CONTENT_URI
-                putExtra(CalendarContract.Events.TITLE, "Khởi hành: ${don.tenTour}")
-                putExtra(CalendarContract.Events.DESCRIPTION, "Mã đơn: ${don.id} - $soNguoiText")
+                putExtra(CalendarContract.Events.TITLE, getString(R.string.c_khoi_hanh_fmt, don.tenTour))
+                putExtra(CalendarContract.Events.DESCRIPTION, getString(R.string.c_lich_mo_ta_fmt, don.id, soNguoiText))
                 putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, batDauMillis)
                 putExtra(CalendarContract.EXTRA_EVENT_END_TIME, ketThucMillis)
             }
@@ -98,36 +100,31 @@ class ChiTietDonFragment : Fragment() {
             try {
                 startActivity(intent)
             } catch (e: ActivityNotFoundException) {
-                Toast.makeText(
-                    requireContext(),
-                    "Thiết bị chưa cài ứng dụng Lịch",
-                    Toast.LENGTH_SHORT
-                ).show()
+                Toast.makeText(requireContext(), R.string.c_loi_khong_co_lich, Toast.LENGTH_SHORT).show()
             }
         }
 
-        // C4: Hủy đơn (chỉ hiện khi CHO_XAC_NHAN)
         btnHuyDon.setOnClickListener {
             val don = donHienTai ?: return@setOnClickListener
             MaterialAlertDialogBuilder(requireContext())
-                .setTitle("Hủy đơn đặt tour")
-                .setMessage("Bạn có chắc chắn muốn hủy đơn ${don.id} không?")
-                .setNegativeButton("Không", null)
-                .setPositiveButton("Hủy đơn") { _, _ ->
+                .setTitle(R.string.c_dialog_huy_tieu_de)
+                .setMessage(getString(R.string.c_dialog_huy_noi_dung, don.id))
+                .setNegativeButton(R.string.c_khong, null)
+                .setPositiveButton(R.string.c_huy_don) { _, _ ->
                     btnHuyDon.isEnabled = false
-                    KhoDatTour.huyDon(don.id) { loi ->
+                    KhoDatTour.huyDon(requireContext(), don.id) { loi ->
                         if (!isAdded) return@huyDon
                         if (loi != null) {
                             btnHuyDon.isEnabled = true
                             Toast.makeText(
                                 requireContext(),
-                                "Hủy đơn thất bại: ${loi.message}",
+                                getString(R.string.c_loi_huy_don_fmt, loi.message ?: getString(R.string.c_loi_khong_xac_dinh)),
                                 Toast.LENGTH_LONG
                             ).show()
                         } else {
                             Toast.makeText(
                                 requireContext(),
-                                "Đã hủy đơn ${don.id}",
+                                getString(R.string.c_da_huy_don_fmt, don.id),
                                 Toast.LENGTH_SHORT
                             ).show()
                         }
@@ -143,13 +140,17 @@ class ChiTietDonFragment : Fragment() {
             if (loi != null) {
                 Toast.makeText(
                     requireContext(),
-                    "Lỗi tải chi tiết đơn: ${loi.message}",
+                    getString(R.string.c_loi_tai_chi_tiet_don_fmt, loi.message ?: getString(R.string.c_loi_khong_xac_dinh)),
                     Toast.LENGTH_SHORT
                 ).show()
                 return@ngheDon
             }
             if (don == null) {
-                Toast.makeText(requireContext(), "Không tìm thấy đơn $maDon", Toast.LENGTH_SHORT).show()
+                Toast.makeText(
+                    requireContext(),
+                    getString(R.string.c_loi_khong_tim_thay_don_fmt, maDon),
+                    Toast.LENGTH_SHORT
+                ).show()
                 return@ngheDon
             }
             hienThiDon(don)
@@ -161,37 +162,16 @@ class ChiTietDonFragment : Fragment() {
         tvMaDon.text = don.id
         tvTenTour.text = don.tenTour
         tvNgayKhoiHanh.text = if (don.ngayDi > 0L) dinhDangNgay(don.ngayDi) else ""
-        tvSoNguoi.text = if (don.soTreEm > 0L) {
-            "${don.soNguoiLon} người lớn, ${don.soTreEm} trẻ em"
-        } else {
-            "${don.soNguoiLon} người lớn"
-        }
+        tvSoNguoi.text = KhoDatTour.dinhDangSoNguoi(
+            requireContext(),
+            don.soNguoiLon.toInt(),
+            don.soTreEm.toInt()
+        )
         tvTongTien.text = dinhDangTien(don.tongTien)
 
-        when (don.trangThai) {
-            DonDat.CHO_XAC_NHAN -> {
-                tvTrangThai.text = "Chờ xác nhận"
-                tvTrangThai.setBackgroundResource(R.drawable.bg_nhan_xam)
-            }
-            DonDat.DA_XAC_NHAN -> {
-                tvTrangThai.text = "Đã xác nhận"
-                tvTrangThai.setBackgroundResource(R.drawable.bg_nhan_xanh_duong)
-            }
-            DonDat.HOAN_THANH -> {
-                tvTrangThai.text = "Hoàn thành"
-                tvTrangThai.setBackgroundResource(R.drawable.bg_nhan_xanh)
-            }
-            DonDat.DA_HUY -> {
-                tvTrangThai.text = "Đã hủy"
-                tvTrangThai.setBackgroundResource(R.drawable.bg_nhan_do)
-            }
-            else -> {
-                tvTrangThai.text = don.trangThai
-                tvTrangThai.setBackgroundResource(R.drawable.bg_nhan_xam)
-            }
-        }
+        tvTrangThai.text = KhoDatTour.tenTrangThaiDon(requireContext(), don.trangThai)
+        tvTrangThai.setBackgroundResource(KhoDatTour.nenTrangThaiDon(don.trangThai))
 
-        // Chỉ hiện nút Hủy khi đơn đang ở trạng thái CHO_XAC_NHAN
         btnHuyDon.visibility = if (don.trangThai == DonDat.CHO_XAC_NHAN) View.VISIBLE else View.GONE
         btnHuyDon.isEnabled = true
     }

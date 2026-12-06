@@ -49,12 +49,12 @@ class DonCuaToiFragment : Fragment() {
             apDungLoc()
         }
 
-        listener = KhoDatTour.ngheDonCuaToi { danhSach, loi ->
+        listener = KhoDatTour.ngheDonCuaToi(requireContext()) { danhSach, loi ->
             if (!isAdded) return@ngheDonCuaToi
             if (loi != null) {
                 Toast.makeText(
                     requireContext(),
-                    "Lỗi tải danh sách đơn: ${loi.message}",
+                    getString(R.string.c_loi_tai_ds_don_fmt, loi.message ?: getString(R.string.c_loi_khong_xac_dinh)),
                     Toast.LENGTH_SHORT
                 ).show()
                 return@ngheDonCuaToi
