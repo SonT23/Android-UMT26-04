@@ -14,9 +14,17 @@
         android:name="android.hardware.camera.any"
         android:required="false" />
 
+
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
+
+    <!-- C7: Nhắc lịch khởi hành trước 1 ngày -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- TourApp áp dụng lại giao diện và ngôn ngữ đã lưu ở A19 khi mở app. -->
+
+
     <application
+        android:name=".TourApp"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -67,6 +75,17 @@
             android:name=".xemthu.XemThuActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <!-- E7: cho app khác (Zalo, Gmail, Drive) đọc file CSV trong cacheDir/csv qua content:// -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
     </application>
 
 </manifest>

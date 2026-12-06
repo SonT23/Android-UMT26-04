@@ -118,54 +118,6 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/quenMatKhauTV" />
 
-        <!-- Dòng "hoặc": chữ ở giữa, hai đường kẻ hai bên -->
-        <TextView
-            android:id="@+id/hoacTV"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_l"
-            android:paddingStart="@dimen/space_m"
-            android:paddingEnd="@dimen/space_m"
-            android:text="@string/a06_hoac"
-            android:textAppearance="?attr/textAppearanceBodyMedium"
-            android:textColor="?attr/colorOnSurfaceVariant"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/dangNhapBtn" />
-
-        <View
-            android:id="@+id/keTraiV"
-            android:layout_width="0dp"
-            android:layout_height="1dp"
-            android:background="?attr/colorOutlineVariant"
-            app:layout_constraintBottom_toBottomOf="@+id/hoacTV"
-            app:layout_constraintEnd_toStartOf="@+id/hoacTV"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="@+id/hoacTV" />
-
-        <View
-            android:id="@+id/kePhaiV"
-            android:layout_width="0dp"
-            android:layout_height="1dp"
-            android:background="?attr/colorOutlineVariant"
-            app:layout_constraintBottom_toBottomOf="@+id/hoacTV"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@+id/hoacTV"
-            app:layout_constraintTop_toTopOf="@+id/hoacTV" />
-
-        <Button
-            android:id="@+id/vanTayBtn"
-            style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="0dp"
-            android:layout_height="@dimen/button_height"
-            android:layout_marginTop="@dimen/space_l"
-            android:text="@string/a06_dang_nhap_van_tay"
-            app:icon="@drawable/ic_fingerprint"
-            app:iconGravity="textStart"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/hoacTV" />
-
         <!-- "Chưa có tài khoản? Đăng ký" -->
         <LinearLayout
             android:id="@+id/dangKyLL"
@@ -176,7 +128,7 @@
             android:orientation="horizontal"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/vanTayBtn">
+            app:layout_constraintTop_toBottomOf="@id/dangNhapBtn">
 
             <TextView
                 android:id="@+id/chuaCoTaiKhoanTV"

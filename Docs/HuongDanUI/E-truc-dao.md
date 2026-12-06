@@ -96,6 +96,43 @@ git push -u origin feature/layout-quan-tri-don
 
 Các commit tiếp theo: `[+] Layout A18 Khách hàng`, `[+] Layout A17 Xử lý đơn`, `[+] Layout A11 Tổng quan`, `[+] Layout A23 Quét QR check-in`.
 
-## Việc làm sau, không thuộc giai đoạn này
+## E7 Xuất CSV danh sách khách của một đợt (A16)
 
-`util/` (kiểm tra email, định dạng tiền và ngày), gọi API đơn và khách hàng, ghi nhận thanh toán, gọi và nhắn khách, biểu đồ thật, xuất CSV, quét QR bằng camera.
+- **Thư viện / thành phần Android**: `androidx.core.content.FileProvider` (khai báo trong `AndroidManifest.xml`, đường dẫn trong `res/xml/file_paths.xml`), `Intent.ACTION_SEND` + `Intent.createChooser`.
+- **File đã tạo / sửa**:
+  - `AndroidManifest.xml` (khai báo `FileProvider` dùng chung `${applicationId}.fileprovider`), `res/xml/file_paths.xml` (`<cache-path name="csv" path="csv/" />`).
+  - `ui/quantri/don/KhoQuanTriDon.kt` (`oCsv`, `taoCsvKhachCuaDot`).
+  - `res/layout/fragment_a16_danh_sach_don.xml` (thêm nút `btnXuatCsv` và `btnQuetQr` trên thanh tiêu đề).
+  - `ui/quantri/don/DanhSachDonFragment.kt` (`chonDot`, `xuatCsv`).
+  - `res/values/strings_quantridon.xml`, `res/values-en/strings_quantridon.xml`.
+  - `test/.../ui/quantri/don/KhoQuanTriDonTest.kt` (`oCsv_bocKhiCoDauPhayVaNgoacKep`, `taoCsv_boDonHuy_sapTheoTen`).
+- **Cách làm**:
+  - Bấm nút chia sẻ ở A16 → hộp thoại `chonDot` gom các đơn chưa hủy theo `maDot`, xếp đợt đi sớm nhất lên đầu.
+  - Tạo nội dung CSV gồm 9 cột (`STT`, `Mã đơn`, `Họ tên`, `Số điện thoại`, `Người lớn`, `Trẻ em`, `Còn phải thu`, `Đã đến`, `Ghi chú`), bỏ đơn `DA_HUY`, sắp theo tên khách. Ô chứa dấu phẩy, ngoặc kép hoặc xuống dòng được bọc trong `"..."` và nhân đôi `"`.
+  - Ghi file `cacheDir/csv/khach_<maDot>.csv` kèm ký tự BOM (`\uFEFF`) ở đầu để Excel đọc đúng UTF-8 tiếng Việt; lưu trong `cacheDir` nên không cần xin quyền bộ nhớ.
+  - Đổi `File` sang `content://` qua `FileProvider.getUriForFile`, gắn `FLAG_GRANT_READ_URI_PERMISSION`, rồi mở bảng chia sẻ Android (`text/csv`).
+- **Cách thử**:
+  - Mở A16 → bấm nút chia sẻ → chọn một đợt → bảng chia sẻ hiện file `khach_<maDot>.csv`.
+  - Gửi qua Gmail hoặc Drive, mở bằng Google Sheets hoặc Excel kiểm tra 9 cột, bỏ đơn đã hủy và hiển thị đúng tiếng Việt.
+
+## ★E8 Quét QR check-in (A23)
+
+- **Thư viện**: `com.journeyapps:zxing-android-embedded:4.3.0` (`gradle/libs.versions.toml`, `app/build.gradle.kts`), dùng chung với C5 (tạo QR ở A09). Quyền `CAMERA` đã có sẵn trong `AndroidManifest.xml` (từ D6).
+- **Lý do đổi từ CameraX + ML Kit (ghi trong Proposal) sang zxing-android-embedded**: dùng một thư viện duy nhất cho cả tạo mã (`BarcodeEncoder` ở C5) và quét mã (`BarcodeView` ở E8), ít code hơn, không phải tự phân tích từng khung hình camera.
+- **File đã sửa**:
+  - `gradle/libs.versions.toml`, `app/build.gradle.kts`.
+  - `ui/quantri/don/KhoQuanTriDon.kt` (`kiemTraCheckIn`, `laMaDonHopLe`, `checkIn`, `ngheDonCuaDot`, `demKhachDaDen`).
+  - `res/layout/fragment_a23_quet_qr.xml` (thêm `BarcodeView` làm view con đầu tiên nằm dưới khung ngắm; thêm id `dotTV`, `daDenTV`, `phanTramTV`, `tienDoPB`, `checkInTV`).
+  - `ui/quantri/don/QuetQrFragment.kt` (`newInstance(maDot)`, xin quyền camera lúc chạy, vòng đời `onResume`/`onPause`, chống quét lặp, nhập mã thủ công trên Firestore, xem danh sách đã check-in).
+  - `ui/quantri/don/DanhSachDonFragment.kt` (gắn `btnQuetQr` chọn đợt rồi mở A23), `ui/quantri/don/ManHinhE.kt` (`QuetQrFragment.newInstance("DT02")`).
+  - `res/values/strings_quantridon.xml`, `res/values-en/strings_quantridon.xml`.
+  - `test/.../ui/quantri/don/KhoQuanTriDonTest.kt` (`kiemTraCheckIn_cacTruongHop`, `laMaDonHopLe_chanChuoiRongVaDauGach`, `demKhachDaDen_chiTinhDonDaXacNhan`).
+- **Cách làm**:
+  - Xin quyền `CAMERA` lúc chạy bằng `ActivityResultContracts.RequestPermission()`. Nếu người dùng từ chối vẫn dùng được nút nhập mã thủ công.
+  - Vòng đời camera: `onResume` mở `quetQrView.resume()` (khi đã có quyền), `onPause` tắt `quetQrView.pause()` để trả camera và tiết kiệm pin.
+  - Chống quét lặp bằng cờ `dangXuLy` và `maVuaQuet` (nhập tay đặt lại `maVuaQuet = ""`, không gọi `.uppercase()` vì ID Firestore phân biệt hoa thường).
+  - `KhoQuanTriDon.checkIn` kiểm tra `laMaDonHopLe` (chặn chuỗi rỗng, chứa `/`, quá 100 ký tự), sau đó chạy `db.runTransaction` đọc đơn, gọi `kiemTraCheckIn` (kiểm tra tồn tại, đúng `maDot`, không hủy, đã xác nhận, chưa check-in), hợp lệ thì cập nhật `daCheckIn = true` và `checkInLuc`.
+  - `ngheDonCuaDot` dùng `whereEqualTo("maDot", maDot)` + `addSnapshotListener` (không thêm `orderBy` để không phải tạo composite index) nên nhiều máy cùng check-in một đợt sẽ tự cập nhật số khách đã đến theo thời gian thực.
+- **Cách thử**:
+  - **Máy ảo**: A16 → nút camera → chọn đợt (hoặc Xem thử → A23) → cấp quyền camera → thấy hình camera giả; nhập tay mã không tồn tại báo "Không tìm thấy", chuỗi chứa `/` không văng, mã đơn chờ xác nhận báo "chưa được xác nhận"; xoay máy không văng.
+  - **Điện thoại thật**: tạo mã QR chứa đúng ID một đơn đã xác nhận (hoặc dùng QR từ A09 của C5) → quét lần 1 hiện thẻ xanh tên + số khách và tăng thanh tiến độ; quét lại báo "đã check-in lúc…"; quét đơn đợt khác báo "không thuộc đợt này"; mở A23 trên 2 máy cùng đợt để kiểm tra đồng bộ số đếm.

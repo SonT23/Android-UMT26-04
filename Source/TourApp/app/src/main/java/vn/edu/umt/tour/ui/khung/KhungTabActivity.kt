@@ -1,16 +1,20 @@
 package vn.edu.umt.tour.ui.khung
 
+import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.widget.FrameLayout
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isInvisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import com.google.android.material.bottomnavigation.BottomNavigationView
+import com.google.firebase.auth.FirebaseAuth
 import vn.edu.umt.tour.R
+import vn.edu.umt.tour.ui.auth.EXTRA_UID_TAI_KHOAN
 
 /**
  * Phần chung của KhachActivity và QuanTriActivity: khung id "khung" chứa màn hình đang mở,
@@ -18,7 +22,9 @@ import vn.edu.umt.tour.R
  *   - menuTab: file menu chứa 5 tab
  *   - manHinhGoc(idTab): màn hình gốc của từng tab
  */
-abstract class KhungTabActivity : AppCompatActivity() {
+abstract class KhungTabActivity : ActivityMoKhoa() {
+
+    final override val choPhepMoBangMatKhau = true
 
     abstract val menuTab: Int
 
@@ -89,4 +95,17 @@ abstract class KhungTabActivity : AppCompatActivity() {
     }
 
     private fun idTabDau(): Int = thanhDuoiBNV.menu.getItem(0).itemId
+
+    override fun onStart() {
+        super.onStart()
+        val uid = FirebaseAuth.getInstance().currentUser?.uid
+        val uidDaKiemTra = intent.getStringExtra(EXTRA_UID_TAI_KHOAN)
+        if (uid != uidDaKiemTra || (uid == null && this is QuanTriActivity)) {
+            findViewById<View>(android.R.id.content).isInvisible = true
+            startActivity(Intent(this, SplashActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            })
+            finish()
+        }
+    }
 }

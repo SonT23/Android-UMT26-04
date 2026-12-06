@@ -22,7 +22,9 @@ class TourMau(
     val soNgay: Int = 0,
     val ngayDi: Long = 0,      // ngày khởi hành gần nhất, mili giây; 0 = chưa có lịch
     // A01 chỉ hiện các tour quản trị viên đánh dấu nổi bật
-    val noiBat: Boolean = false
+    val noiBat: Boolean = false,
+    // Ảnh đại diện (tour.anh[0], D6 ghi): chuỗi "data:image/jpeg;base64,...", rỗng = chưa có ảnh
+    val anh: String = ""
 )
 
 // A03: lịch trình từng ngày. moRong = true khi người dùng bấm mở xem chi tiết ngày đó.
@@ -47,7 +49,8 @@ class DotMau(
 class DaXemMau(
     val ma: String,
     val ten: String,
-    val thoiGian: String
+    val thoiGian: String,
+    val anh: String = ""   // ảnh đại diện của tour, rỗng = hiện hình giữ chỗ
 )
 
 // A22: một dòng trong danh sách điểm dừng. moTa ghép giờ và khoảng cách tới điểm trước,
