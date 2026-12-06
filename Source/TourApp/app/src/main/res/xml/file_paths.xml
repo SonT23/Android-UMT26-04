@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Thư mục được chia sẻ qua FileProvider. Ai cần chia sẻ file khác thì thêm một dòng, không tạo provider thứ hai. -->
+<paths>
+    <!-- E7: file CSV danh sách khách -->
+    <cache-path name="csv" path="csv/" />
+</paths>

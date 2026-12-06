@@ -25,6 +25,8 @@ coil = "3.4.0"
 osmdroid = "6.1.20"
 # CameraX (D6 chụp ảnh tour ở A14)
 camerax = "1.5.1"
+# QR code (C5 tạo QR, E8 quét QR check-in ở A23)
+zxingEmbedded = "4.3.0"
 # Firebase: BoM giữ phiên bản các thư viện Firebase khớp nhau
 firebaseBom = "34.19.0"
 googleServices = "4.6.0"
@@ -56,6 +58,7 @@ osmdroid-android = { group = "org.osmdroid", name = "osmdroid-android", version.
 androidx-camera-camera2 = { group = "androidx.camera", name = "camera-camera2", version.ref = "camerax" }
 androidx-camera-lifecycle = { group = "androidx.camera", name = "camera-lifecycle", version.ref = "camerax" }
 androidx-camera-view = { group = "androidx.camera", name = "camera-view", version.ref = "camerax" }
+zxing-android-embedded = { group = "com.journeyapps", name = "zxing-android-embedded", version.ref = "zxingEmbedded" }
 firebase-bom = { group = "com.google.firebase", name = "firebase-bom", version.ref = "firebaseBom" }
 firebase-auth = { group = "com.google.firebase", name = "firebase-auth" }
 firebase-firestore = { group = "com.google.firebase", name = "firebase-firestore" }
