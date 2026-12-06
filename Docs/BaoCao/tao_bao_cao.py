@@ -404,7 +404,7 @@ def main(template, dau_ra):
             tt = trang_thai_cua(ds)
             cn.append(h2(tieu_de))
             cn.append(p(r("Người thực hiện: ", b=True) + r(ten_cua[f])
-                        + (r("  ") + runs(tt) if re.search(CHO_TRONG, tt) else ""), sau=60))
+                        + (r("  ") + runs(tt) if re.search(CHO_TRONG, tt) else ""), giu_lien=True, sau=60))
             cn.append(khoi_thanh_xml([k for k in ds if not k[1].startswith("**Trạng thái:**")], hinh))
     ks[106:138] = ["".join(cn)] + [""] * 31
 
@@ -429,16 +429,29 @@ def main(template, dau_ra):
             dem += 1
             tk.append(p(r(f"{dem}. ") + runs(nd)))
         elif loai == "gach":
-            m = re.match(r"\[([^\]]+)\]\(([^)]+)\)\s*(?:—\s*truy cập\s*(.*))?", nd)
+            # - [Tiêu đề](link) — truy cập 06/12/2026
+            # - [Tiêu đề](link) — mô tả (tác giả, giấy phép…), có thể thêm "— truy cập …" ở cuối
+            # Link được có ngoặc tròn bên trong, vd tên file ảnh trên Wikimedia Commons.
+            m = re.match(r"\[([^\]]+)\]\(((?:[^()\s]|\([^()\s]*\))+)\)", nd)
             if not m:
                 tk.append(p(runs(nd))); continue
             dem += 1
-            tieu, url, ngay = m.groups()
+            tieu, url = m.groups()
+            con_lai = re.sub(r"^—\s*", "", nd[m.end():].strip())
+            mo_ta, ngay = con_lai, ""
+            if re.match(r"truy cập\b", con_lai):
+                mo_ta, ngay = "", re.sub(r"^truy cập\s*", "", con_lai)
+            elif "— truy cập" in con_lai:
+                mo_ta, _, ngay = con_lai.partition("— truy cập")
             rid = f"rIdBcLink{len(them_rels) + 1}"
             them_rels.append(f'<Relationship Id="{rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="{esc(url)}" TargetMode="External"/>')
-            tk.append(p(r(f"{dem}. ") + r(tieu, b=True), sau=0))
-            tk.append(f'<w:p><w:hyperlink r:id="{rid}" w:history="1">{r(url, style="Hyperlink")}</w:hyperlink></w:p>')
-            tk.append(p(r("Lần truy cập cuối: ") + runs(ngay or "[ĐIỀN ngày truy cập]")))
+            tk.append(p(r(f"{dem}. ") + r(tieu, b=True), giu_lien=True, sau=0))
+            tk.append(f'<w:p><w:pPr><w:keepNext/></w:pPr><w:hyperlink r:id="{rid}" w:history="1">'
+                      f'{r(url, style="Hyperlink")}</w:hyperlink></w:p>')
+            if mo_ta.strip():
+                tk.append(p(runs(mo_ta.strip()), giu_lien=bool(ngay.strip())))
+            if ngay.strip():
+                tk.append(p(r("Lần truy cập cuối: ") + runs(ngay.strip())))
         else:
             tk.append(khoi_thanh_xml([[loai, nd]], hinh))
     ks[190:207] = ["".join(tk)] + [""] * 16
