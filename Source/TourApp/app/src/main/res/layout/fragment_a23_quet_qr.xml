@@ -7,6 +7,16 @@
     android:layout_height="match_parent"
     android:background="@color/black">
 
+    <!-- E8: hình camera của zxing, phủ cả màn hình, nằm dưới các view khác -->
+    <com.journeyapps.barcodescanner.BarcodeView
+        android:id="@+id/quetQrView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
     <!-- Thanh trên: nút đóng + tiêu đề -->
     <ImageView
         android:id="@+id/btnDong"
@@ -79,6 +89,7 @@
             android:textColor="?attr/colorOnSurfaceVariant" />
 
         <TextView
+            android:id="@+id/dotTV"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textAppearance="?attr/textAppearanceTitleSmall"
@@ -94,6 +105,7 @@
             android:orientation="horizontal">
 
             <TextView
+                android:id="@+id/daDenTV"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -102,6 +114,7 @@
                 tools:text="Đã có mặt 18/24 khách" />
 
             <TextView
+                android:id="@+id/phanTramTV"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textAppearance="?attr/textAppearanceLabelSmall"
@@ -110,13 +123,15 @@
         </LinearLayout>
 
         <ProgressBar
+            android:id="@+id/tienDoPB"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_xs"
             android:max="100"
-            android:progress="75"
+            android:progress="0"
             android:progressTint="?attr/colorPrimary"
-            style="@style/Widget.AppCompat.ProgressBar.Horizontal" />
+            style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+            tools:progress="75" />
 
         <!-- Thẻ check-in thành công (tạm ẩn, hiện khi quét được QR) -->
         <LinearLayout
@@ -138,6 +153,7 @@
                 app:tint="?attr/colorOnSurface" />
 
             <TextView
+                android:id="@+id/checkInTV"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/space_s"

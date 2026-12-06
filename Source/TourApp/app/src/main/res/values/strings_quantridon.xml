@@ -67,7 +67,7 @@
     <string name="e_xem_danh_sach_check_in">Xem danh sách đã check-in</string>
     <string name="e_dot_khoi_hanh_title">Đợt khởi hành</string>
     <string name="a23_nhap_ma_don">Nhập mã đơn</string>
-    <string name="a23_hint_ma_don">Mã đơn, vd. DH00124</string>
+    <string name="a23_hint_ma_don">Mã đơn (phân biệt hoa thường)</string>
     <string name="a23_ma_don_trong">Nhập mã đơn để xem chi tiết</string>
 
     <!-- A11: nhãn của biểu đồ doanh thu (biểu đồ thật làm ở chức năng E1) -->
@@ -133,4 +133,15 @@
         <item>Đã đến</item>
         <item>Ghi chú</item>
     </string-array>
+
+    <!-- E8: Quét QR check-in (A23) -->
+    <string name="a23_da_den">Đã có mặt %1$d/%2$d khách</string>
+    <string name="a23_can_quyen_camera">Cần quyền camera để quét mã. Vẫn có thể nhập mã thủ công.</string>
+    <string name="a23_check_in_ok">%1$s · %2$d khách</string>
+    <string name="a23_sai_dot">Đơn %1$s không thuộc đợt này</string>
+    <string name="a23_chua_xac_nhan">Đơn %1$s chưa được xác nhận</string>
+    <string name="a23_don_da_huy">Đơn %1$s đã hủy</string>
+    <string name="a23_da_check_in">%1$s đã check-in lúc %2$s</string>
+    <string name="a23_loi">Không check-in được: %1$s</string>
+    <string name="a23_chua_ai_den">Chưa có khách nào check-in</string>
 </resources>
