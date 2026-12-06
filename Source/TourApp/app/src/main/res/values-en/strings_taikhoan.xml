@@ -104,17 +104,13 @@
     <string name="a19_chon_ngon_ngu">Choose language</string>
     <string name="a19_huy">Cancel</string>
 
-    <!-- A20 Forgot password (step 2: enter OTP) -->
+    <!-- A20 -->
     <string name="a20_quay_lai">Back</string>
     <string name="a20_tieu_de">Forgot password</string>
-    <string name="a20_buoc_xong">Done</string>
-    <string name="a20_buoc_email">Email</string>
-    <string name="a20_buoc_ma">OTP code</string>
-    <string name="a20_buoc_mat_khau">New password</string>
-    <string name="a20_nhap_ma">Enter verification code</string>
-    <string name="a20_da_gui_toi">We sent a 6-digit code to %1$s</string>
-    <string name="a20_gui_lai_sau">Resend code in %1$02d:%2$02d</string>
-    <string name="a20_xac_nhan_ma">Verify code</string>
-    <string name="a20_ma_da_nhap">Code entered: %1$s</string>
-    <string name="a20_kiem_tra_thu_rac">Didn\'t get the code? Check your spam folder.</string>
+    <string name="a20_huong_dan">Enter the email you registered with to receive a password reset link.</string>
+    <string name="a20_gui_email">Send email</string>
+    <string name="a20_dang_gui">Sending…</string>
+    <string name="a20_da_gui">Password reset email sent. Check your inbox or spam folder.</string>
+    <string name="a20_loi_gui">Could not send the email. Check your connection and try again.</string>
+    <string name="a20_ve_dang_nhap">Back to sign in</string>
 </resources>
