@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.Intent
 import com.google.firebase.firestore.Source
 import vn.edu.umt.tour.model.NguoiDung
+import vn.edu.umt.tour.ui.khung.AuthActivity
 import vn.edu.umt.tour.ui.khung.KhachActivity
 import vn.edu.umt.tour.ui.khung.QuanTriActivity
 
@@ -25,6 +26,13 @@ internal fun vaoPhanTaiKhoan(
     activity.startActivity(Intent(activity, manHinh).apply {
         putExtra(EXTRA_UID_TAI_KHOAN, uid)
         if (daNhapMatKhau) putExtra(EXTRA_UID_DA_NHAP_MAT_KHAU, uid)
+    })
+    activity.finish()
+}
+
+internal fun veManHinhDangNhap(activity: Activity) {
+    activity.startActivity(Intent(activity, AuthActivity::class.java).apply {
+        flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
     })
     activity.finish()
 }

@@ -63,6 +63,15 @@
                 tools:text="A" />
 
             <ImageView
+                android:id="@+id/anhDaiDienIV"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_tron_nhat"
+                android:contentDescription="@string/a10_anh_dai_dien"
+                android:scaleType="centerCrop"
+                android:visibility="gone" />
+
+            <ImageView
                 android:id="@+id/doiAnhIV"
                 android:layout_width="32dp"
                 android:layout_height="32dp"
