@@ -1,0 +1,87 @@
+# Phần chung của báo cáo
+
+> Cả nhóm sửa qua PR như các file khác. Điểm tự chấm và tỉ lệ đóng góp chốt cùng nhau 14–15/12. Dòng bắt đầu bằng `>` là ghi chú, không đưa vào báo cáo.
+
+## Tự đánh giá
+
+**Điểm:** [ĐIỀN: … / 10, cả nhóm thống nhất 14–15/12]
+
+> Theo bảng tiêu chí của thầy: mỗi người 7–10 chức năng, có 1–3 chức năng khó thì ở mức 9–10. Hiện mỗi người có 1 chức năng khó (★).
+
+## Tỉ lệ đóng góp
+
+| MSSV | Họ và tên | Tỉ lệ |
+|---|---|---|
+| 2403700142 | Trần Văn Hoàng | […%] |
+| 2403700087 | Trần Quang Sơn | […%] |
+| 2403700246 | Nguyễn Phú Thịnh | […%] |
+| 2403700245 | Huỳnh Hoàn Phúc | […%] |
+| 2403700020 | Nguyễn Ngọc Trúc Đào | […%] |
+
+> Tổng 100%, không chia đều (template cấm 5-5). Số liệu tham khảo đến 06/12/2026 (GitHub): PR đã merge: Sơn 19, Trúc Đào 12, Phúc 11, Thịnh 7, Hoàng 5; PR đang chờ duyệt: Hoàng 6, Trúc Đào 2, Thịnh 1, Sơn 1. Commit trên main (không tính merge): Sơn 47, Phúc 37, Hoàng 24, Trúc Đào 19, Thịnh 12. Cập nhật lại bằng GitHub Insights → Contributors hoặc `git shortlog -sne --no-merges main` trước khi chốt.
+
+## Thông tin cần thiết để thực thi chương trình
+
+- Cài APK trong thư mục Release/ của repo [điền tên file APK khi xuất] lên điện thoại Android 7.0 (API 24) trở lên. Máy cần Internet. App xin quyền camera (A5, D6, E8) và thông báo (C7, C8) khi dùng tới.
+- Mã nguồn: https://github.com/SonT23/Android-UMT26-04, thư mục Source/TourApp. Mở bằng Android Studio, chờ Gradle Sync rồi chạy cấu hình app. File google-services.json (project Firebase tourapp-934a7) đã có sẵn trong repo, không cần cài gì thêm.
+- Dữ liệu dùng chung lưu trên Firebase: Authentication (email và mật khẩu) và Cloud Firestore với 6 collection nguoi_dung, diem_den, tour, dot_khoi_hanh, don_dat, thanh_toan (mô tả trong Docs/Firestore.md). Dữ liệu riêng trên máy lưu bằng Room (yêu thích, đã xem, lịch sử tìm, nháp tour…). Không cần cài cơ sở dữ liệu.
+- Tài khoản demo: [điền tài khoản khách và tài khoản quản trị khi nộp; không ghi vào repo]. Khách cũng có thể bấm “Xem tour không cần đăng nhập” ở màn hình đăng nhập để xem tour.
+- Bản đồ (B8, D8) dùng OpenStreetMap qua thư viện osmdroid nên không cần khóa API Google Maps.
+
+## Thay đổi so với Proposal (nộp 03/11/2026)
+
+- Lưu dữ liệu: Proposal ghi REST API và PostgreSQL dùng chung với môn Web và Database Programming. Từ 19/11/2026 đồ án không còn làm chung và thầy cho tự chọn, nhóm chuyển sang Firebase Authentication và Cloud Firestore: khách đặt trên máy này thì quản trị thấy ngay trên máy khác, không phải tự viết và chạy server, và khớp nội dung Firebase học ở tuần 8.
+- Chọn Cloud Firestore thay cho Realtime Database trong slide: lọc theo trường (whereEqualTo), giao dịch runTransaction để không bán quá số chỗ và không check-in hai lần, dữ liệu chia theo collection giống bảng.
+- Ảnh (A5, D6): Cloud Storage phải nâng lên gói trả phí Blaze, nên ảnh được nén nhỏ (JPEG, cạnh dài tối đa 720 px) và lưu thẳng trong Firestore dạng data:image/jpeg;base64.
+- Bản đồ (B8, D8): đổi Google Maps SDK sang osmdroid (OpenStreetMap), không cần khóa API và tài khoản thanh toán.
+- A6 Quên mật khẩu: Firebase gửi email chứa liên kết đặt lại mật khẩu thay cho mã OTP 6 số.
+- E8 Quét QR: dùng zxing-android-embedded (dùng chung với C5) thay cho ML Kit. Mã đơn là id Firestore tự sinh 20 ký tự.
+
+## Công việc chung
+
+> Việc cả nhóm cùng làm, đưa vào cuối bảng công việc. Mỗi dòng: `- Việc — Chú ý`.
+
+- Proposal; review PR chéo; test toàn app; báo cáo — [ĐIỀN: ai làm phần nào]
+
+## Những điểm đặc biệt trong đồ án
+
+> Đề xuất từ những gì đã có trong code; nhóm chọn, sửa và bổ sung. Mỗi điểm: `1. **Tiêu đề.** giải thích`.
+
+1. **Giao dịch Firestore (runTransaction) cho dữ liệu nhiều người cùng ghi.** Đặt và hủy đơn (Thịnh, C1, C4), xác nhận và hủy đơn (Trúc Đào, E3), check-in (Trúc Đào, ★E8) đều chạy trong giao dịch: không bán quá số chỗ, hai máy quét cùng một mã không ghi hai lần.
+2. **Bản đồ OpenStreetMap bằng osmdroid, kỹ thuật chưa học trên lớp.** ★B8 (Sơn) hiện lộ trình theo ngày, tính khoảng cách từ tọa độ, mở chỉ đường Google Maps; ★D8 (Phúc) dùng lại để chọn tọa độ. Không cần khóa API hay tài khoản thanh toán.
+3. **Ảnh nén lưu thẳng trong Firestore thay cho Cloud Storage.** D6 (Phúc) nén ảnh JPEG cạnh dài tối đa 720 px, lưu dạng base64; A5 (Hoàng) và module B (Sơn) dùng chung lớp AnhTour để nén và giải mã thu nhỏ.
+4. **Làm việc khi mất mạng.** D7 (Phúc) lưu nháp tour bằng Room và dùng WorkManager tự gửi lên khi có mạng lại.
+5. **Tìm kiếm không dấu và gợi ý từ lịch sử tìm.** B2, B4 (Sơn): chuẩn hóa chữ bằng Normalizer để “da lat” khớp “Đà Lạt”; gợi ý lấy từ Room và dữ liệu Firestore.
+6. **Khóa bằng sinh trắc học và hai ngôn ngữ, giao diện tối.** ★A8, A7 (Hoàng): BiometricPrompt, đổi ngôn ngữ trong app bằng AppCompatDelegate.setApplicationLocales. [Kiểm tra đủ bản tiếng Anh cho mọi module trước khi ghi.]
+7. **Quy trình Git và kiểm thử.** Mỗi chức năng một branch và một pull request, ruleset bắt buộc một thành viên khác duyệt trước khi merge, tiền tố commit [+]/[m]/[-]; hơn 60 pull request. Unit test cho các lớp xử lý dữ liệu (KhoTour, KhoQuanTriTour, KhoQuanTriDon, KhoDatTour, util). [Ghi số unit test khi chốt.]
+8. [Luật bảo mật Firestore theo vai trò, viết 11–13/12: khách chỉ đọc tour, đọc và tạo đơn của mình; quản trị ghi được mọi thứ.]
+
+## Tham khảo
+
+### Tài liệu môn học
+
+1. ThS. Nguyễn Lê Hoàng Dũng. Slide môn Lập trình ứng dụng di động (BIT202V1), Trường Đại học Quản lý và Công nghệ TP.HCM (UMT), HK1 2026–2027, đặc biệt các bài A15.2 Firebase Authentication, A15.3 Realtime Database và Cloud Storage, A14.1 Đa luồng, A14.2 Kotlin Coroutines.
+
+### Phần mềm, thư viện
+
+1. Android Studio (Kotlin, giao diện XML/Views), Gradle.
+2. Firebase: Authentication, Cloud Firestore (project tourapp-934a7).
+3. Figma (thiết kế 25 màn hình), GitHub (quản lý mã nguồn, pull request, review).
+4. Thư viện: AndroidX Room, WorkManager, CameraX, Biometric, osmdroid, zxing-android-embedded, Material Components.
+
+### Bài viết / bài hướng dẫn
+
+> Mỗi dòng: `- [Tiêu đề](link) — truy cập dd/mm/yyyy`. Ai dùng thêm tài liệu nào thì thêm dòng.
+
+- [Cloud Firestore – Firebase Documentation](https://firebase.google.com/docs/firestore) — truy cập 06/12/2026
+- [Transactions and batched writes – Cloud Firestore](https://firebase.google.com/docs/firestore/manage-data/transactions) — truy cập 06/12/2026
+- [Authenticate with Firebase using Password-Based Accounts on Android](https://firebase.google.com/docs/auth/android/password-auth) — truy cập 06/12/2026
+- [Save data in a local database using Room](https://developer.android.com/training/data-storage/room) — truy cập 06/12/2026
+- [WorkManager](https://developer.android.com/topic/libraries/architecture/workmanager) — truy cập 06/12/2026
+- [CameraX overview](https://developer.android.com/media/camera/camerax) — truy cập 06/12/2026
+- [Show a biometric authentication dialog](https://developer.android.com/identity/sign-in/biometric-auth) — truy cập 06/12/2026
+- [Per-app language preferences](https://developer.android.com/guide/topics/resources/app-languages) — truy cập 06/12/2026
+- [FileProvider – Android Developers](https://developer.android.com/reference/androidx/core/content/FileProvider) — truy cập 06/12/2026
+- [Kotlin coroutines on Android](https://developer.android.com/kotlin/coroutines) — truy cập 06/12/2026
+- [osmdroid – OpenStreetMap-Tools for Android](https://github.com/osmdroid/osmdroid) — truy cập 06/12/2026
+- [ZXing Android Embedded](https://github.com/journeyapps/zxing-android-embedded) — truy cập 06/12/2026
