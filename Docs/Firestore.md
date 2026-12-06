@@ -6,7 +6,7 @@
 
 | Loại dữ liệu | Kiểu | Ví dụ |
 |---|---|---|
-| Mã (id) | `String`, cũng là id của document | `"T01"`, `"DH00124"` |
+| Mã (id) | `String`, cũng là id của document. Đơn đặt và thanh toán dùng id Firestore tự sinh (20 ký tự) | `"T01"`, `"Xk3f9QbL2mZ7pR1aT0vC"` |
 | Tiền | `Long`, tính bằng đồng | `2500000` |
 | Ngày giờ | `Long`, mili giây (`System.currentTimeMillis()`) | `1795132800000` |
 | Tọa độ | `Double` | `viDo = 11.9404`, `kinhDo = 108.4583` |
@@ -27,7 +27,7 @@
 | `soDienThoai` | String | 10 số, bắt đầu bằng 0 |
 | `vaiTro` | String | `KHACH` hoặc `QUAN_TRI`. A00, A06 đọc trường này để mở `KhachActivity` hay `QuanTriActivity` |
 | `biKhoa` | Boolean | E5 khóa, mở tài khoản |
-| `anhDaiDien` | String | A5, đường dẫn ảnh, để trống nếu chưa có |
+| `anhDaiDien` | String | A5, ảnh JPEG nén dạng `data:image/jpeg;base64,...` như `tour.anh` (nén bằng `AnhTour.nen`, không dùng Cloud Storage), để trống nếu chưa có |
 | `taoLuc` | Long | |
 
 ### `diem_den` — id `"DD01"`…
@@ -67,7 +67,9 @@ Mỗi ngày trong `lichTrinh`: `ngay` (Long, 1, 2, 3…), `tieuDe`, `moTa`, `die
 | `tongCho`, `daDat` | Long | Còn chỗ = `tongCho - daDat` |
 | `trangThai` | String | `MO`, `DONG`, `HUY` |
 
-### `don_dat` — id `"DH00124"`…
+### `don_dat` — id tự sinh, ví dụ `"Xk3f9QbL2mZ7pR1aT0vC"`
+
+Mã đơn chính là id này: 20 ký tự chữ và số, **phân biệt chữ hoa, chữ thường**. C1 tạo bằng `db.collection(Collections.DON_DAT).document()` trong `runTransaction` (`KhoDatTour`), nên hai khách đặt cùng lúc không bị trùng mã. Không tự đặt mã kiểu `DH00124` nữa.
 
 | Trường | Kiểu | Ghi chú |
 |---|---|---|
@@ -98,14 +100,14 @@ Mỗi ngày trong `lichTrinh`: `ngay` (Long, 1, 2, 3…), `tieuDe`, `moTa`, `die
 
 ## Hai chỗ nối giữa các module (đã chốt)
 
-- **Mã QR của đơn (C5 tạo, E8 quét):** nội dung QR chỉ là **mã đơn**, ví dụ `DH00124`, không kèm gì khác. E8 quét được chuỗi đó thì đọc `don_dat/DH00124`, kiểm tra `maDot` đúng đợt đang check-in rồi đặt `daCheckIn = true`.
+- **Mã QR của đơn (C5 tạo, E8 quét):** nội dung QR chỉ là **nguyên id của đơn**, ví dụ `Xk3f9QbL2mZ7pR1aT0vC`, không kèm gì khác, không đổi hoa thường, không cắt bớt. E8 quét được chuỗi đó thì đọc `don_dat/Xk3f9QbL2mZ7pR1aT0vC`, kiểm tra `maDot` đúng đợt đang check-in rồi đặt `daCheckIn = true`, `checkInLuc`. Chuỗi quét hoặc nhập tay có dấu `/` thì báo mã không hợp lệ, không gọi `document(...)` (`laMaDonHopLe`). Nhập tay ở A23 phải gõ đúng hoa thường.
 - **Tọa độ (D8 ghi, B8 đọc):** trường `viDo`, `kinhDo` (kiểu Double) trong `diem_den`, trong `tour.diemTapTrung` và trong từng `diemDung` của `tour.lichTrinh`.
 
 ## Ai đọc, ai ghi
 
 | Collection | Khách | Quản trị |
 |---|---|---|
-| `nguoi_dung` | Đọc, sửa document của chính mình | Đọc tất cả; sửa `biKhoa` |
+| `nguoi_dung` | Tạo document của chính mình khi đăng ký (`vaiTro = KHACH`, `biKhoa = false`); đọc, sửa document của chính mình nhưng chỉ các trường `hoTen`, `soDienThoai`, `anhDaiDien` (A4, A5), không tự đổi `vaiTro`, `biKhoa` | Đọc tất cả; sửa `biKhoa` |
 | `diem_den`, `tour`, `dot_khoi_hanh` | Chỉ đọc (tour có `hienThi = true`) | Đọc, ghi |
 | `don_dat` | Tạo đơn mới; đọc đơn của mình; hủy đơn đang chờ xác nhận | Đọc, ghi tất cả |
 | `thanh_toan` | Không | Đọc, ghi |
