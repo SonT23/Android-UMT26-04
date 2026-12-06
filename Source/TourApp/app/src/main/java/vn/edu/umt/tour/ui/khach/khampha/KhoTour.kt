@@ -3,6 +3,7 @@ package vn.edu.umt.tour.ui.khach.khampha
 import android.content.Context
 import com.google.firebase.firestore.FirebaseFirestore
 import vn.edu.umt.tour.R
+import vn.edu.umt.tour.data.AnhTour
 import vn.edu.umt.tour.data.Collections
 import vn.edu.umt.tour.model.DotKhoiHanh
 import vn.edu.umt.tour.model.Tour
@@ -72,6 +73,15 @@ object KhoTour {
             .addOnFailureListener { loi -> xong(null, null, loi) }
     }
 
+    // Ảnh đại diện của một tour trong lần đọc gần nhất (A21 dùng, vì bảng yeu_thich, da_xem trong Room
+    // không lưu ảnh). Tour chưa đọc hoặc chưa có ảnh thì trả chuỗi rỗng.
+    fun anhCuaTour(maTour: String): String {
+        for (the in daTai) {
+            if (the.ma == maTour) return the.anh
+        }
+        return ""
+    }
+
     // A01: tên các điểm đến (Firestore trả về theo thứ tự mã DD01, DD02…)
     fun layTenDiemDen(xong: (ArrayList<String>?, Exception?) -> Unit) {
         db.collection(Collections.DIEM_DEN).get()
@@ -98,6 +108,15 @@ fun dotSapToi(
         }
     }
     ketQua.sortBy { it.ngayDi }
+    return ketQua
+}
+
+// Các ảnh hiện được của tour (D6 ghi vào tour.anh): chỉ giữ chuỗi đúng dạng ảnh nén, bỏ chuỗi lạ
+fun cacAnhHopLe(anh: List<String>): List<String> {
+    val ketQua = ArrayList<String>()
+    for (chuoi in anh) {
+        if (AnhTour.laAnhNen(chuoi)) ketQua.add(chuoi)
+    }
     return ketQua
 }
 
@@ -140,6 +159,6 @@ fun taoTheTour(context: Context, tour: Tour, cacDot: List<DotKhoiHanh>): TourMau
         tour.id, tour.ten, moTa, context.getString(R.string.the_gia_tu, dinhDangTien(tour.giaTu)),
         nhan, false, nhanXam,
         diemDen = tour.tenDiemDen, giaTu = tour.giaTu, soNgay = tour.soNgay.toInt(), ngayDi = ngayDi,
-        noiBat = tour.noiBat
+        noiBat = tour.noiBat, anh = cacAnhHopLe(tour.anh).firstOrNull() ?: ""
     )
 }

@@ -37,6 +37,15 @@ class KhoTourTest {
     }
 
     @Test
+    fun cacAnhHopLe_chiGiuChuoiAnhNen_giuThuTu() {
+        val anh1 = "data:image/jpeg;base64,AAAA"
+        val anh2 = "data:image/jpeg;base64,BBBB"
+        val anh = listOf(anh1, "", "https://vidu.com/anh.jpg", "anh_cu.png", anh2)
+        assertEquals(listOf(anh1, anh2), cacAnhHopLe(anh))
+        assertEquals(0, cacAnhHopLe(emptyList()).size)
+    }
+
+    @Test
     fun locTour_tourChuaCoLich_khongThuocThangNao_vaXepCuoiKhiSapTheoNgay() {
         val coLich = TourMau("T01", "Đà Lạt", "", "", "", false, diemDen = "Đà Lạt", ngayDi = dot.ngayDi)
         val chuaCoLich = TourMau("T05", "Đà Lạt săn mây", "", "", "", false, diemDen = "Đà Lạt", ngayDi = 0)
