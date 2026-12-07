@@ -52,6 +52,7 @@ Ví dụ một mục đã điền xong:
 - `**Nhãn:** chữ` là đoạn có nhãn đậm. `**Luồng sự kiện chính:**` đứng riêng một dòng.
 - `1. …` danh sách đánh số, `- …` gạch đầu dòng, `**đậm**` giữ đậm.
 - Mục `## Công việc khác`: mỗi dòng `- Việc — Chú ý` thành một dòng trong bảng "Chi tiết các công việc".
+- Tham khảo trong `chung.md`: `- [Tiêu đề](link) — truy cập dd/mm/yyyy`, hoặc `- [Tiêu đề](link) — mô tả` (tác giả, giấy phép ảnh…), thêm `— truy cập dd/mm/yyyy` ở cuối nếu cần. Link có ngoặc tròn vẫn đọc được.
 - Dòng bắt đầu bằng `>` là ghi chú cho người điền, không đưa vào báo cáo.
 - Chỗ `[…]` còn sót sẽ hiện **nền vàng** trong file Word để dễ thấy. Điền xong thì xóa cả cặp ngoặc.
 - **Không ghi mật khẩu, tài khoản demo vào đây** (repo public). Tài khoản demo điền thẳng vào file Word lúc nộp.
