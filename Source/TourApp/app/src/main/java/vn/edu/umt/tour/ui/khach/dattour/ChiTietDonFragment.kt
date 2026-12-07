@@ -1,7 +1,10 @@
 package vn.edu.umt.tour.ui.khach.dattour
 
+import android.Manifest
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import android.provider.CalendarContract
 import android.view.LayoutInflater
@@ -11,9 +14,13 @@ import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.firebase.firestore.ListenerRegistration
+import com.google.zxing.BarcodeFormat
+import com.journeyapps.barcodescanner.BarcodeEncoder
 import vn.edu.umt.tour.R
 import vn.edu.umt.tour.model.DonDat
 import vn.edu.umt.tour.util.dinhDangNgay
@@ -25,8 +32,11 @@ class ChiTietDonFragment : Fragment() {
 
     private var listener: ListenerRegistration? = null
     private var donHienTai: DonDat? = null
+    private var maQrDaVe: String? = null
+    private var daDatLichNhac = false
 
     private lateinit var tvTrangThai: TextView
+    private lateinit var imgQrCode: ImageView
     private lateinit var tvMaDon: TextView
     private lateinit var tvTenTour: TextView
     private lateinit var tvNgayKhoiHanh: TextView
@@ -34,6 +44,18 @@ class ChiTietDonFragment : Fragment() {
     private lateinit var tvTongTien: TextView
     private lateinit var btnThemLich: Button
     private lateinit var btnHuyDon: Button
+
+    private val xinQuyenThongBao = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { duocCap ->
+        if (!isAdded) return@registerForActivityResult
+        val don = donHienTai ?: return@registerForActivityResult
+        if (duocCap) {
+            lenLichNhacChoDon(don)
+        } else {
+            Toast.makeText(requireContext(), R.string.c_nhac_lich_khong_co_quyen, Toast.LENGTH_SHORT).show()
+        }
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -46,6 +68,7 @@ class ChiTietDonFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         tvTrangThai = view.findViewById(R.id.tv_trang_thai)
+        imgQrCode = view.findViewById(R.id.img_qr_code)
         tvMaDon = view.findViewById(R.id.tv_ma_don)
         tvTenTour = view.findViewById(R.id.tv_ten_tour)
         tvNgayKhoiHanh = view.findViewById(R.id.tv_ngay_khoi_hanh)
@@ -54,6 +77,7 @@ class ChiTietDonFragment : Fragment() {
         btnThemLich = view.findViewById(R.id.btn_them_lich)
         btnHuyDon = view.findViewById(R.id.btn_huy_don)
 
+        imgQrCode.contentDescription = getString(R.string.c_qr_mo_ta)
         btnHuyDon.visibility = View.GONE
         view.findViewById<ImageView>(R.id.btn_back).setOnClickListener { quayLai() }
 
@@ -80,8 +104,11 @@ class ChiTietDonFragment : Fragment() {
             }
         }
 
+        // C6: Thêm vào Lịch máy + đảm bảo C7 đã bật lịch nhắc
         btnThemLich.setOnClickListener {
             val don = donHienTai ?: return@setOnClickListener
+            kiemTraQuyenVaDatLichNhac(don)
+
             val (batDauMillis, ketThucMillis) = khoangThoiGianTrongNgay(don.ngayDi)
             val soNguoiText = KhoDatTour.dinhDangSoNguoi(
                 requireContext(),
@@ -104,6 +131,7 @@ class ChiTietDonFragment : Fragment() {
             }
         }
 
+        // C4: Hủy đơn (kèm hủy lịch nhắc WorkManager)
         btnHuyDon.setOnClickListener {
             val don = donHienTai ?: return@setOnClickListener
             MaterialAlertDialogBuilder(requireContext())
@@ -122,6 +150,7 @@ class ChiTietDonFragment : Fragment() {
                                 Toast.LENGTH_LONG
                             ).show()
                         } else {
+                            NhacLichWorker.huyLichNhac(requireContext(), don.id)
                             Toast.makeText(
                                 requireContext(),
                                 getString(R.string.c_da_huy_don_fmt, don.id),
@@ -172,8 +201,57 @@ class ChiTietDonFragment : Fragment() {
         tvTrangThai.text = KhoDatTour.tenTrangThaiDon(requireContext(), don.trangThai)
         tvTrangThai.setBackgroundResource(KhoDatTour.nenTrangThaiDon(don.trangThai))
 
+        // C5: Tạo ảnh QR chứa đúng mã đơn
+        veMaQr(don.id)
+
+        // C7: Tự động đặt lịch nhắc nếu đơn đang chờ/đã xác nhận, hoặc hủy nếu đã hủy
+        if (don.trangThai == DonDat.DA_HUY) {
+            NhacLichWorker.huyLichNhac(requireContext(), don.id)
+        } else if (!daDatLichNhac && (don.trangThai == DonDat.CHO_XAC_NHAN || don.trangThai == DonDat.DA_XAC_NHAN)) {
+            daDatLichNhac = true
+            kiemTraQuyenVaDatLichNhac(don)
+        }
+
         btnHuyDon.visibility = if (don.trangThai == DonDat.CHO_XAC_NHAN) View.VISIBLE else View.GONE
         btnHuyDon.isEnabled = true
+    }
+
+    private fun veMaQr(maDon: String) {
+        if (maDon.isBlank() || maQrDaVe == maDon) return
+        try {
+            val bitmap = BarcodeEncoder().encodeBitmap(maDon, BarcodeFormat.QR_CODE, 512, 512)
+            imgQrCode.background = null
+            imgQrCode.setImageBitmap(bitmap)
+            maQrDaVe = maDon
+        } catch (e: Exception) {
+            Toast.makeText(requireContext(), R.string.c_qr_loi_tao, Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun kiemTraQuyenVaDatLichNhac(don: DonDat) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            val coQuyen = ContextCompat.checkSelfPermission(
+                requireContext(),
+                Manifest.permission.POST_NOTIFICATIONS
+            ) == PackageManager.PERMISSION_GRANTED
+            if (!coQuyen) {
+                xinQuyenThongBao.launch(Manifest.permission.POST_NOTIFICATIONS)
+                return
+            }
+        }
+        lenLichNhacChoDon(don)
+    }
+
+    private fun lenLichNhacChoDon(don: DonDat) {
+        val thanhCong = NhacLichWorker.datLichNhac(
+            context = requireContext(),
+            maDon = don.id,
+            tenTour = don.tenTour,
+            ngayDiMs = don.ngayDi
+        )
+        if (thanhCong) {
+            Toast.makeText(requireContext(), R.string.c_nhac_lich_da_dat, Toast.LENGTH_SHORT).show()
+        }
     }
 
     private fun khoangThoiGianTrongNgay(ngayDiMs: Long): Pair<Long, Long> {
