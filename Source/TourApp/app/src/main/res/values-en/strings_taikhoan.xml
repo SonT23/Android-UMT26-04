@@ -27,8 +27,6 @@
     <string name="a06_mat_khau">Password</string>
     <string name="a06_quen_mat_khau">Forgot password?</string>
     <string name="a06_dang_nhap">Sign in</string>
-    <string name="a06_hoac">or</string>
-    <string name="a06_dang_nhap_van_tay">Sign in with fingerprint</string>
     <string name="a06_chua_co_tai_khoan">Don\'t have an account?</string>
     <string name="a06_dang_ky">Sign up</string>
     <string name="a06_xem_tour">Browse tours without signing in</string>
@@ -72,6 +70,10 @@
     <string name="a10_tieu_de">Account</string>
     <string name="a10_chua_dang_nhap">Sign in to view your account</string>
     <string name="a10_doi_anh">Change profile photo</string>
+    <string name="a10_anh_dai_dien">Profile photo</string>
+    <string name="a10_khong_co_may_anh">No camera app is available on this device.</string>
+    <string name="a10_can_quyen_may_anh">Allow camera access to take a profile photo.</string>
+    <string name="a10_loi_luu_anh">Could not save your photo. Try again.</string>
     <string name="a10_thong_tin_ca_nhan">Personal information</string>
     <string name="a10_ho_ten">Full name</string>
     <string name="a10_so_dien_thoai">Phone number</string>
@@ -79,6 +81,15 @@
     <string name="a10_doi_mat_khau">Change password</string>
     <string name="a10_cai_dat">Settings</string>
     <string name="a10_dang_xuat">Sign out</string>
+    <string name="a10_dang_tai">Loading account details…</string>
+    <string name="a10_da_luu">Account details saved.</string>
+    <string name="a10_loi_luu">Could not save your details. Try again.</string>
+    <string name="a10_mat_khau_cu">Current password</string>
+    <string name="a10_mat_khau_moi">New password</string>
+    <string name="a10_mat_khau_cu_sai">The current password is incorrect.</string>
+    <string name="a10_da_doi_mat_khau">Password updated.</string>
+    <string name="a10_loi_doi_mat_khau">Could not change your password. Try again.</string>
+    <string name="a10_can_dang_nhap_lai">Sign in again to change your password.</string>
 
     <!-- A19 Settings -->
     <string name="a19_quay_lai">Back</string>
@@ -98,19 +109,21 @@
     <string name="a19_bao_mat">Security</string>
     <string name="a19_van_tay">Unlock with fingerprint</string>
     <string name="a19_van_tay_mo_ta">No password needed when reopening</string>
+    <string name="a19_xac_nhan_van_tay">Confirm biometrics to turn on app lock</string>
+    <string name="van_tay_khong_kha_dung">Biometrics are unavailable or not set up on this device.</string>
+    <string name="van_tay_mo_khoa">Unlock Book Tours</string>
+    <string name="van_tay_dung_mat_khau">Use password</string>
     <string name="a19_phien_ban">Version 1.0.0</string>
+    <string name="a19_chon_ngon_ngu">Choose language</string>
+    <string name="a19_huy">Cancel</string>
 
-    <!-- A20 Forgot password (step 2: enter OTP) -->
+    <!-- A20 -->
     <string name="a20_quay_lai">Back</string>
     <string name="a20_tieu_de">Forgot password</string>
-    <string name="a20_buoc_xong">Done</string>
-    <string name="a20_buoc_email">Email</string>
-    <string name="a20_buoc_ma">OTP code</string>
-    <string name="a20_buoc_mat_khau">New password</string>
-    <string name="a20_nhap_ma">Enter verification code</string>
-    <string name="a20_da_gui_toi">We sent a 6-digit code to %1$s</string>
-    <string name="a20_gui_lai_sau">Resend code in %1$02d:%2$02d</string>
-    <string name="a20_xac_nhan_ma">Verify code</string>
-    <string name="a20_ma_da_nhap">Code entered: %1$s</string>
-    <string name="a20_kiem_tra_thu_rac">Didn\'t get the code? Check your spam folder.</string>
+    <string name="a20_huong_dan">Enter the email you registered with to receive a password reset link.</string>
+    <string name="a20_gui_email">Send email</string>
+    <string name="a20_dang_gui">Sending…</string>
+    <string name="a20_da_gui">Password reset email sent. Check your inbox or spam folder.</string>
+    <string name="a20_loi_gui">Could not send the email. Check your connection and try again.</string>
+    <string name="a20_ve_dang_nhap">Back to sign in</string>
 </resources>

@@ -27,6 +27,20 @@
             app:srcCompat="@drawable/ic_image"
             app:tint="?attr/colorOutline" />
 
+        <!-- Ảnh thật của tour (D6) chồng lên hình giữ chỗ, bo góc 12dp giống nền giữ chỗ; chưa có ảnh thì ẩn -->
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/anhTourIV"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:contentDescription="@string/a01_anh_tour"
+            android:scaleType="centerCrop"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="@+id/anhIV"
+            app:layout_constraintEnd_toEndOf="@+id/anhIV"
+            app:layout_constraintStart_toStartOf="@+id/anhIV"
+            app:layout_constraintTop_toTopOf="@+id/anhIV"
+            app:shapeAppearance="?attr/shapeAppearanceCornerMedium" />
+
         <TextView
             android:id="@+id/tenTV"
             android:layout_width="0dp"

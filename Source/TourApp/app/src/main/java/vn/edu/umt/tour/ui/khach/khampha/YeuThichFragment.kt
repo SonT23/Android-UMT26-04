@@ -62,7 +62,8 @@ class YeuThichFragment : Fragment() {
             // Đổi từng dòng YeuThich trong Room thành TourMau để dùng lại TourAdapter của A02
             for (yt in dao.layTatCa()) {
                 val ngayLuu = getString(R.string.a21_luu_ngay, dinhDangNgay.format(Date(yt.luuLuc)))
-                yeuThich.add(TourMau(yt.maTour, yt.ten, yt.moTa, yt.gia, ngayLuu, true, true))
+                // Bảng yeu_thich không lưu ảnh: lấy ảnh đại diện từ lần đọc tour gần nhất ở A01, A02
+                yeuThich.add(TourMau(yt.maTour, yt.ten, yt.moTa, yt.gia, ngayLuu, true, true, anh = KhoTour.anhCuaTour(yt.maTour)))
             }
             yeuThichAdapter.notifyItemRangeInserted(0, yeuThich.size)
             yeuThichTabTV.text = getString(R.string.a21_tab_yeu_thich, yeuThich.size)
@@ -107,7 +108,7 @@ class YeuThichFragment : Fragment() {
         viewLifecycleOwner.lifecycleScope.launch {
             // Đổi từng dòng DaXem trong Room thành DaXemMau để dùng lại DaXemAdapter
             for (dx in daXemDao.layGanDay()) {
-                daXem.add(DaXemMau(dx.maTour, dx.ten, nhanThoiGian(dx.xemLuc)))
+                daXem.add(DaXemMau(dx.maTour, dx.ten, nhanThoiGian(dx.xemLuc), KhoTour.anhCuaTour(dx.maTour)))
             }
             daXemAdapter.notifyItemRangeInserted(0, daXem.size)
             luoiAdapter.notifyItemRangeInserted(0, daXem.size)

@@ -36,39 +36,20 @@ class DonAdapter(
     }
 
     override fun onBindViewHolder(holder: DonViewHolder, position: Int) {
+        val context = holder.itemView.context
         val don = danhSachDon[position]
         holder.tvMaDon.text = don.id
         holder.tvTenTour.text = don.tenTour
         holder.tvNgay.text = if (don.ngayDi > 0L) dinhDangNgay(don.ngayDi) else ""
-        holder.tvSoNguoi.text = if (don.soTreEm > 0L) {
-            "${don.soNguoiLon} người lớn, ${don.soTreEm} trẻ em"
-        } else {
-            "${don.soNguoiLon} người lớn"
-        }
+        holder.tvSoNguoi.text = KhoDatTour.dinhDangSoNguoi(
+            context,
+            don.soNguoiLon.toInt(),
+            don.soTreEm.toInt()
+        )
         holder.tvTongTien.text = dinhDangTien(don.tongTien)
 
-        when (don.trangThai) {
-            DonDat.CHO_XAC_NHAN -> {
-                holder.tvTrangThai.text = "Chờ xác nhận"
-                holder.tvTrangThai.setBackgroundResource(R.drawable.bg_nhan_xam)
-            }
-            DonDat.DA_XAC_NHAN -> {
-                holder.tvTrangThai.text = "Đã xác nhận"
-                holder.tvTrangThai.setBackgroundResource(R.drawable.bg_nhan_xanh_duong)
-            }
-            DonDat.HOAN_THANH -> {
-                holder.tvTrangThai.text = "Hoàn thành"
-                holder.tvTrangThai.setBackgroundResource(R.drawable.bg_nhan_xanh)
-            }
-            DonDat.DA_HUY -> {
-                holder.tvTrangThai.text = "Đã hủy"
-                holder.tvTrangThai.setBackgroundResource(R.drawable.bg_nhan_do)
-            }
-            else -> {
-                holder.tvTrangThai.text = don.trangThai
-                holder.tvTrangThai.setBackgroundResource(R.drawable.bg_nhan_xam)
-            }
-        }
+        holder.tvTrangThai.text = KhoDatTour.tenTrangThaiDon(context, don.trangThai)
+        holder.tvTrangThai.setBackgroundResource(KhoDatTour.nenTrangThaiDon(don.trangThai))
 
         holder.itemView.setOnClickListener { onClick(don) }
     }

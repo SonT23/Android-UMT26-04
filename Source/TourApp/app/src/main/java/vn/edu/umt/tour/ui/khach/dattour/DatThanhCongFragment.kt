@@ -25,34 +25,32 @@ class DatThanhCongFragment : Fragment() {
 
         val args = arguments
         if (args != null) {
-            val maDon = args.getString(ARG_MA_DON, "DH00124")
+            val maDon = args.getString(ARG_MA_DON, "")
             val tenTour = args.getString(ARG_TEN_TOUR, "")
             val ngayKhoiHanh = args.getString(ARG_NGAY_KHOI_HANH, "")
             val soNguoiLon = args.getInt(ARG_SO_NGUOI_LON, 1)
             val soTreEm = args.getInt(ARG_SO_TRE_EM, 0)
             val tongTien = args.getLong(ARG_TONG_TIEN, 0L)
 
-            view.findViewById<TextView>(R.id.tv_ma_don).text = "Mã đơn: $maDon"
+            if (maDon.isNotBlank()) {
+                view.findViewById<TextView>(R.id.tv_ma_don).text =
+                    getString(R.string.c_ma_don_fmt, maDon)
+            }
             if (tenTour.isNotBlank()) {
                 view.findViewById<TextView>(R.id.tv_ten_tour).text = tenTour
             }
             if (ngayKhoiHanh.isNotBlank()) {
                 view.findViewById<TextView>(R.id.tv_ngay_khoi_hanh).text = ngayKhoiHanh
             }
-            view.findViewById<TextView>(R.id.tv_so_nguoi).text = if (soTreEm > 0) {
-                "$soNguoiLon người lớn, $soTreEm trẻ em"
-            } else {
-                "$soNguoiLon người lớn"
-            }
+            view.findViewById<TextView>(R.id.tv_so_nguoi).text =
+                KhoDatTour.dinhDangSoNguoi(requireContext(), soNguoiLon, soTreEm)
             view.findViewById<TextView>(R.id.tv_tong_tien).text = dinhDangTien(tongTien)
         }
 
-        // Nối A05 -> A08 (Xem đơn của tôi)
         view.findViewById<Button>(R.id.btn_xem_don).setOnClickListener {
             moManHinhCon(DonCuaToiFragment())
         }
 
-        // Nút đóng và Về trang chủ
         view.findViewById<ImageView>(R.id.btn_close).setOnClickListener {
             quayLai()
         }
@@ -75,7 +73,7 @@ class DatThanhCongFragment : Fragment() {
             soNguoiLon: Int,
             soTreEm: Int,
             tongTien: Long,
-            maDon: String = "DH00124"
+            maDon: String
         ) = DatThanhCongFragment().apply {
             arguments = Bundle().apply {
                 putString(ARG_MA_DON, maDon)

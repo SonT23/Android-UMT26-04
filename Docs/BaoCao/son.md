@@ -1,0 +1,131 @@
+# Sơn — Module B: Khám phá tour
+
+> Phần của Sơn trong báo cáo. Cách điền: README.md cùng thư mục. Dòng bắt đầu bằng `>` là ghi chú, không đưa vào báo cáo.
+> Mô tả viết sẵn theo Proposal và PR; sửa lại cho đúng điều mình đã làm. Chỗ `[ĐIỀN: …]` điền xong thì xóa cả cặp ngoặc.
+
+## B1. Trang chủ (A01)
+
+**Trạng thái:** PR #49, #57 [chờ merge]
+
+**Mô tả:** Màn hình đầu tiên của phần khách: các điểm đến (cuộn ngang) và tour nổi bật đọc từ Firestore. Mỗi thẻ tour có ảnh, giá thấp nhất, nhãn lịch khởi hành và nút tim yêu thích.
+
+[ĐIỀN hình: A01 có danh sách điểm đến và tour có ảnh → hinh/b1-trang-chu.png]
+
+**Luồng sự kiện chính:**
+
+1. Khách đăng nhập, hoặc chọn “Xem tour không cần đăng nhập”, rồi vào tab Trang chủ.
+2. App đọc diem_den, tour, dot_khoi_hanh trên Firestore, hiện điểm đến và các tour được đánh dấu nổi bật; chưa tour nào nổi bật thì hiện mọi tour đang bán.
+3. Bấm một thẻ tour: mở A03 Chi tiết tour theo mã tour. Bấm tim: lưu hoặc bỏ yêu thích (B5).
+4. Mất mạng hoặc đọc lỗi: app báo không tải được dữ liệu.
+
+## B2. Tìm, lọc, sắp xếp tour (A02, Bộ lọc)
+
+**Trạng thái:** PR #30, #49
+
+**Mô tả:** Tìm tour theo tên hoặc điểm đến mà không cần gõ dấu (gõ “da lat” vẫn ra “Đà Lạt”). Bộ lọc theo điểm đến, khoảng giá, tháng khởi hành, số ngày; sắp xếp theo giá tăng, giá giảm hoặc ngày đi gần nhất.
+
+[ĐIỀN hình: A02 kết quả tìm “da lat” và bảng Bộ lọc → hinh/b2-tim.png]
+
+**Luồng sự kiện chính:**
+
+1. Khách gõ từ khóa rồi bấm tìm trên bàn phím: danh sách tour khớp hiện ra.
+2. Bấm chip Bộ lọc (hoặc chip điểm đến, tháng, số ngày, sắp xếp): mở bảng Bộ lọc, chọn điều kiện, nút Xem cho biết số tour khớp.
+3. Bấm Xem: kết quả gửi về A02 (setFragmentResult), chip ghi số mục đang lọc, ví dụ “Bộ lọc (2)”. Xóa lọc thì về danh sách đầy đủ.
+4. Xoay máy vẫn giữ từ khóa và bộ lọc. Bấm một tour: mở A03.
+
+## B3. Chi tiết tour (A03)
+
+**Trạng thái:** PR #22, #49, #52
+
+**Mô tả:** Hiện đầy đủ một tour theo mã: ảnh, giá, mô tả, lịch trình từng ngày và các đợt khởi hành sắp tới, mỗi đợt có nút Đặt. Từ đây khách thích, chia sẻ, xem bản đồ lịch trình.
+
+[ĐIỀN hình: A03 có lịch trình và đợt khởi hành → hinh/b3-chi-tiet-tour.png]
+
+**Luồng sự kiện chính:**
+
+1. Từ A01, A02 hoặc A21 bấm một tour: A03 đọc tour và các đợt của tour đó trên Firestore.
+2. Bấm Đặt ở một đợt: đã đăng nhập thì mở A04 Đặt tour (module C) kèm mã tour và mã đợt; chưa đăng nhập thì hiện hộp thoại “Cần đăng nhập”, chọn Đăng nhập thì mở A06.
+3. Tour đã bị xóa hoặc ẩn (mở lại từ Yêu thích, Đã xem): app báo rồi quay lại.
+4. Mỗi lần mở A03, tour được ghi vào Đã xem gần đây (B6).
+
+## B4. Lịch sử tìm và gợi ý khi gõ (Room)
+
+**Trạng thái:** PR #31
+
+**Mô tả:** Từ khóa đã tìm được lưu trong bảng lich_su_tim của Room trên máy. Khi gõ, ô tìm (AutoCompleteTextView) gợi ý từ lịch sử tìm, tên điểm đến và tên tour.
+
+[ĐIỀN hình: A02 có chip lịch sử và danh sách gợi ý → hinh/b4-lich-su-tim-va.png]
+
+**Luồng sự kiện chính:**
+
+1. Khách tìm một từ khóa: từ khóa được lưu vào lich_su_tim.
+2. Lần sau mở A02: các từ đã tìm hiện thành chip; bấm chip để tìm lại, bấm dấu x để xóa từ đó.
+3. Gõ vài chữ: danh sách gợi ý hiện ra, chọn một gợi ý để tìm ngay.
+4. Tắt app mở lại, lịch sử vẫn còn vì lưu trên máy.
+
+## B5. Yêu thích (Room)
+
+**Trạng thái:** PR #24
+
+**Mô tả:** Bấm tim ở thẻ tour hoặc ở A03 để lưu tour vào bảng yeu_thich của Room. Tab Yêu thích (A21) liệt kê các tour đã lưu, dùng được cả khi chưa đăng nhập.
+
+[ĐIỀN hình: A21 tab Yêu thích có vài tour → hinh/b5-yeu-thich.png]
+
+**Luồng sự kiện chính:**
+
+1. Bấm tim: tim tô đầy, tour được lưu; bấm lại thì bỏ lưu.
+2. Mở tab Yêu thích: hiện các tour đã lưu. Bấm tim ở đây thì tour bị xóa khỏi danh sách.
+3. Bấm một tour: mở A03.
+
+## B6. Đã xem gần đây (Room)
+
+**Trạng thái:** PR #29
+
+**Mô tả:** Mỗi lần mở A03, tour được ghi vào bảng da_xem kèm thời điểm xem. Tab Đã xem trong A21 hiện 20 tour xem gần nhất, mới nhất ở trên, có nút Xóa lịch sử.
+
+[ĐIỀN hình: A21 tab Đã xem → hinh/b6-da-xem-gan-day.png]
+
+**Luồng sự kiện chính:**
+
+1. Khách xem vài tour ở A03.
+2. Vào A21, chọn tab Đã xem: các tour hiện theo thứ tự xem gần nhất.
+3. Bấm Xóa lịch sử: danh sách trống, bảng da_xem bị xóa hết.
+
+## B7. Chia sẻ tour
+
+**Trạng thái:** PR #23
+
+**Mô tả:** Nút chia sẻ ở A03 gửi tên, mô tả và giá tour sang ứng dụng khác (Zalo, Messenger, Gmail…) bằng Intent ACTION_SEND.
+
+[ĐIỀN hình: bảng chọn ứng dụng chia sẻ → hinh/b7-chia-se-tour.png]
+
+**Luồng sự kiện chính:**
+
+1. Ở A03 bấm biểu tượng chia sẻ.
+2. Bảng chọn ứng dụng hiện ra (Intent.createChooser).
+3. Chọn một ứng dụng: nội dung giới thiệu tour đã được điền sẵn.
+
+## ★B8. Bản đồ lịch trình (A22), chức năng khó
+
+**Trạng thái:** Khó. PR #53
+
+**Mô tả:** Hiện lộ trình tour trên bản đồ OpenStreetMap bằng thư viện osmdroid (chưa học trên lớp, không cần khóa API): ghim các điểm dừng theo ngày, nối theo thứ tự đi, ghi khoảng cách giữa các điểm, nút Chỉ đường mở Google Maps. Tọa độ do quản trị chọn ở ★D8.
+
+[ĐIỀN hình: A22 tour Đà Lạt, ngày 2 có ghim và đường nối → hinh/b8-ban-do-lich-trinh.png]
+
+**Luồng sự kiện chính:**
+
+1. Ở A03 bấm “Xem bản đồ lịch trình”: A22 đọc tour.lichTrinh[].diemDung[] trên Firestore.
+2. Chip “Tất cả” hiện cả hành trình; chip “Ngày 1”, “Ngày 2”… chỉ hiện điểm dừng của ngày đó. Bản đồ tự thu phóng cho vừa các điểm; bấm ghim thì hiện tên và giờ.
+3. Danh sách bên dưới ghi giờ và khoảng cách (km) tới điểm trước, tính từ tọa độ.
+4. Bấm Chỉ đường: mở Google Maps chỉ đường từ vị trí hiện tại qua các điểm theo thứ tự.
+5. Ngày chưa có tọa độ thì báo chưa có điểm. Xoay ngang dùng bố cục riêng, không bị treo.
+
+## Công việc khác
+
+> Việc ngoài 8 chức năng, đưa vào bảng "Chi tiết các công việc". Mỗi dòng: `- Việc — Chú ý`.
+
+- Tạo repo, cấu trúc thư mục, hướng dẫn Git, ruleset; khung project TourApp — PR #1, #3
+- Khung Xem thử màn hình, hướng dẫn giao diện và điều hướng cho nhóm — PR #7, #12, #21
+- Thiết kế cấu trúc dữ liệu Firestore (Docs/Firestore.md) — PR #25 [+ PR mới 06/12]
+- Figma, layout module B — PR #6, #13

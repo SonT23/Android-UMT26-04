@@ -342,4 +342,103 @@ object KhoQuanTriDon {
         DonDat.DA_HUY -> R.drawable.bg_nhan_do
         else -> R.drawable.bg_nhan
     }
+
+    // ---------- E7: Xuất CSV ----------
+
+    /** Một ô của file CSV: có dấu phẩy, dấu ngoặc kép hoặc xuống dòng thì bọc trong "..." và nhân đôi dấu ". */
+    fun oCsv(giaTri: String): String =
+        if (giaTri.contains(',') || giaTri.contains('"') || giaTri.contains('\n')) {
+            "\"" + giaTri.replace("\"", "\"\"") + "\""
+        } else {
+            giaTri
+        }
+
+    /** Nội dung file CSV danh sách khách của một đợt: bỏ đơn đã hủy, sắp theo tên khách. */
+    fun taoCsvKhachCuaDot(donCuaDot: List<DonDat>, tieuDe: List<String>): String {
+        val ketQua = StringBuilder()
+        ketQua.append(tieuDe.joinToString(",") { oCsv(it) }).append("\r\n")
+        val conHieuLuc = donCuaDot
+            .filter { it.trangThai != DonDat.DA_HUY }
+            .sortedBy { it.tenKhach.lowercase() }
+        conHieuLuc.forEachIndexed { viTri, don ->
+            val dong = listOf(
+                (viTri + 1).toString(),
+                don.id,
+                don.tenKhach,
+                don.soDienThoai,
+                don.soNguoiLon.toString(),
+                don.soTreEm.toString(),
+                (don.tongTien - don.daThanhToan).toString(),
+                if (don.daCheckIn) "x" else "",
+                don.ghiChu
+            )
+            ketQua.append(dong.joinToString(",") { oCsv(it) }).append("\r\n")
+        }
+        return ketQua.toString()
+    }
+
+    // ---------- E8: Check-in bằng mã QR ----------
+
+    const val CHECK_IN_THANH_CONG = "THANH_CONG"
+    const val CHECK_IN_KHONG_CO_DON = "KHONG_CO_DON"
+    const val CHECK_IN_SAI_DOT = "SAI_DOT"
+    const val CHECK_IN_CHUA_XAC_NHAN = "CHUA_XAC_NHAN"
+    const val CHECK_IN_DON_DA_HUY = "DON_DA_HUY"
+    const val CHECK_IN_DA_CHECK_IN = "DA_CHECK_IN"
+
+    /** Kiểm tra một đơn có check-in được vào đợt maDot không. Không gọi Firestore nên viết unit test được. */
+    fun kiemTraCheckIn(don: DonDat?, maDot: String): String = when {
+        don == null -> CHECK_IN_KHONG_CO_DON
+        don.maDot != maDot -> CHECK_IN_SAI_DOT
+        don.trangThai == DonDat.DA_HUY -> CHECK_IN_DON_DA_HUY
+        don.trangThai == DonDat.CHO_XAC_NHAN -> CHECK_IN_CHUA_XAC_NHAN
+        don.daCheckIn -> CHECK_IN_DA_CHECK_IN
+        else -> CHECK_IN_THANH_CONG
+    }
+
+    /** Mã quét được có dùng làm id document được không (QR lạ có thể chứa "/" hoặc rỗng, document() sẽ báo lỗi). */
+    fun laMaDonHopLe(maDon: String): Boolean =
+        maDon.isNotBlank() && !maDon.contains('/') && maDon.length <= 100
+
+    /** E8: đọc đơn, kiểm tra, đúng thì đặt daCheckIn = true. Dùng giao dịch để 2 máy quét cùng lúc không ghi 2 lần. */
+    fun checkIn(maDon: String, maDot: String, xong: (String?, DonDat?, Exception?) -> Unit) {
+        if (!laMaDonHopLe(maDon)) {
+            xong(CHECK_IN_KHONG_CO_DON, null, null)
+            return
+        }
+        val donRef = db.collection(Collections.DON_DAT).document(maDon)
+        db.runTransaction { giaoDich ->
+            val snap = giaoDich.get(donRef)
+            val don = if (snap.exists()) snap.toObject(DonDat::class.java) else null
+            val ketQua = kiemTraCheckIn(don, maDot)
+            if (ketQua == CHECK_IN_THANH_CONG) {
+                giaoDich.update(donRef, "daCheckIn", true, "checkInLuc", System.currentTimeMillis())
+            }
+            Pair(ketQua, don)
+        }
+            .addOnSuccessListener { ketQua -> xong(ketQua.first, ketQua.second, null) }
+            .addOnFailureListener { loi -> xong(null, null, loi) }
+    }
+
+    /** E8: nghe các đơn của một đợt để đếm số khách đã đến. */
+    fun ngheDonCuaDot(maDot: String, xong: (List<DonDat>?, Exception?) -> Unit): ListenerRegistration =
+        db.collection(Collections.DON_DAT)
+            .whereEqualTo("maDot", maDot)
+            .addSnapshotListener { ketQua, loi ->
+                if (ketQua == null) {
+                    xong(null, loi)
+                } else {
+                    xong(ketQua.documents.mapNotNull { it.toObject(DonDat::class.java) }, null)
+                }
+            }
+
+    /** E8: (số khách đã đến, tổng số khách) của các đơn đã xác nhận hoặc hoàn thành. */
+    fun demKhachDaDen(donCuaDot: List<DonDat>): Pair<Long, Long> {
+        val canDen = donCuaDot.filter {
+            it.trangThai == DonDat.DA_XAC_NHAN || it.trangThai == DonDat.HOAN_THANH
+        }
+        val tong = canDen.sumOf { it.soNguoiLon + it.soTreEm }
+        val daDen = canDen.filter { it.daCheckIn }.sumOf { it.soNguoiLon + it.soTreEm }
+        return Pair(daDen, tong)
+    }
 }

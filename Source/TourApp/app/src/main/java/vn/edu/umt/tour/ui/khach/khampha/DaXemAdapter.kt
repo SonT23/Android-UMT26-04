@@ -3,6 +3,7 @@ package vn.edu.umt.tour.ui.khach.khampha
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import vn.edu.umt.tour.R
@@ -16,6 +17,7 @@ class DaXemAdapter(private val daXem: List<DaXemMau>) :
     inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val tenTV = itemView.findViewById<TextView>(R.id.tenTV)
         val thoiGianTV = itemView.findViewById<TextView>(R.id.thoiGianTV)
+        val anhTourIV = itemView.findViewById<ImageView>(R.id.anhTourIV)
 
         init {
             itemView.setOnClickListener {
@@ -37,5 +39,6 @@ class DaXemAdapter(private val daXem: List<DaXemMau>) :
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         holder.tenTV.text = daXem[position].ten
         holder.thoiGianTV.text = daXem[position].thoiGian
+        hienAnhTour(holder.anhTourIV, daXem[position].anh, ANH_NHO)
     }
 }

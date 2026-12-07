@@ -38,6 +38,10 @@ class ChiTietTourFragment : Fragment() {
     // Thẻ tour (tên, mô tả, giá) để lưu yêu thích và chia sẻ; null khi chưa đọc xong
     private var the: TourMau? = null
 
+    // Ảnh tour và vị trí ảnh đang xem (0 = ảnh đầu tiên)
+    private val cacAnh = ArrayList<String>()
+    private var anhDangXem = 0
+
     private val lichTrinh = ArrayList<LichTrinhMau>()
     private val cacDot = ArrayList<DotMau>()
     private lateinit var lichTrinhAdapter: LichTrinhAdapter
@@ -54,6 +58,11 @@ class ChiTietTourFragment : Fragment() {
 
         // Lấy mã tour màn hình trước gửi sang
         val maTour = requireArguments().getString(MA_TOUR)!!
+
+        // Xoay máy thì giữ ảnh đang xem
+        if (savedInstanceState != null) {
+            anhDangXem = savedInstanceState.getInt(ANH_DANG_XEM)
+        }
 
         // Trong lúc chờ Firestore: hiện "Đang tải…" ở chỗ tên tour, ẩn ô đếm ảnh
         view.findViewById<TextView>(R.id.tenTV).text = getString(R.string.khampha_dang_tai)
@@ -143,11 +152,19 @@ class ChiTietTourFragment : Fragment() {
         view.findViewById<TextView>(R.id.diaDiemTV).text =
             getString(R.string.the_mo_ta, tour.tenDiemDen, tour.soNgay, tour.soDem)
         view.findViewById<TextView>(R.id.giaTV).text = theTour.gia
-        // Có ảnh thì hiện ô đếm ảnh; chưa có ảnh thật (D6 làm sau) thì để ẩn
-        if (tour.anh.isNotEmpty()) {
-            val soAnhTV = view.findViewById<TextView>(R.id.soAnhTV)
-            soAnhTV.text = getString(R.string.a03_so_anh, 1, tour.anh.size)
-            soAnhTV.visibility = View.VISIBLE
+        // Ảnh tour (D6 của quản trị): hiện ảnh đang xem (xoay máy vẫn giữ), chạm ảnh để sang ảnh tiếp theo.
+        // Chưa có ảnh thì giữ hình giữ chỗ và ẩn ô đếm ảnh.
+        cacAnh.clear()
+        cacAnh.addAll(cacAnhHopLe(tour.anh))
+        if (anhDangXem >= cacAnh.size) {
+            anhDangXem = 0
+        }
+        hienAnhDangXem(view)
+        view.findViewById<ImageView>(R.id.anhTourIV).setOnClickListener {
+            if (cacAnh.size > 1) {
+                anhDangXem = (anhDangXem + 1) % cacAnh.size
+                hienAnhDangXem(view)
+            }
         }
 
         // B6: ghi tour này vào bảng da_xem (xem lại thì cập nhật thời điểm), chỉ giữ 20 tour mới nhất
@@ -193,6 +210,25 @@ class ChiTietTourFragment : Fragment() {
             .show()
     }
 
+    // Hiện ảnh thứ anhDangXem và ô đếm "2/3". Không có ảnh thì ẩn cả hai, lộ hình giữ chỗ bên dưới.
+    private fun hienAnhDangXem(view: View) {
+        val anhTourIV = view.findViewById<ImageView>(R.id.anhTourIV)
+        val soAnhTV = view.findViewById<TextView>(R.id.soAnhTV)
+        if (cacAnh.isEmpty()) {
+            hienAnhTour(anhTourIV, "", ANH_LON)
+            soAnhTV.visibility = View.GONE
+        } else {
+            hienAnhTour(anhTourIV, cacAnh[anhDangXem], ANH_LON)
+            soAnhTV.text = getString(R.string.a03_so_anh, anhDangXem + 1, cacAnh.size)
+            soAnhTV.visibility = View.VISIBLE
+        }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putInt(ANH_DANG_XEM, anhDangXem)
+    }
+
     // Tim đầy khi đã thích, tim rỗng khi chưa
     private fun veTim(yeuThichIV: ImageView) {
         if (yeuThich) {
@@ -204,6 +240,7 @@ class ChiTietTourFragment : Fragment() {
 
     companion object {
         private const val MA_TOUR = "ma_tour"
+        private const val ANH_DANG_XEM = "anh_dang_xem"
 
         // Màn hình khác mở A03 bằng: ChiTietTourFragment.newInstance(maTour)
         fun newInstance(maTour: String) = ChiTietTourFragment().apply {

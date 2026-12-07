@@ -10,6 +10,7 @@
     <string name="a01_thong_bao">Notifications</string>
     <string name="a01_yeu_thich">Save to favourites</string>
     <string name="a01_anh">Illustration</string>
+    <string name="a01_anh_tour">Tour photo</string>
 
     <!-- A02 Search -->
     <string name="a02_tieu_de">Search tours</string>
@@ -52,6 +53,7 @@
     <string name="a03_quay_lai">Back</string>
     <string name="a03_chia_se">Share tour</string>
     <string name="a03_so_anh">%1$d/%2$d</string>
+    <string name="a03_anh_tiep">Tour photo, tap to see the next one</string>
     <string name="a03_moi_nguoi_lon">per adult</string>
     <string name="a03_lich_trinh">ITINERARY</string>
     <string name="a03_xem_ban_do">View itinerary map</string>

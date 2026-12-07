@@ -27,8 +27,6 @@
     <string name="a06_mat_khau">Mật khẩu</string>
     <string name="a06_quen_mat_khau">Quên mật khẩu?</string>
     <string name="a06_dang_nhap">Đăng nhập</string>
-    <string name="a06_hoac">hoặc</string>
-    <string name="a06_dang_nhap_van_tay">Đăng nhập bằng vân tay</string>
     <string name="a06_chua_co_tai_khoan">Chưa có tài khoản?</string>
     <string name="a06_dang_ky">Đăng ký</string>
     <string name="a06_xem_tour">Xem tour không cần đăng nhập</string>
@@ -71,6 +69,10 @@
     <string name="a10_tieu_de">Tài khoản</string>
     <string name="a10_chua_dang_nhap">Đăng nhập để xem thông tin tài khoản</string>
     <string name="a10_doi_anh">Đổi ảnh đại diện</string>
+    <string name="a10_anh_dai_dien">Ảnh đại diện</string>
+    <string name="a10_khong_co_may_anh">Thiết bị chưa có ứng dụng máy ảnh.</string>
+    <string name="a10_can_quyen_may_anh">Hãy cấp quyền máy ảnh để chụp ảnh đại diện.</string>
+    <string name="a10_loi_luu_anh">Chưa lưu được ảnh đại diện. Hãy thử lại.</string>
     <string name="a10_thong_tin_ca_nhan">Thông tin cá nhân</string>
     <string name="a10_ho_ten">Họ và tên</string>
     <string name="a10_so_dien_thoai">Số điện thoại</string>
@@ -78,6 +80,15 @@
     <string name="a10_doi_mat_khau">Đổi mật khẩu</string>
     <string name="a10_cai_dat">Cài đặt</string>
     <string name="a10_dang_xuat">Đăng xuất</string>
+    <string name="a10_dang_tai">Đang tải thông tin tài khoản…</string>
+    <string name="a10_da_luu">Đã lưu thông tin tài khoản.</string>
+    <string name="a10_loi_luu">Chưa lưu được thông tin. Hãy thử lại.</string>
+    <string name="a10_mat_khau_cu">Mật khẩu hiện tại</string>
+    <string name="a10_mat_khau_moi">Mật khẩu mới</string>
+    <string name="a10_mat_khau_cu_sai">Mật khẩu hiện tại không đúng.</string>
+    <string name="a10_da_doi_mat_khau">Đã đổi mật khẩu.</string>
+    <string name="a10_loi_doi_mat_khau">Chưa đổi được mật khẩu. Hãy thử lại.</string>
+    <string name="a10_can_dang_nhap_lai">Hãy đăng nhập lại để đổi mật khẩu.</string>
 
     <!-- A19 Cài đặt -->
     <string name="a19_quay_lai">Quay lại</string>
@@ -97,21 +108,24 @@
     <string name="a19_bao_mat">Bảo mật</string>
     <string name="a19_van_tay">Mở khóa bằng vân tay</string>
     <string name="a19_van_tay_mo_ta">Không cần nhập mật khẩu khi mở lại</string>
+    <string name="a19_xac_nhan_van_tay">Xác nhận vân tay để bật mở khóa</string>
+    <string name="van_tay_khong_kha_dung">Thiết bị chưa hỗ trợ hoặc chưa thiết lập sinh trắc học.</string>
+    <string name="van_tay_mo_khoa">Mở khóa Đặt Tour</string>
+    <string name="van_tay_dung_mat_khau">Dùng mật khẩu</string>
     <string name="a19_phien_ban">Phiên bản 1.0.0</string>
+    <string name="a19_chon_ngon_ngu">Chọn ngôn ngữ</string>
+    <string name="a19_huy">Hủy</string>
+    <!-- Tên ngôn ngữ luôn viết bằng chính ngôn ngữ đó, không dịch -->
+    <string name="a19_tieng_viet" translatable="false">Tiếng Việt</string>
+    <string name="a19_tieng_anh" translatable="false">English</string>
 
-    <!-- A20 Quên mật khẩu (bước 2: nhập mã OTP) -->
+    <!-- A20 -->
     <string name="a20_quay_lai">Quay lại</string>
     <string name="a20_tieu_de">Quên mật khẩu</string>
-    <string name="a20_buoc_xong">Đã xong</string>
-    <string name="a20_so_buoc_2" translatable="false">2</string>
-    <string name="a20_so_buoc_3" translatable="false">3</string>
-    <string name="a20_buoc_email">Email</string>
-    <string name="a20_buoc_ma">Mã OTP</string>
-    <string name="a20_buoc_mat_khau">Mật khẩu mới</string>
-    <string name="a20_nhap_ma">Nhập mã xác nhận</string>
-    <string name="a20_da_gui_toi">Mã 6 số đã gửi tới %1$s</string>
-    <string name="a20_gui_lai_sau">Gửi lại mã sau %1$02d:%2$02d</string>
-    <string name="a20_xac_nhan_ma">Xác nhận mã</string>
-    <string name="a20_ma_da_nhap">Mã đã nhập: %1$s</string>
-    <string name="a20_kiem_tra_thu_rac">Không nhận được mã? Kiểm tra thư rác.</string>
+    <string name="a20_huong_dan">Nhập email đã đăng ký để nhận liên kết đặt lại mật khẩu.</string>
+    <string name="a20_gui_email">Gửi email</string>
+    <string name="a20_dang_gui">Đang gửi…</string>
+    <string name="a20_da_gui">Đã gửi email đặt lại mật khẩu. Hãy kiểm tra hộp thư đến hoặc thư rác.</string>
+    <string name="a20_loi_gui">Chưa gửi được email. Hãy kiểm tra kết nối và thử lại.</string>
+    <string name="a20_ve_dang_nhap">Về đăng nhập</string>
 </resources>
