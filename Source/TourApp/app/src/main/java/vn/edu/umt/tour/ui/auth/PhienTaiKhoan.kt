@@ -24,6 +24,7 @@ internal fun vaoPhanTaiKhoan(
 ) {
     val manHinh = if (hoSo.vaiTro == NguoiDung.QUAN_TRI) QuanTriActivity::class.java else KhachActivity::class.java
     activity.startActivity(Intent(activity, manHinh).apply {
+        flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         putExtra(EXTRA_UID_TAI_KHOAN, uid)
         if (daNhapMatKhau) putExtra(EXTRA_UID_DA_NHAP_MAT_KHAU, uid)
     })
