@@ -9,6 +9,8 @@ object CaiDatLuu {
     private const val TEN_FILE = "cai_dat"
     private const val GIAO_DIEN = "giao_dien"
     private const val NGON_NGU = "ngon_ngu"
+    private const val CAP_NHAT_DON = "cap_nhat_don"
+    private const val NHAC_LICH = "nhac_lich"
 
     // Chưa chọn lần nào thì theo giao diện của máy
     fun docGiaoDien(context: Context): Int {
@@ -28,6 +30,25 @@ object CaiDatLuu {
     fun luuNgonNgu(context: Context, ngonNgu: String) {
         context.getSharedPreferences(TEN_FILE, Context.MODE_PRIVATE).edit {
             putString(NGON_NGU, ngonNgu)
+        }
+    }
+
+    // Giữ mặc định bật như trên màn hình A19 cho người chưa chọn.
+    fun capNhatDonBat(context: Context): Boolean =
+        context.getSharedPreferences(TEN_FILE, Context.MODE_PRIVATE).getBoolean(CAP_NHAT_DON, true)
+
+    fun luuCapNhatDon(context: Context, daBat: Boolean) {
+        context.getSharedPreferences(TEN_FILE, Context.MODE_PRIVATE).edit {
+            putBoolean(CAP_NHAT_DON, daBat)
+        }
+    }
+
+    fun nhacLichBat(context: Context): Boolean =
+        context.getSharedPreferences(TEN_FILE, Context.MODE_PRIVATE).getBoolean(NHAC_LICH, true)
+
+    fun luuNhacLich(context: Context, daBat: Boolean) {
+        context.getSharedPreferences(TEN_FILE, Context.MODE_PRIVATE).edit {
+            putBoolean(NHAC_LICH, daBat)
         }
     }
 
