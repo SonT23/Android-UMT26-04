@@ -84,6 +84,20 @@ class CaiDatFragment : Fragment() {
             AppCompatDelegate.setDefaultNightMode(cheDo)
         }
 
+        val thongBaoDonSW = view.findViewById<MaterialSwitch>(R.id.thongBaoDonSW)
+        thongBaoDonSW.isSaveEnabled = false
+        thongBaoDonSW.isChecked = CaiDatLuu.capNhatDonBat(requireContext())
+        thongBaoDonSW.setOnCheckedChangeListener { _, daBat ->
+            CaiDatLuu.luuCapNhatDon(requireContext(), daBat)
+        }
+
+        val nhacLichSW = view.findViewById<MaterialSwitch>(R.id.nhacLichSW)
+        nhacLichSW.isSaveEnabled = false
+        nhacLichSW.isChecked = CaiDatLuu.nhacLichBat(requireContext())
+        nhacLichSW.setOnCheckedChangeListener { _, daBat ->
+            CaiDatLuu.luuNhacLich(requireContext(), daBat)
+        }
+
         val vanTaySW = view.findViewById<MaterialSwitch>(R.id.vanTaySW)
         vanTaySW.isSaveEnabled = false
         hienTrangThaiVanTay(vanTaySW)
