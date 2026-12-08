@@ -108,11 +108,19 @@ Mã đơn chính là id này: 20 ký tự chữ và số, **phân biệt chữ h
 | Collection | Khách | Quản trị |
 |---|---|---|
 | `nguoi_dung` | Tạo document của chính mình khi đăng ký (`vaiTro = KHACH`, `biKhoa = false`); đọc, sửa document của chính mình nhưng chỉ các trường `hoTen`, `soDienThoai`, `anhDaiDien` (A4, A5), không tự đổi `vaiTro`, `biKhoa` | Đọc tất cả; sửa `biKhoa` |
-| `diem_den`, `tour`, `dot_khoi_hanh` | Chỉ đọc (tour có `hienThi = true`) | Đọc, ghi |
-| `don_dat` | Tạo đơn mới; đọc đơn của mình; hủy đơn đang chờ xác nhận | Đọc, ghi tất cả |
+| `diem_den`, `tour`, `dot_khoi_hanh` | Chỉ đọc, kể cả khi chưa đăng nhập (tour chỉ đọc được khi `hienThi = true`). Riêng `dot_khoi_hanh.daDat`: được tăng khi đặt (C1), giảm khi hủy (C4), không vượt `tongCho` | Đọc, ghi |
+| `don_dat` | Tạo đơn mới cho chính mình, đúng giá của đợt, cùng lúc cộng chỗ cho đợt; đọc đơn của mình; hủy đơn đang chờ xác nhận và trả chỗ | Đọc, ghi tất cả |
 | `thanh_toan` | Không | Đọc, ghi |
 
-Bảng này là cơ sở để viết luật bảo mật Firestore ở tuần 9. Trước đó Firestore để ở chế độ thử nghiệm (hết hạn sau 30 ngày kể từ lúc tạo).
+Tài khoản bị khóa (`biKhoa = true`) vẫn đọc được hồ sơ của mình (để A3 báo "bị khóa") nhưng không đặt, hủy đơn được.
+
+## Luật bảo mật
+
+Luật viết theo bảng trên nằm ở [`LuatBaoMat/firestore.rules`](LuatBaoMat/firestore.rules). Chủ project áp dụng bằng cách: Firebase console → Firestore Database → **Rules** → dán toàn bộ file → **Publish**. Sửa luật thì sửa file trong repo trước (qua PR), rồi mới dán lại.
+
+- **Chạy thử trước khi dán:** [`LuatBaoMat/test_luat.py`](LuatBaoMat/test_luat.py) chạy luật trên Firestore Emulator (trên máy, không đụng project thật) với 67 trường hợp: mọi thao tác app đang làm phải được phép, các thao tác gian lận phải bị chặn. Cách chạy ghi ở đầu file.
+- **Sau khi áp dụng:** danh sách "Xem thử màn hình" mở màn hình quản trị (A11–A18, A23, D) khi chưa đăng nhập sẽ báo lỗi quyền. Đăng nhập tài khoản quản trị ở app trước rồi mới mở Xem thử.
+- **Chức năng mới đọc, ghi Firestore** (ví dụ ★C8 nghe `don_dat` của khách) phải lọc đúng như luật: khách luôn `whereEqualTo("maKhach", uid)`, không đọc cả collection.
 
 ## Dữ liệu chỉ lưu trên máy (Room, không lên Firestore)
 

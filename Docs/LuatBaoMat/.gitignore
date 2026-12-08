@@ -1,0 +1,2 @@
+# Log do Firestore Emulator sinh ra khi chạy test_luat.py
+*.log

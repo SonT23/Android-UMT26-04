@@ -1,0 +1,152 @@
+rules_version = '2';
+
+// Luật bảo mật Firestore của TourApp (project tourapp-934a7).
+// Dựa trên bảng "Ai đọc, ai ghi" trong Docs/Firestore.md và đúng các chỗ app đang đọc, ghi.
+// Cách áp dụng: Firebase console → Firestore Database → Rules → dán toàn bộ file này → Publish.
+// Chạy thử trên máy (Firestore Emulator): xem đầu file test_luat.py cùng thư mục.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- Hàm dùng chung ----------
+
+    function daDangNhap() {
+      return request.auth != null;
+    }
+
+    function laChinhMinh(uid) {
+      return daDangNhap() && request.auth.uid == uid;
+    }
+
+    function duongDan(collection, ma) {
+      return /databases/$(database)/documents/$(collection)/$(ma);
+    }
+
+    // Hồ sơ trong nguoi_dung của người đang đăng nhập.
+    function hoSo() {
+      return get(duongDan('nguoi_dung', request.auth.uid)).data;
+    }
+
+    // Có hồ sơ và không bị khóa (E5). Quản trị cũng là người dùng hợp lệ.
+    function laNguoiDungHopLe() {
+      return daDangNhap()
+        && exists(duongDan('nguoi_dung', request.auth.uid))
+        && hoSo().get('biKhoa', false) != true;
+    }
+
+    function laQuanTri() {
+      return laNguoiDungHopLe() && hoSo().vaiTro == 'QUAN_TRI';
+    }
+
+    // Lần ghi này chỉ đổi các trường trong danh sách.
+    function chiDoi(cacTruong) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(cacTruong);
+    }
+
+    // ---------- nguoi_dung: id = uid ----------
+
+    match /nguoi_dung/{uid} {
+      // A1, A3 đọc hồ sơ của mình; E3, E5 quản trị đọc tất cả.
+      allow read: if laChinhMinh(uid) || laQuanTri();
+
+      // A2 đăng ký: chỉ tạo hồ sơ của chính mình, luôn là khách, chưa bị khóa.
+      allow create: if laChinhMinh(uid)
+        && request.resource.data.keys().hasOnly(
+             ['hoTen', 'email', 'soDienThoai', 'vaiTro', 'biKhoa', 'anhDaiDien', 'taoLuc'])
+        && request.resource.data.vaiTro == 'KHACH'
+        && request.resource.data.biKhoa == false;
+
+      // A4, A5: khách sửa họ tên, số điện thoại, ảnh đại diện của mình, không tự đổi vaiTro, biKhoa.
+      // E5: quản trị chỉ khóa, mở tài khoản.
+      allow update: if (laChinhMinh(uid) && chiDoi(['hoTen', 'soDienThoai', 'anhDaiDien']))
+        || (laQuanTri() && chiDoi(['biKhoa']));
+
+      allow delete: if false;
+    }
+
+    // ---------- Dữ liệu tour: ai cũng xem được, chỉ quản trị sửa ----------
+
+    match /diem_den/{ma} {
+      allow read: if true;
+      allow write: if laQuanTri();
+    }
+
+    match /tour/{ma} {
+      // Khách (kể cả chưa đăng nhập) chỉ đọc tour đang hiện. A01, A02 lọc whereEqualTo("hienThi", true).
+      allow read: if resource == null || resource.data.hienThi == true || laQuanTri();
+      allow write: if laQuanTri();
+    }
+
+    match /dot_khoi_hanh/{ma} {
+      allow read: if true;
+      allow create, delete: if laQuanTri();
+
+      // Quản trị sửa mọi thứ (D4). Khách chỉ được đổi daDat trong lúc đặt (C1) hoặc hủy đơn (C4):
+      // không âm, không quá tongCho, và chỉ được tăng khi đợt đang MO.
+      allow update: if laQuanTri()
+        || (laNguoiDungHopLe()
+            && chiDoi(['daDat'])
+            && request.resource.data.daDat is int
+            && request.resource.data.daDat >= 0
+            && request.resource.data.daDat <= resource.data.tongCho
+            && (request.resource.data.daDat < resource.data.daDat
+                || resource.data.trangThai == 'MO'));
+    }
+
+    // ---------- don_dat: id tự sinh ----------
+
+    // C1: đơn mới đúng của người đặt, đúng trạng thái ban đầu, đúng giá của đợt,
+    // và cùng lúc đợt được cộng đúng số người (runTransaction trong KhoDatTour).
+    function donMoiHopLe() {
+      let don = request.resource.data;
+      let dotTruoc = get(duongDan('dot_khoi_hanh', don.maDot)).data;
+      let dotSau = getAfter(duongDan('dot_khoi_hanh', don.maDot)).data;
+      let soNguoi = don.soNguoiLon + don.soTreEm;
+      return don.keys().hasOnly(
+               ['maKhach', 'tenKhach', 'soDienThoai', 'maTour', 'tenTour', 'maDot', 'ngayDi',
+                'soNguoiLon', 'soTreEm', 'tongTien', 'daThanhToan', 'ghiChu', 'trangThai',
+                'datLuc', 'daCheckIn', 'checkInLuc'])
+        && don.maKhach == request.auth.uid
+        && don.trangThai == 'CHO_XAC_NHAN'
+        && don.daThanhToan == 0
+        && don.daCheckIn == false
+        && don.checkInLuc == 0
+        && don.soNguoiLon >= 0 && don.soTreEm >= 0 && soNguoi >= 1
+        && don.maTour == dotTruoc.maTour
+        && dotTruoc.trangThai == 'MO'
+        && don.tongTien == don.soNguoiLon * dotTruoc.giaNguoiLon + don.soTreEm * dotTruoc.giaTreEm
+        && dotSau.daDat == dotTruoc.daDat + soNguoi;
+    }
+
+    // C4: khách hủy đơn của mình khi còn CHO_XAC_NHAN, chỉ đổi trangThai, và trả lại chỗ cho đợt.
+    function khachHuyDon() {
+      let truoc = resource.data;
+      let dot = duongDan('dot_khoi_hanh', truoc.maDot);
+      let soNguoi = truoc.soNguoiLon + truoc.soTreEm;
+      return truoc.maKhach == request.auth.uid
+        && truoc.trangThai == 'CHO_XAC_NHAN'
+        && request.resource.data.trangThai == 'DA_HUY'
+        && chiDoi(['trangThai'])
+        && (!exists(dot)
+            || (get(dot).data.daDat >= soNguoi && getAfter(dot).data.daDat == get(dot).data.daDat - soNguoi)
+            || (get(dot).data.daDat < soNguoi && getAfter(dot).data.daDat == 0));
+    }
+
+    match /don_dat/{maDon} {
+      // C3, C4: khách đọc đơn của mình (A08 lọc whereEqualTo("maKhach", uid)). E1–E8: quản trị đọc tất cả.
+      allow read: if laQuanTri() || (daDangNhap() && resource.data.maKhach == request.auth.uid);
+      allow create: if laNguoiDungHopLe() && donMoiHopLe();
+      // E3, E4, E8: quản trị xác nhận, hủy, ghi thanh toán, check-in.
+      allow update: if laQuanTri() || (laNguoiDungHopLe() && khachHuyDon());
+      allow delete: if laQuanTri();
+    }
+
+    // ---------- thanh_toan: chỉ quản trị (E4) ----------
+
+    match /thanh_toan/{ma} {
+      allow read, write: if laQuanTri();
+    }
+
+    // Mọi collection khác: không ai đọc, ghi được (mặc định của Firestore khi không có match).
+  }
+}
