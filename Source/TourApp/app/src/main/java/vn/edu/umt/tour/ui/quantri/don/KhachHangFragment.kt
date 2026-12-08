@@ -39,10 +39,6 @@ class KhachHangFragment : Fragment() {
         adapter = KhachHangAdapter(danhSachHienThi)
         rv.adapter = adapter
 
-        adapter.onKhachClick = { khach ->
-            Toast.makeText(requireContext(), "Khách hàng: ${khach.hoTen}", Toast.LENGTH_SHORT).show()
-        }
-
         // E5: Bật/tắt công tắc đổi biKhoa trên Firestore
         adapter.onDoiKhoa = { khach, biKhoaMoi ->
             KhoQuanTriDon.capNhatKhoaKhachHang(khach.id, biKhoaMoi) { loi ->
