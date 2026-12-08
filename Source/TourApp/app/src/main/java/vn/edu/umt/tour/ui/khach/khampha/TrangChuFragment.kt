@@ -6,15 +6,18 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.Fragment
+import com.google.android.material.bottomnavigation.BottomNavigationView
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
 import vn.edu.umt.tour.data.local.AppDatabase
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import vn.edu.umt.tour.R
+import vn.edu.umt.tour.ui.khach.dattour.DonCuaToiFragment
 
 // A01 Trang chủ (B1): ô tìm nhanh, điểm đến cuộn ngang, tour nổi bật.
 // Điểm đến và tour đọc từ Firestore (KhoTour.kt); tim yêu thích đọc, ghi trong Room (B5).
+// Ô tìm nhanh, "Xem tất cả" và từng điểm đến mở A02 Tìm tour; chuông mở tab Đơn của tôi (A08).
 class TrangChuFragment : Fragment() {
 
     override fun onCreateView(
@@ -26,18 +29,48 @@ class TrangChuFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Điểm đến: danh sách ngang, đọc từ collection diem_den
-        val diemDen = ArrayList<String>()
+        // Ô tìm nhanh: mở A02 Tìm tour, bàn phím bật sẵn. "Xem tất cả": A02 với mọi tour.
+        view.findViewById<View>(R.id.timNhanhTV).setOnClickListener {
+            moManHinhCon(TimTourFragment.newInstance(moBanPhim = true))
+        }
+        view.findViewById<View>(R.id.xemTatCaTV).setOnClickListener {
+            moManHinhCon(TimTourFragment.newInstance())
+        }
+        // Chuông: sang tab Đơn của tôi để xem đơn đã được xác nhận chưa.
+        // Mở từ danh sách Xem thử thì không có thanh tab, mở A08 như một màn hình con.
+        view.findViewById<View>(R.id.thongBaoIV).setOnClickListener {
+            val thanhTab = requireActivity().findViewById<BottomNavigationView?>(R.id.thanhDuoiBNV)
+            if (thanhTab != null && thanhTab.menu.findItem(R.id.tabA08) != null) {
+                thanhTab.selectedItemId = R.id.tabA08
+            } else {
+                moManHinhCon(DonCuaToiFragment())
+            }
+        }
+
+        // Điểm đến: danh sách ngang, đọc từ collection diem_den. Bấm một điểm đến: A02 lọc sẵn nơi đó.
+        val diemDen = ArrayList<DiemDenMau>()
         val diemDenAdapter = DiemDenAdapter(diemDen)
         val diemDenRV = view.findViewById<RecyclerView>(R.id.diemDenRV)
         diemDenRV.layoutManager =
             LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
         diemDenRV.adapter = diemDenAdapter
+        diemDenAdapter.onDiemDenClick = { ten ->
+            moManHinhCon(TimTourFragment.newInstance(diemDen = ten))
+        }
+        // Ảnh cho ô điểm đến lấy từ danh sách tour; tour và điểm đến đọc song song nên
+        // bên nào về sau thì gắn ảnh lúc đó
+        val tatCaTour = ArrayList<TourMau>()
+        fun ganAnhDiemDen() {
+            if (diemDen.isEmpty() || tatCaTour.isEmpty()) return
+            for (muc in diemDen) muc.anh = anhDiemDen(muc.ten, tatCaTour)
+            diemDenAdapter.notifyItemRangeChanged(0, diemDen.size)
+        }
         KhoTour.layTenDiemDen { ketQua, _ ->
             // Màn hình đã đóng trong lúc chờ, hoặc đọc lỗi (báo lỗi một lần ở phần tour bên dưới)
             if (daDong() || ketQua == null) return@layTenDiemDen
-            diemDen.addAll(ketQua)
+            for (ten in ketQua) diemDen.add(DiemDenMau(ten))
             diemDenAdapter.notifyItemRangeInserted(0, ketQua.size)
+            ganAnhDiemDen()
         }
 
         // Tour nổi bật: danh sách dọc
@@ -54,6 +87,8 @@ class TrangChuFragment : Fragment() {
                 Toast.makeText(requireContext(), R.string.khampha_loi_tai, Toast.LENGTH_LONG).show()
                 return@layTourDangBan
             }
+            tatCaTour.addAll(ketQua)
+            ganAnhDiemDen()
             // Chỉ lấy tour được đánh dấu nổi bật; chưa tour nào được đánh dấu thì hiện tất cả
             for (tour in ketQua) {
                 if (tour.noiBat) tours.add(tour)
