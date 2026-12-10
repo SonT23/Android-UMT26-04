@@ -9,7 +9,7 @@
 
 **Mô tả:** Khách chọn số người lớn, trẻ em, nhập họ tên và số điện thoại; app tính tổng tiền và tạo đơn trong giao dịch Firestore để không vượt số chỗ còn lại.
 
-[ĐIỀN hình: chụp màn hình có dữ liệu thật → hinh/c1-dat-tour.png]
+![A04 điền thông tin demo và chọn số người](hinh/c1-dat-tour.png)
 
 **Luồng sự kiện chính:**
 
@@ -23,7 +23,7 @@
 
 **Mô tả:** Sau khi đặt, hiện mã đơn, số người và tổng tiền; từ đây xem đơn hoặc thêm vào Lịch.
 
-[ĐIỀN hình: chụp màn hình có dữ liệu thật → hinh/c2-dat-thanh-cong.png]
+![A05 đặt tour thành công với mã đơn và tổng tiền](hinh/c2-dat-thanh-cong.png)
 
 **Luồng sự kiện chính:**
 
@@ -37,7 +37,7 @@
 
 **Mô tả:** Danh sách đơn của khách đang đăng nhập, đọc từ don_dat trên Firestore.
 
-[ĐIỀN hình: chụp màn hình có dữ liệu thật → hinh/c3-don-cua-toi.png]
+![A08 hiển thị bốn đơn demo trên ba tour, có hai đơn cùng đợt](hinh/c3-don-cua-toi.png)
 
 **Luồng sự kiện chính:**
 
@@ -51,7 +51,7 @@
 
 **Mô tả:** Xem chi tiết một đơn; đơn đang chờ xác nhận thì hủy được, hủy xong trả lại chỗ cho đợt khởi hành.
 
-[ĐIỀN hình: chụp màn hình có dữ liệu thật → hinh/c4-chi-tiet.png]
+![A09 chi tiết đơn demo đang chờ xác nhận](hinh/c4-chi-tiet.png)
 
 **Luồng sự kiện chính:**
 
@@ -65,7 +65,7 @@
 
 **Mô tả:** Hiện mã QR chứa mã đơn để quản trị quét check-in (★E8).
 
-[ĐIỀN hình: chụp màn hình có dữ liệu thật → hinh/c5-ma-qr-cua-don.png]
+![QR đơn demo hiển thị trên màn hình A09](hinh/c5-ma-qr-cua-don.png)
 
 **Luồng sự kiện chính:**
 
@@ -103,7 +103,7 @@
 
 ## ★C8. Theo dõi đơn chạy nền, chức năng khó
 
-**Trạng thái:** Đang hoàn thiện trên nhánh `feature/c8-theo-doi-don`; chưa mở PR.
+**Trạng thái:** PR #81
 
 **Mô tả:** Room lưu trạng thái đã biết của từng đơn. Khi trạng thái Firestore đổi, app cập nhật Room, hủy lời nhắc nếu đơn bị hủy và gửi thông báo qua kênh cập nhật riêng. Phần khó là phối hợp dữ liệu cục bộ với Firestore realtime và worker chạy nền để chỉ báo khi trạng thái thực sự thay đổi, đồng thời không báo các đơn cũ ở lần đồng bộ đầu.
 
