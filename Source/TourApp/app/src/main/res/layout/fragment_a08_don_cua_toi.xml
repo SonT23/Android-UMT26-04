@@ -79,4 +79,14 @@
         android:clipToPadding="false"
         android:paddingBottom="16dp" />
 
+    <TextView
+        android:id="@+id/tv_trong"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:padding="32dp"
+        android:textAppearance="?attr/textAppearanceBodyLarge"
+        android:visibility="gone" />
+
 </LinearLayout>

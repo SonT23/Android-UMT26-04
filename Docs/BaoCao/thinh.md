@@ -1,11 +1,11 @@
 # Thịnh — Module C: Đặt tour, đơn của khách
 
 > Phần của Thịnh trong báo cáo. Cách điền: README.md cùng thư mục. Dòng bắt đầu bằng `>` là ghi chú, không đưa vào báo cáo.
-> Mô tả viết sẵn theo Proposal và PR; sửa lại cho đúng điều mình đã làm. Chỗ `[ĐIỀN: …]` điền xong thì xóa cả cặp ngoặc.
+> Mô tả viết theo Proposal và các PR đã có. Các dòng `[ĐIỀN hình: …]` được giữ lại để chèn ảnh sau.
 
 ## C1. Đặt tour (A04)
 
-**Trạng thái:** PR #39, #50, #58 [chờ merge]
+**Trạng thái:** PR #39, #50, #58
 
 **Mô tả:** Khách chọn số người lớn, trẻ em, nhập họ tên và số điện thoại; app tính tổng tiền và tạo đơn trong giao dịch Firestore để không vượt số chỗ còn lại.
 
@@ -13,9 +13,9 @@
 
 **Luồng sự kiện chính:**
 
-1. [ĐIỀN: người dùng làm gì → app hiện gì]
-2. [ĐIỀN: bước tiếp theo]
-3. [ĐIỀN: khi lỗi (mất mạng, nhập sai…) thì sao]
+1. Khách chọn đợt khởi hành và số lượng người; app cập nhật chỗ còn lại cùng tổng tiền.
+2. Khách nhập hoặc kiểm tra thông tin liên hệ, rồi xác nhận trong hộp thoại. App tạo đơn và cập nhật số chỗ trong cùng một giao dịch Firestore.
+3. Ô thông tin không hợp lệ sẽ hiện lỗi ngay dưới ô. Nếu mất mạng, thiếu quyền hoặc số chỗ vừa thay đổi, app báo lỗi và không xác nhận đặt thành công.
 
 ## C2. Đặt thành công (A05)
 
@@ -27,9 +27,9 @@
 
 **Luồng sự kiện chính:**
 
-1. [ĐIỀN: người dùng làm gì → app hiện gì]
-2. [ĐIỀN: bước tiếp theo]
-3. [ĐIỀN: khi lỗi (mất mạng, nhập sai…) thì sao]
+1. Sau khi Firestore tạo đơn thành công, app hiển thị mã đơn, tour, ngày khởi hành, số người và tổng tiền.
+2. Nếu công tắc nhắc lịch đang bật, app lên lịch nhắc bằng WorkManager; khách có thể mở danh sách đơn hoặc quay về trang chủ.
+3. Nếu đặt đơn thất bại, app ở lại biểu mẫu và hiển thị thông báo lỗi để khách có thể thử lại.
 
 ## C3. Đơn của tôi (A08)
 
@@ -41,9 +41,9 @@
 
 **Luồng sự kiện chính:**
 
-1. [ĐIỀN: người dùng làm gì → app hiện gì]
-2. [ĐIỀN: bước tiếp theo]
-3. [ĐIỀN: khi lỗi (mất mạng, nhập sai…) thì sao]
+1. App nghe các đơn có mã khách trùng với tài khoản đang đăng nhập và xếp đơn mới nhất lên đầu.
+2. Khách có thể lọc theo trạng thái; chọn một đơn sẽ mở màn hình chi tiết.
+3. Khi chưa có đơn hoặc bộ lọc không có kết quả, app hiện nội dung tương ứng. Lỗi mạng và quyền Firestore được đổi thành thông báo dễ hiểu.
 
 ## C4. Chi tiết, hủy đơn (A09)
 
@@ -55,13 +55,13 @@
 
 **Luồng sự kiện chính:**
 
-1. [ĐIỀN: người dùng làm gì → app hiện gì]
-2. [ĐIỀN: bước tiếp theo]
-3. [ĐIỀN: khi lỗi (mất mạng, nhập sai…) thì sao]
+1. Khách mở một đơn để xem trạng thái, mã QR, ngày đi, số người và tổng tiền.
+2. Đơn đang chờ xác nhận có thể được hủy sau khi khách xác nhận hộp thoại; Firestore cập nhật trạng thái và hoàn lại chỗ trong giao dịch.
+3. Đơn đã hủy không còn mã QR hay nút thêm vào Lịch; lịch nhắc bị hủy. Nếu giao dịch thất bại, app giữ nguyên đơn và báo lỗi.
 
 ## C5. Mã QR của đơn
 
-**Trạng thái:** [chưa làm]
+**Trạng thái:** PR #71
 
 **Mô tả:** Hiện mã QR chứa mã đơn để quản trị quét check-in (★E8).
 
@@ -69,9 +69,9 @@
 
 **Luồng sự kiện chính:**
 
-1. [ĐIỀN: người dùng làm gì → app hiện gì]
-2. [ĐIỀN: bước tiếp theo]
-3. [ĐIỀN: khi lỗi (mất mạng, nhập sai…) thì sao]
+1. Khi khách mở chi tiết đơn, app tạo mã QR chứa chính mã đơn Firestore.
+2. Nhân viên quản trị có thể quét mã để tra cứu đơn và thực hiện check-in.
+3. Nếu không tạo được mã QR, app hiện thông báo lỗi. Đơn đã hủy không hiển thị mã QR.
 
 ## C6. Thêm vào Lịch
 
@@ -83,13 +83,13 @@
 
 **Luồng sự kiện chính:**
 
-1. [ĐIỀN: người dùng làm gì → app hiện gì]
-2. [ĐIỀN: bước tiếp theo]
-3. [ĐIỀN: khi lỗi (mất mạng, nhập sai…) thì sao]
+1. Khách chọn Thêm vào Lịch; app mở ứng dụng Lịch bằng ACTION_INSERT với tên tour, ngày đi và khung giờ 07:00–18:00.
+2. Khách xem lại thông tin sự kiện trong ứng dụng Lịch và tự lưu.
+3. Nếu thiết bị không có ứng dụng Lịch, app thông báo để khách biết.
 
 ## C7. Nhắc lịch (WorkManager)
 
-**Trạng thái:** [chưa làm]
+**Trạng thái:** PR #71
 
 **Mô tả:** Thông báo nhắc khách trước ngày khởi hành.
 
@@ -97,23 +97,23 @@
 
 **Luồng sự kiện chính:**
 
-1. [ĐIỀN: người dùng làm gì → app hiện gì]
-2. [ĐIỀN: bước tiếp theo]
-3. [ĐIỀN: khi lỗi (mất mạng, nhập sai…) thì sao]
+1. Khi đơn được đặt, app tạo công việc một lần bằng WorkManager để nhắc lúc 08:00 sáng ngày trước khởi hành.
+2. Công tắc A19 cho phép khách bật hoặc tắt nhắc lịch; trên Android 13 trở lên app kiểm tra quyền thông báo trước khi gửi.
+3. Nếu đơn bị hủy, công việc nhắc được hủy. Worker cũng kiểm tra lại công tắc và quyền ngay trước khi gửi thông báo.
 
 ## ★C8. Theo dõi đơn chạy nền, chức năng khó
 
-**Trạng thái:** Khó. [chưa làm]
+**Trạng thái:** Đang hoàn thiện trên nhánh `feature/c8-theo-doi-don`; chưa mở PR.
 
-**Mô tả:** Báo cho khách khi trạng thái đơn trên Firestore thay đổi (xác nhận, hủy). [ĐIỀN: vì sao đây là chức năng khó: kỹ thuật chưa học, xử lý phức tạp…]
+**Mô tả:** Room lưu trạng thái đã biết của từng đơn. Khi trạng thái Firestore đổi, app cập nhật Room, hủy lời nhắc nếu đơn bị hủy và gửi thông báo qua kênh cập nhật riêng. Phần khó là phối hợp dữ liệu cục bộ với Firestore realtime và worker chạy nền để chỉ báo khi trạng thái thực sự thay đổi, đồng thời không báo các đơn cũ ở lần đồng bộ đầu.
 
 [ĐIỀN hình: chụp màn hình có dữ liệu thật → hinh/c8-theo-doi-don-chay.png]
 
 **Luồng sự kiện chính:**
 
-1. [ĐIỀN: người dùng làm gì → app hiện gì]
-2. [ĐIỀN: bước tiếp theo]
-3. [ĐIỀN: khi lỗi (mất mạng, nhập sai…) thì sao]
+1. Khi ứng dụng mở, listener Firestore cập nhật đơn realtime; khi ứng dụng chạy nền, worker có mạng kiểm tra lại danh sách đơn theo chu kỳ tối thiểu 15 phút.
+2. App so sánh trạng thái mới với Room. Lần đầu chỉ lưu mốc hiện tại; lần sau khi có thay đổi thì cập nhật Room và gửi thông báo nếu khách bật cập nhật đơn.
+3. Nếu đơn chuyển sang Đã hủy, app hủy nhắc lịch. Khi mất mạng, listener/worker thử đồng bộ lại sau; nếu khách chưa cấp quyền thông báo, trạng thái vẫn được lưu nhưng hệ thống không hiển thị thông báo.
 
 ## Công việc khác
 

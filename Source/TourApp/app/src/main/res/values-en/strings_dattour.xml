@@ -1,12 +1,67 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="a05_dat_thanh_cong">Booking successful!</string>
+    <string name="a05_ma_don_hang">Your booking ID is #HD12345</string>
+    <string name="a05_tour">Tour</string>
+    <string name="a05_Ngay_khoi_hanh">Departure date</string>
+    <string name="a05_Tong_thanh_toan">Total</string>
+    <string name="a05_So_nguoi">Guests</string>
+    <string name="a05_xem_don_cua_toi">View my bookings</string>
+    <string name="a05_ve_trang_chu">Go to home</string>
+    <string name="a05_mau_ten_tour">Explore Ha Long Bay</string>
+    <string name="a05_mau_ngay_khoi_hanh">20/11/2026</string>
+    <string name="a05_mau_so_nguoi">2 adults</string>
+    <string name="a05_mau_tong_tien">5,000,000 VND</string>
+    <string name="a09_Chi_tiet_don">Booking details</string>
+    <string name="a09_Da_xac_nhan">Confirmed</string>
+    <string name="a09_Huong_dan_checkin">Show this code to staff at check-in</string>
+    <string name="a09_Tour">Tour</string>
+    <string name="a09_ngay_khoi_hanh">Departure date</string>
+    <string name="a09_so_nguoi">Guests</string>
+    <string name="a09_tong_thanh_toan">Total</string>
+    <string name="a09_them_vao_lịch">Add to Calendar</string>
+    <string name="a09_huy_don">Cancel booking</string>
+    <string name="a09_ho_tro">Need help? Call 1900 1234</string>
+    <string name="a08_don_cua_toi">My bookings</string>
+    <string name="a08_tat_ca">All</string>
+    <string name="a08_cho_xac_nhan">Pending</string>
+    <string name="a08_da_xac_nhan">Confirmed</string>
+    <string name="a08_hoan_thanh">Completed</string>
+    <string name="a08_da_huy">Cancelled</string>
+    <string name="a08_tong_thanh_toan">Total</string>
+    <string name="a04_dat_tour">Book a tour</string>
+    <string name="a04_ngay_khoi_hanh">Departure date</string>
+    <string name="a04_So_luong_khach">Number of guests</string>
+    <string name="a04_thong_tin_lien_he">Contact information</string>
+    <string name="a04_tong_thanh_toan">Total</string>
+    <string name="a04_thanh_toan">Payment</string>
+    <string name="a04_xac_nhan_dat_tour">Confirm booking</string>
+    <string name="a04_con_5_cho">5 seats left</string>
+    <string name="a04_so_nguoi">GUESTS</string>
+    <string name="a04_nguoi_lon">Adults</string>
+    <string name="a04_tre_em">Children</string>
+    <string name="a04_ho_ten">Full name</string>
+    <string name="a04_so_dien_thoai">Phone number</string>
+    <string name="a04_ghi_chu_them">Additional notes</string>
+    <string name="a04_tam_tinh">Subtotal</string>
+    <string name="a04_giam_gia">Discount</string>
+    <string name="a04_tong_tien">Total amount</string>
+
     <string name="c_dang_tai">Loading…</string>
     <string name="c_khoi_hanh_fmt">Departure: %1$s</string>
     <string name="c_con_cho_fmt">%1$d seats left</string>
     <string name="c_het_cho">Sold out</string>
     <string name="c_ma_don_fmt">Booking ID: %1$s</string>
     <string name="c_so_nguoi_lon_fmt">%1$d adults</string>
-    <string name="c_so_nguoi_day_du_fmt">%1$d adults, %2$d children</string>
+    <string name="c_so_nguoi_day_du_fmt">%1$s, %2$s</string>
+    <plurals name="c_so_nguoi_lon_plurals">
+        <item quantity="one">%d adult</item>
+        <item quantity="other">%d adults</item>
+    </plurals>
+    <plurals name="c_so_tre_em_plurals">
+        <item quantity="one">%d child</item>
+        <item quantity="other">%d children</item>
+    </plurals>
 
     <string name="c_trang_thai_cho_xac_nhan">Pending</string>
     <string name="c_trang_thai_da_xac_nhan">Confirmed</string>
@@ -40,6 +95,9 @@
     <string name="c_loi_huy_don_fmt">Cancellation failed: %1$s</string>
     <string name="c_loi_khong_xac_dinh">Unknown error</string>
     <string name="c_chua_co_don">No bookings yet</string>
+    <string name="c_khong_co_don_loc">No bookings with this status</string>
+    <string name="c_loi_mat_mang">No network connection, please try again</string>
+    <string name="c_loi_khong_co_quyen">You do not have permission to do this</string>
     <string name="c_da_huy_don_fmt">Cancelled booking %1$s</string>
 
     <string name="c_lich_mo_ta_fmt">Booking ID: %1$s - %2$s</string>
@@ -54,4 +112,8 @@
     <string name="c_nhac_lich_noi_dung">Tour %1$s (Booking ID: %2$s) departs tomorrow.</string>
     <string name="c_nhac_lich_da_dat">Reminder scheduled for 1 day before departure</string>
     <string name="c_nhac_lich_khong_co_quyen">Notification permission is required for departure reminders</string>
+    <string name="c_cap_nhat_don_kenh_ten">Booking updates</string>
+    <string name="c_cap_nhat_don_kenh_mo_ta">Notifications when a booking status changes</string>
+    <string name="c_cap_nhat_don_tieu_de">Booking status updated</string>
+    <string name="c_cap_nhat_don_noi_dung">Tour %1$s is now: %2$s</string>
 </resources>

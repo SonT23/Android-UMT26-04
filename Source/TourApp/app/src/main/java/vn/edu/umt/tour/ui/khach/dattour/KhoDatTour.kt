@@ -3,6 +3,7 @@ package vn.edu.umt.tour.ui.khach.dattour
 import android.content.Context
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.FirebaseFirestoreException
 import com.google.firebase.firestore.ListenerRegistration
 import vn.edu.umt.tour.R
 import vn.edu.umt.tour.data.Collections
@@ -189,11 +190,18 @@ object KhoDatTour {
     // ---------- Hàm định dạng dùng chung (đọc từ strings_dattour.xml) ----------
 
     fun dinhDangSoNguoi(context: Context, soNguoiLon: Int, soTreEm: Int): String =
-        if (soTreEm > 0) {
-            context.getString(R.string.c_so_nguoi_day_du_fmt, soNguoiLon, soTreEm)
-        } else {
-            context.getString(R.string.c_so_nguoi_lon_fmt, soNguoiLon)
-        }
+        if (soTreEm > 0) context.getString(
+            R.string.c_so_nguoi_day_du_fmt,
+            context.resources.getQuantityString(R.plurals.c_so_nguoi_lon_plurals, soNguoiLon, soNguoiLon),
+            context.resources.getQuantityString(R.plurals.c_so_tre_em_plurals, soTreEm, soTreEm)
+        ) else context.resources.getQuantityString(R.plurals.c_so_nguoi_lon_plurals, soNguoiLon, soNguoiLon)
+
+    /** Chuyển các lỗi Firestore thường gặp thành nội dung thân thiện để hiển thị. */
+    fun thongBaoLoi(context: Context, loi: Exception?): String = when ((loi as? FirebaseFirestoreException)?.code) {
+        FirebaseFirestoreException.Code.UNAVAILABLE -> context.getString(R.string.c_loi_mat_mang)
+        FirebaseFirestoreException.Code.PERMISSION_DENIED -> context.getString(R.string.c_loi_khong_co_quyen)
+        else -> loi?.localizedMessage ?: context.getString(R.string.c_loi_khong_xac_dinh)
+    }
 
     fun tenTrangThaiDon(context: Context, trangThai: String): String = when (trangThai) {
         DonDat.CHO_XAC_NHAN -> context.getString(R.string.c_trang_thai_cho_xac_nhan)
