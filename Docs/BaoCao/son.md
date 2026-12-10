@@ -5,18 +5,19 @@
 
 ## B1. Trang chủ (A01)
 
-**Trạng thái:** PR #49, #57 [chờ merge]
+**Trạng thái:** PR #49, #57, #74
 
-**Mô tả:** Màn hình đầu tiên của phần khách: các điểm đến (cuộn ngang) và tour nổi bật đọc từ Firestore. Mỗi thẻ tour có ảnh, giá thấp nhất, nhãn lịch khởi hành và nút tim yêu thích.
+**Mô tả:** Màn hình đầu tiên của phần khách: các điểm đến (cuộn ngang) và tour nổi bật đọc từ Firestore. Mỗi thẻ tour có ảnh, giá thấp nhất, nhãn lịch khởi hành và nút tim yêu thích. Ô điểm đến lấy ảnh của tour đầu tiên đi tới điểm đó.
 
-[ĐIỀN hình: A01 có danh sách điểm đến và tour có ảnh → hinh/b1-trang-chu.png]
+![A01 Trang chủ: điểm đến có ảnh và tour nổi bật](hinh/b1-trang-chu.jpg)
 
 **Luồng sự kiện chính:**
 
 1. Khách đăng nhập, hoặc chọn “Xem tour không cần đăng nhập”, rồi vào tab Trang chủ.
 2. App đọc diem_den, tour, dot_khoi_hanh trên Firestore, hiện điểm đến và các tour được đánh dấu nổi bật; chưa tour nào nổi bật thì hiện mọi tour đang bán.
 3. Bấm một thẻ tour: mở A03 Chi tiết tour theo mã tour. Bấm tim: lưu hoặc bỏ yêu thích (B5).
-4. Mất mạng hoặc đọc lỗi: app báo không tải được dữ liệu.
+4. Bấm một điểm đến: mở A02 đã lọc sẵn điểm đến đó. Bấm ô tìm: mở A02 và bật bàn phím. Bấm “Xem tất cả”: mở A02 với mọi tour. Bấm chuông: sang tab Đơn của tôi.
+5. Mất mạng hoặc đọc lỗi: app báo không tải được dữ liệu.
 
 ## B2. Tìm, lọc, sắp xếp tour (A02, Bộ lọc)
 
@@ -24,7 +25,7 @@
 
 **Mô tả:** Tìm tour theo tên hoặc điểm đến mà không cần gõ dấu (gõ “da lat” vẫn ra “Đà Lạt”). Bộ lọc theo điểm đến, khoảng giá, tháng khởi hành, số ngày; sắp xếp theo giá tăng, giá giảm hoặc ngày đi gần nhất.
 
-[ĐIỀN hình: A02 kết quả tìm “da lat” và bảng Bộ lọc → hinh/b2-tim.png]
+![A02 gõ “da lat” không dấu vẫn ra 2 tour Đà Lạt](hinh/b2-tim.jpg) ![Bộ lọc: chọn tháng 12, sắp xếp giá tăng dần](hinh/b2-bo-loc.jpg)
 
 **Luồng sự kiện chính:**
 
@@ -39,7 +40,7 @@
 
 **Mô tả:** Hiện đầy đủ một tour theo mã: ảnh, giá, mô tả, lịch trình từng ngày và các đợt khởi hành sắp tới, mỗi đợt có nút Đặt. Từ đây khách thích, chia sẻ, xem bản đồ lịch trình.
 
-[ĐIỀN hình: A03 có lịch trình và đợt khởi hành → hinh/b3-chi-tiet-tour.png]
+![A03 ảnh tour (1/2), giá, lịch trình và đợt khởi hành](hinh/b3-chi-tiet-tour.jpg) ![A03 mở chi tiết Ngày 2, hai đợt khởi hành có nút Đặt](hinh/b3-lich-trinh-mot-ngay.jpg)
 
 **Luồng sự kiện chính:**
 
@@ -54,7 +55,7 @@
 
 **Mô tả:** Từ khóa đã tìm được lưu trong bảng lich_su_tim của Room trên máy. Khi gõ, ô tìm (AutoCompleteTextView) gợi ý từ lịch sử tìm, tên điểm đến và tên tour.
 
-[ĐIỀN hình: A02 có chip lịch sử và danh sách gợi ý → hinh/b4-lich-su-tim-va.png]
+![A02 ô tìm trống: chip lịch sử tìm, mới nhất trước](hinh/b4-lich-su-tim.jpg) ![Gõ “nh”: gợi ý từ lịch sử, điểm đến, tên tour](hinh/b4-goi-y-khi-go.jpg)
 
 **Luồng sự kiện chính:**
 
@@ -69,7 +70,7 @@
 
 **Mô tả:** Bấm tim ở thẻ tour hoặc ở A03 để lưu tour vào bảng yeu_thich của Room. Tab Yêu thích (A21) liệt kê các tour đã lưu, dùng được cả khi chưa đăng nhập.
 
-[ĐIỀN hình: A21 tab Yêu thích có vài tour → hinh/b5-yeu-thich.png]
+![A21 tab Yêu thích có 3 tour đã lưu](hinh/b5-yeu-thich.jpg)
 
 **Luồng sự kiện chính:**
 
@@ -83,7 +84,7 @@
 
 **Mô tả:** Mỗi lần mở A03, tour được ghi vào bảng da_xem kèm thời điểm xem. Tab Đã xem trong A21 hiện 20 tour xem gần nhất, mới nhất ở trên, có nút Xóa lịch sử.
 
-[ĐIỀN hình: A21 tab Đã xem → hinh/b6-da-xem-gan-day.png]
+![A21 tab Đã xem gần đây, tour mới xem nằm trước](hinh/b6-da-xem-gan-day.jpg)
 
 **Luồng sự kiện chính:**
 
@@ -97,7 +98,7 @@
 
 **Mô tả:** Nút chia sẻ ở A03 gửi tên, mô tả và giá tour sang ứng dụng khác (Zalo, Messenger, Gmail…) bằng Intent ACTION_SEND.
 
-[ĐIỀN hình: bảng chọn ứng dụng chia sẻ → hinh/b7-chia-se-tour.png]
+![Bảng chia sẻ của Android với nội dung giới thiệu tour điền sẵn](hinh/b7-chia-se-tour.jpg)
 
 **Luồng sự kiện chính:**
 
@@ -111,7 +112,7 @@
 
 **Mô tả:** Hiện lộ trình tour trên bản đồ OpenStreetMap bằng thư viện osmdroid (chưa học trên lớp, không cần khóa API): ghim các điểm dừng theo ngày, nối theo thứ tự đi, ghi khoảng cách giữa các điểm, nút Chỉ đường mở Google Maps. Tọa độ do quản trị chọn ở ★D8.
 
-[ĐIỀN hình: A22 tour Đà Lạt, ngày 2 có ghim và đường nối → hinh/b8-ban-do-lich-trinh.png]
+![A22 cả hành trình Đà Lạt 3 ngày 2 đêm, khoảng cách giữa các điểm](hinh/b8-ban-do-ca-hanh-trinh.jpg) ![A22 chọn Ngày 2: ghim, đường nối, giờ và khoảng cách](hinh/b8-ban-do-ngay-2.jpg)
 
 **Luồng sự kiện chính:**
 
