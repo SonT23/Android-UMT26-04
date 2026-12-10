@@ -54,12 +54,19 @@ class TimTourFragment : Fragment() {
     private lateinit var thangChip: Chip
     private lateinit var soNgayChip: Chip
 
+    // Mở từ ô tìm nhanh của A01 thì bật bàn phím một lần, quay lại từ A03 không bật nữa
+    private var daBatBanPhim = false
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // Xoay máy thì Fragment bị tạo lại: lấy lại bộ lọc đã cất trong onSaveInstanceState
         val daCat = savedInstanceState?.getBundle(BO_LOC)
         if (daCat != null) {
             boLoc = BoLoc.tuBundle(daCat)
+            daBatBanPhim = true
+        } else {
+            // Lần đầu mở: A01 có thể gửi sẵn một điểm đến để lọc (bấm ô điểm đến)
+            boLoc.diemDen = arguments?.getString(ARG_DIEM_DEN) ?: ""
         }
     }
 
@@ -169,6 +176,16 @@ class TimTourFragment : Fragment() {
         // Nút X xóa chữ trong ô tìm (TextWatcher tự lọc lại)
         view.findViewById<ImageView>(R.id.xoaIV).setOnClickListener {
             timET.setText("")
+        }
+
+        // Mở từ ô tìm nhanh của A01: đặt con trỏ vào ô tìm và bật bàn phím
+        if (!daBatBanPhim && arguments?.getBoolean(ARG_MO_BAN_PHIM) == true) {
+            daBatBanPhim = true
+            timET.requestFocus()
+            timET.post {
+                val imm = requireContext().getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+                imm.showSoftInput(timET, InputMethodManager.SHOW_IMPLICIT)
+            }
         }
 
         // Bấm chip nào hay chữ sắp xếp cũng mở bảng Bộ lọc, gửi kèm bộ lọc và từ khóa đang dùng
@@ -301,5 +318,18 @@ class TimTourFragment : Fragment() {
 
     companion object {
         private const val BO_LOC = "bo_loc"
+        private const val ARG_DIEM_DEN = "diem_den"
+        private const val ARG_MO_BAN_PHIM = "mo_ban_phim"
+
+        // A01 mở A02 làm màn hình con: lọc sẵn một điểm đến, hoặc bật bàn phím để gõ ngay.
+        // Tab Tìm tour vẫn tạo bằng TimTourFragment() như cũ (không lọc, không bật bàn phím).
+        fun newInstance(diemDen: String = "", moBanPhim: Boolean = false): TimTourFragment {
+            val manHinh = TimTourFragment()
+            manHinh.arguments = Bundle().apply {
+                putString(ARG_DIEM_DEN, diemDen)
+                putBoolean(ARG_MO_BAN_PHIM, moBanPhim)
+            }
+            return manHinh
+        }
     }
 }

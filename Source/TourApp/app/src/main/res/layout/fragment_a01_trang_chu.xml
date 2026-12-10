@@ -30,19 +30,22 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/xinChaoTV" />
 
+    <!-- Chuông: mở tab Đơn của tôi (A08), nơi xem trạng thái đơn. Vùng bấm 48dp, biểu tượng vẫn 24dp. -->
     <ImageView
         android:id="@+id/thongBaoIV"
-        android:layout_width="24dp"
-        android:layout_height="24dp"
-        android:layout_marginEnd="@dimen/space_m"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginEnd="@dimen/space_xs"
+        android:background="?attr/selectableItemBackgroundBorderless"
         android:contentDescription="@string/a01_thong_bao"
+        android:padding="12dp"
         app:layout_constraintBottom_toBottomOf="@+id/tieuDeTV"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@+id/xinChaoTV"
         app:srcCompat="@drawable/ic_notifications"
         app:tint="?attr/colorOnSurface" />
 
-    <!-- Ô tìm nhanh: bấm vào sẽ chuyển sang A02 Tìm tour (nối sau) -->
+    <!-- Ô tìm nhanh: bấm vào mở A02 Tìm tour, bàn phím bật sẵn -->
     <TextView
         android:id="@+id/timNhanhTV"
         android:layout_width="0dp"
@@ -51,6 +54,9 @@
         android:layout_marginTop="@dimen/space_m"
         android:layout_marginEnd="@dimen/space_m"
         android:background="@drawable/bg_o_tim"
+        android:clickable="true"
+        android:focusable="true"
+        android:foreground="?attr/selectableItemBackground"
         android:drawablePadding="@dimen/space_s"
         android:gravity="center_vertical"
         android:paddingStart="@dimen/space_m"
@@ -80,7 +86,9 @@
         android:id="@+id/xemTatCaTV"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginEnd="@dimen/space_m"
+        android:layout_marginEnd="@dimen/space_s"
+        android:background="?attr/selectableItemBackground"
+        android:padding="@dimen/space_s"
         android:text="@string/a01_xem_tat_ca"
         android:textAppearance="?attr/textAppearanceLabelLarge"
         android:textColor="?attr/colorPrimary"

@@ -56,4 +56,16 @@ class KhoTourTest {
         val sapTheoNgay = locTour(listOf(chuaCoLich, coLich), "", BoLoc(sapXep = BoLoc.NGAY_GAN_NHAT))
         assertEquals(listOf("T01", "T05"), sapTheoNgay.map { it.ma })
     }
+
+    @Test
+    fun anhDiemDen_layAnhCuaTourDauTienCoAnh_khongCoThiRong() {
+        val tours = listOf(
+            TourMau("T01", "Đà Lạt 3 ngày", "", "", "", false, diemDen = "Đà Lạt"),                 // chưa có ảnh
+            TourMau("T05", "Đà Lạt săn mây", "", "", "", false, diemDen = "Đà Lạt", anh = "anh-T05"),
+            TourMau("T02", "Nha Trang", "", "", "", false, diemDen = "Nha Trang", anh = "anh-T02")
+        )
+        assertEquals("anh-T05", anhDiemDen("Đà Lạt", tours))
+        assertEquals("anh-T02", anhDiemDen("Nha Trang", tours))
+        assertEquals("", anhDiemDen("Sa Pa", tours))
+    }
 }
