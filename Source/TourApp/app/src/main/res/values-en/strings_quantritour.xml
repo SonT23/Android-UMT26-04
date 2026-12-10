@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bản tiếng Anh của module D: Quản trị tour (Phúc). Cùng tên chuỗi với values/strings_quantritour.xml. -->
+<resources>
+    <!-- A12 Điểm đến -->
+    <string name="a12_tieu_de">Destinations</string>
+    <string name="a12_quay_lai">Back</string>
+    <string name="a12_them">Add destination</string>
+    <string name="a12_tuy_chon">Options</string>
+    <string name="a12_anh">Destination photo</string>
+    <string name="a12_mo_ta_dong">%1$s, tours: %2$d</string>
+    <string name="a12_sua_xoa">Edit or delete: %1$s</string>
+
+    <!-- A12 Sửa điểm đến -->
+    <string name="a12_sua_tieu_de">Edit destination</string>
+    <string name="a12_ten_diem_den">Destination name</string>
+    <string name="a12_tinh_thanh">Province or city</string>
+    <string name="a12_mo_ta">Description</string>
+    <string name="a12_vi_tri_ban_do">Location on map</string>
+    <string name="a12_chon_tren_ban_do">Pick on map</string>
+    <string name="a12_huy">Cancel</string>
+    <string name="a12_luu">Save</string>
+    <string name="a12_loi_ten">Please enter a destination name</string>
+    <string name="a12_da_luu">Destination %1$s saved</string>
+    <string name="a12_them_tieu_de">Add destination</string>
+    <string name="a12_chua_chon_vi_tri">No location selected</string>
+    <string name="a12_da_them">Destination %1$s added</string>
+    <string name="a12_loi_trung_ten">A destination with this name already exists in this province</string>
+
+    <!-- D1 Sửa, xóa điểm đến ở A12 -->
+    <string name="a12_menu_sua">Edit</string>
+    <string name="a12_menu_xoa">Delete</string>
+    <string name="a12_xoa_hoi">Delete destination %1$s?</string>
+    <string name="a12_xoa_giai_thich">A deleted destination can no longer be chosen when creating a tour.</string>
+    <string name="a12_xoa_dong_y">Delete</string>
+    <string name="a12_xoa_khong">No</string>
+    <string name="a12_da_xoa">Destination %1$s deleted</string>
+    <string name="a12_khong_xoa_duoc">%1$s still has tours (%2$d), so it cannot be deleted</string>
+
+    <!-- A13 Danh sách tour -->
+    <string name="a13_tieu_de">Tours</string>
+    <string name="a13_them_tour">Add tour</string>
+    <string name="a13_tuy_chon">Options</string>
+    <string name="a13_tim">Search by tour name</string>
+    <string name="a13_tat_ca">All</string>
+    <string name="a13_dang_hien">Visible</string>
+    <string name="a13_dang_an">Hidden</string>
+    <string name="a13_noi_bat">Featured</string>
+    <string name="a13_so_dot">Open departures: %1$d</string>
+    <string name="a13_anh">Tour photo</string>
+    <string name="a13_khong_co">No matching tours</string>
+    <string name="a13_menu_tour">Edit, departures, hide or show: %1$s</string>
+    <string name="a13_menu_tren">Destinations</string>
+
+    <!-- A15 Đợt khởi hành -->
+    <string name="a15_tieu_de">Departures</string>
+    <string name="a15_quay_lai">Back</string>
+    <string name="a15_xuat_danh_sach">Export guest list</string>
+    <string name="a15_tat_ca">All</string>
+    <string name="a15_dang_mo">Open</string>
+    <string name="a15_da_dong">Closed</string>
+    <string name="a15_da_huy">Cancelled</string>
+    <string name="a15_mo">Open</string>
+    <string name="a15_sua">Edit</string>
+    <string name="a15_dong_dot">Close departure</string>
+    <string name="a15_huy_dot">Cancel departure</string>
+    <string name="a15_them_dot">Add departure</string>
+    <string name="a15_da_dat">Booked %1$d/%2$d seats</string>
+    <string name="a15_da_dat_con">Booked %1$d/%2$d seats, %3$d left</string>
+    <string name="a15_khong_co">No departures</string>
+    <string name="a15_sua_dot">Edit departure %1$s</string>
+
+    <!-- A14 Thêm, sửa tour -->
+    <string name="a14_tieu_de">Edit tour</string>
+    <string name="a14_quay_lai">Back</string>
+    <string name="a14_luu">Save</string>
+    <string name="a14_luu_nhap">Draft saved at 14:05. Offline, it will be sent when the connection is back.</string>
+    <string name="a14_anh">PHOTOS</string>
+    <string name="a14_anh_tour">Tour photo</string>
+    <string name="a14_dai_dien">Cover</string>
+    <string name="a14_them_anh">Add photo</string>
+    <string name="a14_thong_tin">DETAILS</string>
+    <string name="a14_ten_tour">Tour name</string>
+    <string name="a14_diem_den">Destination</string>
+    <string name="a14_so_ngay">Days</string>
+    <string name="a14_so_dem">Nights</string>
+    <string name="a14_noi_bat">Featured on home page</string>
+    <string name="a14_hien_cho_khach">Show tour to customers</string>
+    <string name="a14_lich_trinh">ITINERARY</string>
+    <string name="a14_keo_doi_thu_tu">Drag to reorder</string>
+    <string name="a14_tuy_chon_ngay">Day options</string>
+    <string name="a14_them_ngay">Add day</string>
+    <string name="a14_ngay_so">Day %1$d</string>
+    <string name="a14_ngay_moi">Untitled</string>
+    <string name="a14_loi_ten">Please enter a tour name</string>
+    <string name="a14_loi_so_dem">Nights cannot be more than days</string>
+    <string name="a14_da_luu">Tour %1$s saved</string>
+
+    <!-- D5 Lịch trình: sửa, xóa, kéo thả ngày ở A14 -->
+    <string name="a14_menu_sua">Edit</string>
+    <string name="a14_menu_xoa">Delete</string>
+    <string name="a14_sua_ngay">Edit day %1$d</string>
+    <string name="a14_tieu_de_ngay">Day title</string>
+    <string name="a14_loi_tieu_de_ngay">Please enter a title</string>
+    <string name="a14_luu_ngay">Save</string>
+    <string name="a14_huy">Cancel</string>
+    <string name="a14_xoa_ngay_hoi">Delete day %1$d?</string>
+    <string name="a14_xoa_ngay_giai_thich">%1$s. The following days will be renumbered.</string>
+    <string name="a14_xoa">Delete</string>
+    <string name="a14_da_xoa_ngay">Day %1$d deleted</string>
+    <string name="a14_can_mot_ngay">The itinerary needs at least one day</string>
+
+    <!-- A24 Chọn vị trí -->
+    <string name="a24_quay_lai">Back</string>
+    <string name="a24_tim">Search for an address or place</string>
+    <string name="a24_goi_y">Drag the map to place the pin</string>
+    <string name="a24_ghim">Location pin</string>
+    <string name="a24_vi_tri_cua_toi">Go to my location</string>
+    <string name="a24_vi_tri_diem_den">Destination location</string>
+    <string name="a24_dung_vi_tri">Use this location</string>
+    <string name="a24_vi_tri_tap_trung">Meeting point</string>
+    <string name="a24_vi_tri_diem_dung">Stop location</string>
+    <string name="a24_chua_co_ten">Selected location</string>
+    <string name="a24_dang_tim_ten">Looking up place name…</string>
+    <string name="a24_khong_tim_thay">No results for \"%1$s\"</string>
+    <string name="a24_can_quyen_vi_tri">Location permission is needed to go to your location</string>
+    <string name="a24_bat_dinh_vi">Could not get your location. Turn on location and try again.</string>
+
+    <!-- Tiện ích nạp dữ liệu mẫu lên Firestore -->
+    <string name="nap_tieu_de">Load sample data to Firestore</string>
+    <string name="nap_mo_ta">Writes %1$s (fake demo data). IDs are fixed, so pressing again does not create duplicates and only overwrites the sample documents.</string>
+    <string name="nap_nut">Load sample data</string>
+    <string name="nap_xong">Done. Open Firebase Console, Firestore Database to view it.</string>
+    <string name="nap_loi">Could not load: %1$s</string>
+
+    <!-- D1, D2, D3 đọc, ghi Firestore -->
+    <string name="d_loi_doc">Could not read data: %1$s</string>
+    <string name="d_loi_ghi">Could not save: %1$s</string>
+    <string name="d_khong_con">This item no longer exists (it may have just been deleted)</string>
+    <string name="a13_mo_ta_dong">%1$s, %2$dD%3$dN</string>
+    <string name="a13_menu_sua">Edit</string>
+    <string name="a13_menu_dot">Departures</string>
+    <string name="a13_menu_an">Hide tour</string>
+    <string name="a13_menu_hien">Show tour</string>
+    <string name="a13_da_an">Tour %1$s hidden</string>
+    <string name="a13_da_hien">Tour %1$s shown</string>
+    <string name="a14_them_tieu_de">Add tour</string>
+    <string name="a14_loi_so_ngay">Days must be at least 1</string>
+    <string name="a14_chua_co_diem_den">No destinations yet. Add one in A12 first.</string>
+
+    <!-- D4: đợt khởi hành trên Firestore -->
+    <string name="a15_ngay_di_ve">%1$s to %2$s</string>
+    <string name="a15_gia">Adult %1$s, child %2$s</string>
+    <string name="a15_hoi_dong">Close departure %1$s?</string>
+    <string name="a15_hoi_dong_giai_thich">A closed departure no longer accepts bookings.</string>
+    <string name="a15_hoi_huy">Cancel departure %1$s?</string>
+    <string name="a15_hoi_huy_giai_thich">A cancelled departure is no longer shown to customers.</string>
+    <string name="a15_khong">No</string>
+    <string name="a15_da_dong_dot">Departure %1$s closed</string>
+    <string name="a15_da_huy_dot">Departure %1$s cancelled</string>
+    <string name="a15_loi_huy_co_khach">This departure already has %1$d booked seats, so it can only be closed, not cancelled</string>
+    <string name="a15_them_tieu_de">Add departure</string>
+    <string name="a15_sua_tieu_de">Edit departure</string>
+    <string name="a15_ngay_di_ve_nhan">Start and end dates</string>
+    <string name="a15_chon_ngay">Choose start and end dates</string>
+    <string name="a15_gia_nguoi_lon">Adult price</string>
+    <string name="a15_gia_tre_em">Child price</string>
+    <string name="a15_tong_cho">Total seats</string>
+    <string name="a15_da_co_dat">%1$d seats already booked</string>
+    <string name="a15_trang_thai">Status</string>
+    <string name="a15_loi_thieu_ngay">Please choose start and end dates</string>
+    <string name="a15_loi_ngay_ve">End date cannot be before start date</string>
+    <string name="a15_loi_gia_nguoi_lon">Adult price must be greater than 0</string>
+    <string name="a15_loi_gia_tre_em">Child price must be from 0 up to the adult price</string>
+    <string name="a15_loi_tong_cho">Total seats must be at least 1</string>
+    <string name="a15_loi_it_hon_da_dat">%1$d seats are already booked; total seats cannot be lower</string>
+    <string name="a15_da_luu">Departure saved</string>
+
+    <!-- D7: nháp khi mất mạng (A14) -->
+    <string name="a14_nhap_cho_gui">Draft saved at %1$s. Offline, it will be sent when the connection is back.</string>
+    <string name="a14_nhap_chua_luu">Draft from %1$s is open. Tap Save to write it to Firestore, or tap here to discard it.</string>
+    <string name="a14_da_luu_nhap">Offline: draft saved, it will be sent automatically when the connection is back</string>
+    <string name="a14_bo_nhap_hoi">Discard draft?</string>
+    <string name="a14_bo_nhap_giai_thich">Changes in the draft will be lost and the screen will reload the data from Firestore.</string>
+    <string name="a14_bo_nhap">Discard draft</string>
+
+    <!-- D6: ảnh tour (A14) -->
+    <string name="a14_them_anh_tu">Add tour photo</string>
+    <string name="a14_chup_anh">Take photo</string>
+    <string name="a14_chon_tu_may">Choose from device</string>
+    <string name="a14_toi_da_anh">Each tour can have up to %1$d photos. Remove some before adding more.</string>
+    <string name="a14_dat_dai_dien">Set as cover photo</string>
+    <string name="a14_xoa_anh">Delete photo</string>
+    <string name="a14_da_xoa_anh">Photo deleted. Tap Save to write it to Firestore.</string>
+    <string name="a14_khong_doc_anh">Could not read this photo</string>
+    <string name="a14_chup">Capture</string>
+    <string name="a14_doi_camera">Switch front and back camera</string>
+    <string name="a14_can_quyen_camera">Camera permission is needed to take tour photos</string>
+    <string name="a14_khong_mo_camera">Could not open the camera</string>
+    <string name="a14_loi_chup">Could not take photo: %1$s</string>
+
+    <!-- D8: điểm tập trung của tour (A14) -->
+    <string name="a14_diem_tap_trung">MEETING POINT</string>
+    <string name="a14_chua_chon_tap_trung">No meeting point selected</string>
+    <string name="a14_chon_tren_ban_do">Pick on map</string>
+    <string name="a14_menu_diem_dung">Stops</string>
+    <string name="a14_ten_tap_trung">Meeting point name</string>
+    <string name="a14_so_diem_dung">Stops: %1$d</string>
+
+    <!-- D8: A14 Điểm dừng của một ngày -->
+    <string name="a14dd_tieu_de">Stops on day %1$d</string>
+    <string name="a14dd_goi_y">Stops are sorted by time. Changes are written to Firestore when you tap Save on the tour page.</string>
+    <string name="a14dd_trong">No stops yet. Tap Add stop and pick a location on the map.</string>
+    <string name="a14dd_them">Add stop</string>
+    <string name="a14dd_tuy_chon">Stop options</string>
+    <string name="a14dd_menu_sua">Edit name, time</string>
+    <string name="a14dd_menu_doi_vi_tri">Change location</string>
+    <string name="a14dd_menu_xoa">Delete</string>
+    <string name="a14dd_diem_moi">New stop</string>
+    <string name="a14dd_sua_diem">Edit stop</string>
+    <string name="a14dd_ten">Stop name</string>
+    <string name="a14dd_gio">Time, e.g. 08:00</string>
+    <string name="a14dd_loi_ten">Please enter a stop name</string>
+    <string name="a14dd_loi_gio">Time format 08:00 (00:00 to 23:59)</string>
+    <string name="a14dd_xoa_hoi">Delete stop %1$s?</string>
+    <string name="a14dd_da_xoa">%1$s deleted</string>
+</resources>
