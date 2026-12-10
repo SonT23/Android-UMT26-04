@@ -6,32 +6,69 @@
     <string name="e_title_khach_hang">Customer Management</string>
     <string name="e_title_quet_qr">QR Check-in</string>
 
+    <!-- A11 stat cards -->
+    <string name="e_don_cho_xac_nhan">Pending orders</string>
+    <string name="e_don_da_xac_nhan">Confirmed orders</string>
+    <string name="e_doanh_thu_thang">Monthly revenue</string>
+    <string name="e_dot_khoi_hanh">Departures (next 7 days)</string>
+    <string name="e_doanh_thu_theo_thang">Monthly revenue</string>
+    <string name="e_tour_ban_chay">Top-selling tours</string>
+    <string name="e_don_label">orders</string>
+    <string name="e_don_gan_day">Recent Orders</string>
+
+    <!-- Common -->
     <string name="e_tong_don">Total Orders</string>
     <string name="e_cho_xu_ly">Pending</string>
     <string name="e_da_xac_nhan">Confirmed</string>
+    <string name="e_hoan_thanh">Completed</string>
+    <string name="e_da_huy">Cancelled</string>
     <string name="e_doanh_thu">Revenue</string>
-    <string name="e_don_gan_day">Recent Orders</string>
-
-    <string name="e_tim_kiem_don">Search order ID, customer name...</string>
-    <string name="e_tim_kiem_khach">Search name, phone, email...</string>
     <string name="e_tat_ca">All</string>
-    <string name="e_cho_duyet">Pending</string>
 
+    <!-- A16 Order List -->
+    <string name="e_tim_kiem_don">Search order ID, customer name...</string>
+    <string name="e_khach">guests</string>
+
+    <!-- A18 Customer Management -->
+    <string name="e_tim_kiem_khach">Search name, phone, email...</string>
+    <string name="e_hoat_dong">Active</string>
+    <string name="e_bi_khoa">Locked</string>
+    <string name="e_so_don_bi_khoa">0 orders, locked</string>
+
+    <!-- A17 Process Order -->
     <string name="e_chi_tiet_don">Order Details</string>
+    <string name="e_khach_hang_title">Customer</string>
+    <string name="e_tour_dot_khoi_hanh">Tour &amp; departure</string>
+    <string name="e_thanh_toan">Payment</string>
+    <string name="e_tong_tien">Total Amount:</string>
+    <string name="e_da_thanh_toan">Paid</string>
+    <string name="e_so_tien_ghi_nhan">Amount to record (VND)</string>
+    <string name="e_ghi_nhan_thanh_toan">Record payment</string>
+    <string name="e_btn_xac_nhan">Confirm Order</string>
+    <string name="e_btn_huy">Cancel order</string>
+    <string name="e_btn_goi_dien">Call</string>
+    <string name="e_btn_nhan_tin">Message</string>
+
+    <!-- Legacy keys kept for compatibility -->
     <string name="e_ma_don">Order ID:</string>
     <string name="e_khach_hang">Customer:</string>
     <string name="e_sdt">Phone:</string>
     <string name="e_ten_tour">Tour Name:</string>
     <string name="e_so_luong_ve">Tickets:</string>
-    <string name="e_tong_tien">Total Amount:</string>
     <string name="e_trang_thai">Status:</string>
-
-    <string name="e_btn_xac_nhan">Confirm Order</string>
     <string name="e_btn_tu_choi">Reject Order</string>
     <string name="e_btn_lien_he">Contact Customer</string>
+    <string name="e_cho_duyet">Pending</string>
 
+    <!-- A23 QR Check-in -->
     <string name="e_qr_huong_dan">Point camera at customer ticket QR code to check-in</string>
+    <string name="e_check_in_thanh_cong">Check-in successful!</string>
     <string name="e_qr_nhap_thu_cong">Enter ticket code manually</string>
+    <string name="e_xem_danh_sach_check_in">View checked-in list</string>
+    <string name="e_dot_khoi_hanh_title">Departure</string>
+    <string name="a23_nhap_ma_don">Enter order ID</string>
+    <string name="a23_hint_ma_don">Order ID (case-sensitive)</string>
+    <string name="a23_ma_don_trong">Enter an order ID to view details</string>
 
     <!-- A11: revenue chart labels -->
     <string name="a11_nam">2026</string>
@@ -98,7 +135,6 @@
     </string-array>
 
     <!-- E8: QR check-in (A23) -->
-    <string name="a23_hint_ma_don">Order ID (case-sensitive)</string>
     <string name="a23_da_den">Checked in %1$d/%2$d guests</string>
     <string name="a23_can_quyen_camera">Camera permission is required to scan QR. You can still enter the code manually.</string>
     <string name="a23_check_in_ok">%1$s · %2$d guests</string>

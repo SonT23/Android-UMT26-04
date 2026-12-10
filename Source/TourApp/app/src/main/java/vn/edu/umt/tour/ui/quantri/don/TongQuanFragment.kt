@@ -81,10 +81,6 @@ class TongQuanFragment : Fragment() {
             val soDot = KhoQuanTriDon.demDotKhoiHanh7NgayToi(danhSachDot)
             view.findViewById<TextView>(R.id.soDotKhoiHanhTV).text = soDot.toString()
         }
-
-        view.findViewById<View>(R.id.btnThongBao).setOnClickListener {
-            Toast.makeText(requireContext(), "Thông báo", Toast.LENGTH_SHORT).show()
-        }
     }
 
     override fun onDestroyView() {
