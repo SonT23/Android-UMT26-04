@@ -15,7 +15,6 @@
         android:required="false" />
 
 
-    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
 
     <!-- C7: Nhắc lịch khởi hành trước 1 ngày -->
