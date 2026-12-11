@@ -79,7 +79,7 @@
 
 **Mô tả:** Mở ứng dụng Lịch với sự kiện điền sẵn tên tour, thời gian đi và về (Intent ACTION_INSERT).
 
-[ĐIỀN hình: chụp màn hình có dữ liệu thật → hinh/c6-them-vao-lich.png]
+![Sự kiện khởi hành Nha Trang đã lưu trong Calendar](hinh/c6-them-vao-lich.png)
 
 **Luồng sự kiện chính:**
 
