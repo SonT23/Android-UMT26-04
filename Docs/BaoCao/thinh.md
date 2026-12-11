@@ -37,7 +37,7 @@
 
 **Mô tả:** Danh sách đơn của khách đang đăng nhập, đọc từ don_dat trên Firestore.
 
-![A08 hiển thị bốn đơn demo trên ba tour, có hai đơn cùng đợt](hinh/c3-don-cua-toi.png)
+![A08 hiển thị danh sách và trạng thái các đơn đặt tour](hinh/c3-don-cua-toi.png)
 
 **Luồng sự kiện chính:**
 
@@ -93,7 +93,7 @@
 
 **Mô tả:** Thông báo nhắc khách trước ngày khởi hành.
 
-[ĐIỀN hình: chụp màn hình có dữ liệu thật → hinh/c7-nhac-lich.png]
+![Thông báo nhắc khởi hành C7 trên máy ảo, kiểm thử với độ trễ 10 giây](hinh/c7-nhac-lich.png)
 
 **Luồng sự kiện chính:**
 
