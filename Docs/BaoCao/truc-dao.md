@@ -1,7 +1,7 @@
 # Trúc Đào — Module E: Quản trị đơn, khách, thống kê
 
 > Phần của Trúc Đào trong báo cáo. Cách điền: README.md cùng thư mục. Dòng bắt đầu bằng `>` là ghi chú, không đưa vào báo cáo.
-> Mô tả và luồng sự kiện chính đã điền theo code Module E; chỉ còn thiếu ảnh chụp màn hình có dữ liệu thật.
+> Hình chụp trên máy ảo với dữ liệu thật trên Firestore ngày 11/12/2026.
 
 ## E1. Tổng quan và biểu đồ (A11)
 
@@ -9,7 +9,7 @@
 
 **Mô tả:** Màn hình tổng quan quản trị đọc thời gian thực từ `don_dat` và `dot_khoi_hanh` để tính 4 chỉ số (đơn chờ xác nhận, đơn đã xác nhận, doanh thu tháng hiện tại, số đợt khởi hành đang mở trong 7 ngày tới), vẽ biểu đồ thanh ngang doanh thu 6 tháng gần nhất và liệt kê tối đa 5 tour bán chạy.
 
-[ĐIỀN hình: chụp màn hình có dữ liệu thật → hinh/e1-tong-quan-va-bieu.png]
+![A11 tổng quan số đơn, biểu đồ doanh thu 6 tháng và tour bán chạy](hinh/e1-tong-quan-va-bieu-do.png)
 
 **Luồng sự kiện chính:**
 
@@ -24,7 +24,7 @@
 
 **Mô tả:** Danh sách toàn bộ đơn đặt tour đọc thời gian thực từ `don_dat`, sắp đơn mới nhất lên đầu. Hỗ trợ tìm kiếm ngay khi gõ theo mã đơn, tên khách hoặc số điện thoại, và lọc theo chip trạng thái.
 
-[ĐIỀN hình: chụp màn hình có dữ liệu thật → hinh/e2-danh-sach-don.png]
+![A16 danh sách đơn đặt tour với các trạng thái Chờ xác nhận, Đã xác nhận và Đã hủy](hinh/e2-danh-sach-don.png)
 
 **Luồng sự kiện chính:**
 
@@ -39,7 +39,7 @@
 
 **Mô tả:** Xem chi tiết một đơn đặt tour (thông tin khách kèm email từ `nguoi_dung`, tour, đợt, số người, tổng tiền, đã thanh toán) và thực hiện xác nhận hoặc hủy đơn bằng giao dịch Firestore (`runTransaction`); khi hủy thì tự động trả lại số chỗ cho đợt khởi hành tương ứng.
 
-[ĐIỀN hình: chụp màn hình có dữ liệu thật → hinh/e3-xu-ly-don.png]
+![A17 chi tiết đơn đặt tour sau khi xác nhận](hinh/e3-xu-ly-don.png)
 
 **Luồng sự kiện chính:**
 
@@ -54,7 +54,7 @@
 
 **Mô tả:** Quản trị nhập số tiền khách đã thanh toán ngay trên màn hình A17; app kiểm tra hợp lệ rồi chạy giao dịch Firestore để vừa thêm bản ghi mới vào `thanh_toan`, vừa cộng dồn vào trường `daThanhToan` của đơn trong `don_dat`.
 
-[ĐIỀN hình: chụp màn hình có dữ liệu thật → hinh/e4-ghi-nhan-thanh-toan.png]
+![A17 cập nhật số tiền đã thanh toán sau khi ghi nhận 1.000.000 ₫](hinh/e4-ghi-nhan-thanh-toan.png)
 
 **Luồng sự kiện chính:**
 
@@ -69,7 +69,7 @@
 
 **Mô tả:** Danh sách khách hàng đọc thời gian thực từ `nguoi_dung` (`vaiTro = KHACH`) kèm số đơn đã đặt của từng khách tính từ `don_dat`; hỗ trợ tìm kiếm, lọc theo trạng thái hoạt động/bị khóa và bật/tắt khóa tài khoản.
 
-[ĐIỀN hình: chụp màn hình có dữ liệu thật → hinh/e5-khach-hang.png]
+![A18 danh sách khách hàng kèm số đơn và công tắc khóa, mở tài khoản](hinh/e5-khach-hang.png)
 
 **Luồng sự kiện chính:**
 
@@ -84,7 +84,7 @@
 
 **Mô tả:** Mở nhanh ứng dụng gọi điện (`ACTION_DIAL`) và nhắn tin (`ACTION_SENDTO`) từ màn hình chi tiết đơn A17, điền sẵn số điện thoại khách và nội dung tin nhắn mẫu có tên khách, mã đơn, tên tour và ngày khởi hành.
 
-[ĐIỀN hình: chụp màn hình có dữ liệu thật → hinh/e6-goi.png]
+![Mở ứng dụng gọi điện điền sẵn số điện thoại khách từ A17](hinh/e6-goi.png)
 
 **Luồng sự kiện chính:**
 
@@ -98,7 +98,7 @@
 
 **Mô tả:** Xuất danh sách khách còn hiệu lực của một đợt khởi hành ra file CSV chuẩn UTF-8 (có BOM để Excel mở đúng tiếng Việt) lưu trong `cacheDir/csv` và chia sẻ qua `FileProvider` tới ứng dụng khác (Zalo, Gmail, Drive…).
 
-[ĐIỀN hình: chụp màn hình có dữ liệu thật → hinh/e7-xuat-danh-sach-khach.png]
+![Bảng chia sẻ Android đính kèm file CSV danh sách khách của đợt](hinh/e7-xuat-danh-sach-khach.png)
 
 **Luồng sự kiện chính:**
 
@@ -113,7 +113,7 @@
 
 **Mô tả:** Quét mã QR trên đơn đặt của khách bằng camera (hoặc nhập tay mã đơn) để check-in tại điểm tập trung và theo dõi tiến độ khách đã đến theo thời gian thực. Đây là chức năng khó vì phải tích hợp thư viện `zxing-android-embedded` (`BarcodeView`) chưa học trên lớp, quản lý vòng đời camera và quyền `CAMERA` lúc chạy, chống quét trùng liên tiếp trên từng khung hình, đồng thời dùng giao dịch Firestore (`runTransaction`) để nhiều máy cùng quét một mã vẫn không ghi đè hai lần và đồng bộ tiến độ giữa các thiết bị.
 
-[ĐIỀN hình: chụp màn hình có dữ liệu thật → hinh/e8-quet-qr-check-in.png]
+![A23 quét QR check-in thành công, cập nhật tiến độ và danh sách đã check-in](hinh/e8-quet-qr-check-in.png)
 
 **Luồng sự kiện chính:**
 
