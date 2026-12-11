@@ -51,7 +51,7 @@
 
 **Mô tả:** Xem chi tiết một đơn; đơn đang chờ xác nhận thì hủy được, hủy xong trả lại chỗ cho đợt khởi hành.
 
-![A09 chi tiết đơn demo đang chờ xác nhận](hinh/c4-chi-tiet.png)
+![A09 hiển thị hộp thoại xác nhận khi khách chọn Hủy đơn](hinh/c4-chi-tiet.png)
 
 **Luồng sự kiện chính:**
 

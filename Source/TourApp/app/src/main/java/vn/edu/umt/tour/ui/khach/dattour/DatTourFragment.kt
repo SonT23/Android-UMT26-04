@@ -268,7 +268,7 @@ class DatTourFragment : Fragment() {
                 return@datTour
             }
 
-            parentFragmentManager.popBackStackImmediate()
+            parentFragmentManager.popBackStack()
             moManHinhCon(
                 DatThanhCongFragment.newInstance(
                     tenTour = tenTourHienTai,
