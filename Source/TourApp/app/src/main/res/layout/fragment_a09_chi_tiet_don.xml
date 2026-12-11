@@ -90,6 +90,7 @@
                     android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/tv_huong_dan_checkin"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/a09_Huong_dan_checkin"

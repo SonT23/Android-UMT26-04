@@ -16,12 +16,14 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
+import androidx.core.content.edit
 import androidx.fragment.app.Fragment
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.firebase.firestore.ListenerRegistration
 import com.google.zxing.BarcodeFormat
 import com.journeyapps.barcodescanner.BarcodeEncoder
 import vn.edu.umt.tour.R
+import vn.edu.umt.tour.ui.auth.CaiDatLuu
 import vn.edu.umt.tour.model.DonDat
 import vn.edu.umt.tour.util.dinhDangNgay
 import vn.edu.umt.tour.util.dinhDangTien
@@ -90,7 +92,7 @@ class ChiTietDonFragment : Fragment() {
                 if (loi != null) {
                     Toast.makeText(
                         requireContext(),
-                        getString(R.string.c_loi_tai_chi_tiet_don_fmt, loi.message ?: getString(R.string.c_loi_khong_xac_dinh)),
+                        getString(R.string.c_loi_tai_chi_tiet_don_fmt, KhoDatTour.thongBaoLoi(requireContext(), loi)),
                         Toast.LENGTH_SHORT
                     ).show()
                     return@ngheDonCuaToi
@@ -146,7 +148,7 @@ class ChiTietDonFragment : Fragment() {
                             btnHuyDon.isEnabled = true
                             Toast.makeText(
                                 requireContext(),
-                                getString(R.string.c_loi_huy_don_fmt, loi.message ?: getString(R.string.c_loi_khong_xac_dinh)),
+                                getString(R.string.c_loi_huy_don_fmt, KhoDatTour.thongBaoLoi(requireContext(), loi)),
                                 Toast.LENGTH_LONG
                             ).show()
                         } else {
@@ -169,7 +171,7 @@ class ChiTietDonFragment : Fragment() {
             if (loi != null) {
                 Toast.makeText(
                     requireContext(),
-                    getString(R.string.c_loi_tai_chi_tiet_don_fmt, loi.message ?: getString(R.string.c_loi_khong_xac_dinh)),
+                    getString(R.string.c_loi_tai_chi_tiet_don_fmt, KhoDatTour.thongBaoLoi(requireContext(), loi)),
                     Toast.LENGTH_SHORT
                 ).show()
                 return@ngheDon
@@ -201,8 +203,12 @@ class ChiTietDonFragment : Fragment() {
         tvTrangThai.text = KhoDatTour.tenTrangThaiDon(requireContext(), don.trangThai)
         tvTrangThai.setBackgroundResource(KhoDatTour.nenTrangThaiDon(don.trangThai))
 
-        // C5: Tạo ảnh QR chứa đúng mã đơn
-        veMaQr(don.id)
+        // Đơn đã hủy không thể check-in hoặc thêm lịch khởi hành.
+        val conCheckIn = don.trangThai != DonDat.DA_HUY
+        imgQrCode.visibility = if (conCheckIn) View.VISIBLE else View.GONE
+        view?.findViewById<View>(R.id.tv_huong_dan_checkin)?.visibility = imgQrCode.visibility
+        btnThemLich.visibility = if (conCheckIn) View.VISIBLE else View.GONE
+        if (conCheckIn) veMaQr(don.id)
 
         // C7: Tự động đặt lịch nhắc nếu đơn đang chờ/đã xác nhận, hoặc hủy nếu đã hủy
         if (don.trangThai == DonDat.DA_HUY) {
@@ -229,6 +235,7 @@ class ChiTietDonFragment : Fragment() {
     }
 
     private fun kiemTraQuyenVaDatLichNhac(don: DonDat) {
+        if (!CaiDatLuu.nhacLichBat(requireContext())) return
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             val coQuyen = ContextCompat.checkSelfPermission(
                 requireContext(),
@@ -250,7 +257,11 @@ class ChiTietDonFragment : Fragment() {
             ngayDiMs = don.ngayDi
         )
         if (thanhCong) {
-            Toast.makeText(requireContext(), R.string.c_nhac_lich_da_dat, Toast.LENGTH_SHORT).show()
+            val prefs = requireContext().getSharedPreferences(PREF_NHAC_LICH, android.content.Context.MODE_PRIVATE)
+            if (!prefs.getBoolean(don.id, false)) {
+                prefs.edit { putBoolean(don.id, true) }
+                Toast.makeText(requireContext(), R.string.c_nhac_lich_da_dat, Toast.LENGTH_SHORT).show()
+            }
         }
     }
 
@@ -277,6 +288,7 @@ class ChiTietDonFragment : Fragment() {
 
     companion object {
         private const val ARG_MA_DON = "ma_don"
+        private const val PREF_NHAC_LICH = "nhac_lich_toast_da_hien"
 
         fun newInstance(maDon: String) = ChiTietDonFragment().apply {
             arguments = Bundle().apply {

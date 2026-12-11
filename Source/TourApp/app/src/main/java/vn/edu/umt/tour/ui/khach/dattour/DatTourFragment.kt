@@ -12,7 +12,12 @@ import androidx.fragment.app.Fragment
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
+import com.google.firebase.auth.FirebaseAuth
 import vn.edu.umt.tour.R
+import vn.edu.umt.tour.model.NguoiDung
+import vn.edu.umt.tour.ui.auth.hoSoTaiKhoan
+import vn.edu.umt.tour.ui.khach.khampha.ANH_NHO
+import vn.edu.umt.tour.ui.khach.khampha.giaiMaAnh
 import vn.edu.umt.tour.util.dinhDangNgay
 import vn.edu.umt.tour.util.dinhDangTien
 import vn.edu.umt.tour.util.laSoDienThoaiHopLe
@@ -126,6 +131,15 @@ class DatTourFragment : Fragment() {
         val tilSoDienThoai = view.findViewById<TextInputLayout>(R.id.til_so_dien_thoai)
         val edtSoDienThoai = view.findViewById<TextInputEditText>(R.id.edt_so_dien_thoai)
         val edtGhiChu = view.findViewById<TextInputEditText>(R.id.edt_ghi_chu)
+        val uid = FirebaseAuth.getInstance().currentUser?.uid
+        if (savedInstanceState == null && uid != null) {
+            hoSoTaiKhoan(uid).get().addOnSuccessListener { doc ->
+                if (!isAdded) return@addOnSuccessListener
+                val hoSo = doc.toObject(NguoiDung::class.java) ?: return@addOnSuccessListener
+                if (edtHoTen.text.isNullOrBlank()) edtHoTen.setText(hoSo.hoTen)
+                if (edtSoDienThoai.text.isNullOrBlank()) edtSoDienThoai.setText(hoSo.soDienThoai)
+            }
+        }
 
         btnXacNhan.setOnClickListener {
             val hoTen = edtHoTen.text?.toString()?.trim().orEmpty()
@@ -189,7 +203,7 @@ class DatTourFragment : Fragment() {
             if (loi != null) {
                 Toast.makeText(
                     requireContext(),
-                    getString(R.string.c_loi_tai_tour_fmt, loi.message ?: getString(R.string.c_loi_khong_xac_dinh)),
+                    getString(R.string.c_loi_tai_tour_fmt, KhoDatTour.thongBaoLoi(requireContext(), loi)),
                     Toast.LENGTH_SHORT
                 ).show()
                 return@layThongTinDatTour
@@ -197,6 +211,9 @@ class DatTourFragment : Fragment() {
 
             if (tour != null) {
                 tenTourHienTai = tour.ten
+                tour.anh.firstOrNull()?.let { giaiMaAnh(it, ANH_NHO) }?.let { bitmap ->
+                    view?.findViewById<ImageView>(R.id.img_anh_tour)?.setImageBitmap(bitmap)
+                }
             }
             if (dot != null) {
                 ngayDiMillis = dot.ngayDi
@@ -245,12 +262,13 @@ class DatTourFragment : Fragment() {
                 btnXacNhan.isEnabled = true
                 Toast.makeText(
                     requireContext(),
-                    getString(R.string.c_loi_dat_tour_fmt, loi?.message ?: getString(R.string.c_loi_khong_xac_dinh)),
+                    getString(R.string.c_loi_dat_tour_fmt, KhoDatTour.thongBaoLoi(requireContext(), loi)),
                     Toast.LENGTH_LONG
                 ).show()
                 return@datTour
             }
 
+            parentFragmentManager.popBackStackImmediate()
             moManHinhCon(
                 DatThanhCongFragment.newInstance(
                     tenTour = tenTourHienTai,
@@ -258,7 +276,8 @@ class DatTourFragment : Fragment() {
                     soNguoiLon = soNguoiLon,
                     soTreEm = soTreEm,
                     tongTien = tongTien,
-                    maDon = maDon
+                    maDon = maDon,
+                    ngayDiMs = ngayDiMillis
                 )
             )
         }

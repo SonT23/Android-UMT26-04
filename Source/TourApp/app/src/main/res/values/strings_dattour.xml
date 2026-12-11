@@ -47,7 +47,6 @@
     <string name="a04_tam_tinh">Tạm tính</string>
     <string name="a04_giam_gia">Giảm giá</string>
     <string name="a04_tong_tien">Tổng tiền</string>
-Updated upstream
     <!-- Chuỗi dùng chung Module C (Toast, Dialog, Trạng thái) -->
     <string name="c_dang_tai">Đang tải…</string>
     <string name="c_khoi_hanh_fmt">Khởi hành: %1$s</string>
@@ -55,7 +54,15 @@ Updated upstream
     <string name="c_het_cho">Hết chỗ</string>
     <string name="c_ma_don_fmt">Mã đơn: %1$s</string>
     <string name="c_so_nguoi_lon_fmt">%1$d người lớn</string>
-    <string name="c_so_nguoi_day_du_fmt">%1$d người lớn, %2$d trẻ em</string>
+    <string name="c_so_nguoi_day_du_fmt">%1$s, %2$s</string>
+    <plurals name="c_so_nguoi_lon_plurals">
+        <item quantity="one">%d người lớn</item>
+        <item quantity="other">%d người lớn</item>
+    </plurals>
+    <plurals name="c_so_tre_em_plurals">
+        <item quantity="one">%d trẻ em</item>
+        <item quantity="other">%d trẻ em</item>
+    </plurals>
 
     <string name="c_trang_thai_cho_xac_nhan">Chờ xác nhận</string>
     <string name="c_trang_thai_da_xac_nhan">Đã xác nhận</string>
@@ -89,6 +96,9 @@ Updated upstream
     <string name="c_loi_huy_don_fmt">Hủy đơn thất bại: %1$s</string>
     <string name="c_loi_khong_xac_dinh">Lỗi không xác định</string>
     <string name="c_chua_co_don">Chưa có đơn đặt nào</string>
+    <string name="c_khong_co_don_loc">Không có đơn nào ở trạng thái này</string>
+    <string name="c_loi_mat_mang">Không có kết nối mạng, vui lòng thử lại</string>
+    <string name="c_loi_khong_co_quyen">Bạn không có quyền thực hiện thao tác này</string>
     <string name="c_da_huy_don_fmt">Đã hủy đơn %1$s</string>
 
     <string name="c_lich_mo_ta_fmt">Mã đơn: %1$s - %2$s</string>
@@ -103,5 +113,9 @@ Updated upstream
     <string name="c_nhac_lich_noi_dung">Tour %1$s (Mã đơn: %2$s) sẽ khởi hành vào ngày mai.</string>
     <string name="c_nhac_lich_da_dat">Đã bật thông báo nhắc trước ngày khởi hành 1 ngày</string>
     <string name="c_nhac_lich_khong_co_quyen">Cần cấp quyền thông báo để nhận lời nhắc khởi hành</string>
+    <string name="c_cap_nhat_don_kenh_ten">Cập nhật đơn</string>
+    <string name="c_cap_nhat_don_kenh_mo_ta">Thông báo khi trạng thái đơn đặt tour thay đổi</string>
+    <string name="c_cap_nhat_don_tieu_de">Cập nhật đơn đặt tour</string>
+    <string name="c_cap_nhat_don_noi_dung">Tour %1$s hiện ở trạng thái: %2$s</string>
 
 </resources>

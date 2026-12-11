@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -16,6 +17,8 @@ import vn.edu.umt.tour.model.DonDat
 class DonCuaToiFragment : Fragment() {
 
     private lateinit var adapter: DonAdapter
+    private lateinit var rvDonHang: RecyclerView
+    private lateinit var tvTrong: TextView
     private var listener: ListenerRegistration? = null
     private var tatCaDon: List<DonDat> = emptyList()
     private var trangThaiLoc: String? = null
@@ -30,7 +33,8 @@ class DonCuaToiFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        val rvDonHang = view.findViewById<RecyclerView>(R.id.rv_don_hang)
+        rvDonHang = view.findViewById(R.id.rv_don_hang)
+        tvTrong = view.findViewById(R.id.tv_trong)
         rvDonHang.layoutManager = LinearLayoutManager(requireContext())
         adapter = DonAdapter { don ->
             moManHinhCon(ChiTietDonFragment.newInstance(don.id))
@@ -54,7 +58,7 @@ class DonCuaToiFragment : Fragment() {
             if (loi != null) {
                 Toast.makeText(
                     requireContext(),
-                    getString(R.string.c_loi_tai_ds_don_fmt, loi.message ?: getString(R.string.c_loi_khong_xac_dinh)),
+                    getString(R.string.c_loi_tai_ds_don_fmt, KhoDatTour.thongBaoLoi(requireContext(), loi)),
                     Toast.LENGTH_SHORT
                 ).show()
                 return@ngheDonCuaToi
@@ -71,6 +75,10 @@ class DonCuaToiFragment : Fragment() {
             tatCaDon.filter { it.trangThai == trangThaiLoc }
         }
         adapter.capNhat(ketQua)
+        val trong = ketQua.isEmpty()
+        rvDonHang.visibility = if (trong) View.GONE else View.VISIBLE
+        tvTrong.visibility = if (trong) View.VISIBLE else View.GONE
+        tvTrong.setText(if (tatCaDon.isEmpty()) R.string.c_chua_co_don else R.string.c_khong_co_don_loc)
     }
 
     override fun onDestroyView() {
