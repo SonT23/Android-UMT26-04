@@ -37,7 +37,7 @@
 
 **Mô tả:** Danh sách đơn của khách đang đăng nhập, đọc từ don_dat trên Firestore.
 
-![A08 hiển thị bốn đơn demo trên ba tour, có hai đơn cùng đợt](hinh/c3-don-cua-toi.png)
+![A08 hiển thị danh sách và trạng thái các đơn đặt tour](hinh/c3-don-cua-toi.png)
 
 **Luồng sự kiện chính:**
 
@@ -79,7 +79,7 @@
 
 **Mô tả:** Mở ứng dụng Lịch với sự kiện điền sẵn tên tour, thời gian đi và về (Intent ACTION_INSERT).
 
-![Sự kiện khởi hành Nha Trang đã lưu trong Calendar](hinh/c6-them-vao-lich.png)
+![Biểu mẫu Lịch điền sẵn tour Đà Lạt, ngày 19/12/2026 từ 07:00 đến 18:00](hinh/c6-them-vao-lich.png)
 
 **Luồng sự kiện chính:**
 
@@ -93,7 +93,7 @@
 
 **Mô tả:** Thông báo nhắc khách trước ngày khởi hành.
 
-[ĐIỀN hình: chụp màn hình có dữ liệu thật → hinh/c7-nhac-lich.png]
+![Thông báo nhắc khởi hành C7 trên máy ảo, kiểm thử với độ trễ 10 giây](hinh/c7-nhac-lich.png)
 
 **Luồng sự kiện chính:**
 
@@ -107,7 +107,7 @@
 
 **Mô tả:** Room lưu trạng thái đã biết của từng đơn. Khi trạng thái Firestore đổi, app cập nhật Room, hủy lời nhắc nếu đơn bị hủy và gửi thông báo qua kênh cập nhật riêng. Phần khó là phối hợp dữ liệu cục bộ với Firestore realtime và worker chạy nền để chỉ báo khi trạng thái thực sự thay đổi, đồng thời không báo các đơn cũ ở lần đồng bộ đầu.
 
-[ĐIỀN hình: chụp màn hình có dữ liệu thật → hinh/c8-theo-doi-don-chay.png]
+![Đơn demo Hạ Long hiển thị trạng thái Đã xác nhận trên máy khách](hinh/c8-theo-doi-don-chay.png)
 
 **Luồng sự kiện chính:**
 
