@@ -10,6 +10,7 @@
     <!-- Nút Đóng (Góc trên trái) -->
     <ImageView
         android:id="@+id/btn_close"
+        app:tint="?attr/colorOnSurface"
         android:layout_width="48dp"
         android:layout_height="48dp"
         android:layout_gravity="start"
