@@ -79,13 +79,13 @@
 
 **Mô tả:** Mở ứng dụng Lịch với sự kiện điền sẵn tên tour, thời gian đi và về (Intent ACTION_INSERT).
 
-![Biểu mẫu Lịch điền sẵn tour Đà Lạt, ngày 19/12/2026 từ 07:00 đến 18:00](hinh/c6-them-vao-lich.png)
+![Biểu mẫu Lịch điền sẵn tour Đà Lạt từ 07:00 ngày 19/12 đến 18:00 ngày 21/12/2026](hinh/c6-them-vao-lich.png)
 
 **Luồng sự kiện chính:**
 
-1. Khách chọn Thêm vào Lịch; app mở ứng dụng Lịch bằng ACTION_INSERT với tên tour, ngày đi và khung giờ 07:00–18:00.
+1. Khách chọn Thêm vào Lịch; app mở ứng dụng Lịch bằng ACTION_INSERT với tên tour, bắt đầu lúc 07:00 ngày đi và kết thúc lúc 18:00 ngày về theo đợt khởi hành.
 2. Khách xem lại thông tin sự kiện trong ứng dụng Lịch và tự lưu.
-3. Nếu thiết bị không có ứng dụng Lịch, app thông báo để khách biết.
+3. Nếu không tải được ngày đi và ngày về, app báo để khách thử lại. Nếu thiết bị thiếu ứng dụng Lịch, app báo ứng dụng chưa được cài.
 
 ## C7. Nhắc lịch (WorkManager)
 
@@ -107,7 +107,7 @@
 
 **Mô tả:** Room lưu trạng thái đã biết của từng đơn. Khi trạng thái Firestore đổi, app cập nhật Room, hủy lời nhắc nếu đơn bị hủy và gửi thông báo qua kênh cập nhật riêng. Phần khó là phối hợp dữ liệu cục bộ với Firestore realtime và worker chạy nền để chỉ báo khi trạng thái thực sự thay đổi, đồng thời không báo các đơn cũ ở lần đồng bộ đầu.
 
-![Đơn demo Hạ Long hiển thị trạng thái Đã xác nhận trên máy khách](hinh/c8-theo-doi-don-chay.png)
+![Thông báo Cập nhật đơn đặt tour khi đơn Đà Lạt được xác nhận](hinh/c8-theo-doi-don-chay.png) ![Cùng đơn hiển thị trạng thái Đã xác nhận trên máy khách](hinh/c8-don-da-xac-nhan.png)
 
 **Luồng sự kiện chính:**
 

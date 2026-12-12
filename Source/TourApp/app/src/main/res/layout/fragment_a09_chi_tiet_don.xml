@@ -22,6 +22,7 @@
 
             <ImageView
                 android:id="@+id/btn_back"
+                app:tint="?attr/colorOnSurface"
                 android:layout_width="48dp"
                 android:layout_height="48dp"
                 android:padding="12dp"
@@ -39,6 +40,7 @@
 
             <ImageView
                 android:id="@+id/btn_share"
+                android:visibility="invisible"
                 android:layout_width="48dp"
                 android:layout_height="48dp"
                 android:padding="12dp"

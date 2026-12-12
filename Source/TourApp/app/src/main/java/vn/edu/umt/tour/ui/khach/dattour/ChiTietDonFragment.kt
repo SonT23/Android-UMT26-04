@@ -111,25 +111,19 @@ class ChiTietDonFragment : Fragment() {
             val don = donHienTai ?: return@setOnClickListener
             kiemTraQuyenVaDatLichNhac(don)
 
-            val (batDauMillis, ketThucMillis) = khoangThoiGianTrongNgay(don.ngayDi)
-            val soNguoiText = KhoDatTour.dinhDangSoNguoi(
-                requireContext(),
-                don.soNguoiLon.toInt(),
-                don.soTreEm.toInt()
-            )
-
-            val intent = Intent(Intent.ACTION_INSERT).apply {
-                data = CalendarContract.Events.CONTENT_URI
-                putExtra(CalendarContract.Events.TITLE, getString(R.string.c_khoi_hanh_fmt, don.tenTour))
-                putExtra(CalendarContract.Events.DESCRIPTION, getString(R.string.c_lich_mo_ta_fmt, don.id, soNguoiText))
-                putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, batDauMillis)
-                putExtra(CalendarContract.EXTRA_EVENT_END_TIME, ketThucMillis)
-            }
-
-            try {
-                startActivity(intent)
-            } catch (e: ActivityNotFoundException) {
-                Toast.makeText(requireContext(), R.string.c_loi_khong_co_lich, Toast.LENGTH_SHORT).show()
+            btnThemLich.isEnabled = false
+            KhoDatTour.layThongTinDatTour(don.maTour, don.maDot) { _, dot, loi ->
+                if (this.view !== view) return@layThongTinDatTour
+                btnThemLich.isEnabled = true
+                if (donHienTai?.id != don.id || donHienTai?.trangThai == DonDat.DA_HUY) {
+                    return@layThongTinDatTour
+                }
+                val ngayVe = dot?.ngayVe
+                if (loi != null || ngayVe == null || don.ngayDi <= 0L || ngayVe < don.ngayDi) {
+                    Toast.makeText(requireContext(), R.string.c_loi_ngay_lich, Toast.LENGTH_SHORT).show()
+                    return@layThongTinDatTour
+                }
+                moLich(don, ngayVe)
             }
         }
 
@@ -265,7 +259,30 @@ class ChiTietDonFragment : Fragment() {
         }
     }
 
-    private fun khoangThoiGianTrongNgay(ngayDiMs: Long): Pair<Long, Long> {
+    private fun moLich(don: DonDat, ngayVe: Long) {
+        val (batDauMillis, ketThucMillis) = khoangThoiGian(don.ngayDi, ngayVe)
+        val soNguoiText = KhoDatTour.dinhDangSoNguoi(
+            requireContext(),
+            don.soNguoiLon.toInt(),
+            don.soTreEm.toInt()
+        )
+
+        val intent = Intent(Intent.ACTION_INSERT).apply {
+            data = CalendarContract.Events.CONTENT_URI
+            putExtra(CalendarContract.Events.TITLE, getString(R.string.c_khoi_hanh_fmt, don.tenTour))
+            putExtra(CalendarContract.Events.DESCRIPTION, getString(R.string.c_lich_mo_ta_fmt, don.id, soNguoiText))
+            putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, batDauMillis)
+            putExtra(CalendarContract.EXTRA_EVENT_END_TIME, ketThucMillis)
+        }
+
+        try {
+            startActivity(intent)
+        } catch (e: ActivityNotFoundException) {
+            Toast.makeText(requireContext(), R.string.c_loi_khong_co_lich, Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun khoangThoiGian(ngayDiMs: Long, ngayVeMs: Long): Pair<Long, Long> {
         val cal = Calendar.getInstance(TimeZone.getTimeZone("Asia/Ho_Chi_Minh"))
         if (ngayDiMs > 0L) {
             cal.timeInMillis = ngayDiMs
@@ -273,9 +290,14 @@ class ChiTietDonFragment : Fragment() {
         cal.set(Calendar.HOUR_OF_DAY, 7)
         cal.set(Calendar.MINUTE, 0)
         cal.set(Calendar.SECOND, 0)
+        cal.set(Calendar.MILLISECOND, 0)
         val batDau = cal.timeInMillis
 
+        cal.timeInMillis = ngayVeMs
         cal.set(Calendar.HOUR_OF_DAY, 18)
+        cal.set(Calendar.MINUTE, 0)
+        cal.set(Calendar.SECOND, 0)
+        cal.set(Calendar.MILLISECOND, 0)
         val ketThuc = cal.timeInMillis
         return Pair(batDau, ketThuc)
     }
