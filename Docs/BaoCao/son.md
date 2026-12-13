@@ -127,6 +127,8 @@
 > Việc ngoài 8 chức năng, đưa vào bảng "Chi tiết các công việc". Mỗi dòng: `- Việc — Chú ý`.
 
 - Tạo repo, cấu trúc thư mục, hướng dẫn Git, ruleset; khung project TourApp — PR #1, #3
-- Khung Xem thử màn hình, hướng dẫn giao diện và điều hướng cho nhóm — PR #7, #12, #21
-- Thiết kế cấu trúc dữ liệu Firestore (Docs/Firestore.md) — PR #25 [+ PR mới 06/12]
+- Khung Xem thử màn hình (đã gỡ ở bản nộp), hướng dẫn giao diện và điều hướng cho nhóm — PR #7, #12, #21
+- Thiết kế cấu trúc dữ liệu Firestore (Docs/Firestore.md) — PR #25, #70
+- Luật bảo mật Firestore và bộ thử trên Emulator (Docs/LuatBaoMat) — PR #73
+- Khung báo cáo và script ghép báo cáo Word (Docs/BaoCao) — PR #67, #69
 - Figma, layout module B — PR #6, #13
