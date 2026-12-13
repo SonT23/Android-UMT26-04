@@ -37,6 +37,7 @@ class TimTourFragment : Fragment() {
     // Hai danh sách và bộ lọc nằm trong Fragment nên còn nguyên khi mở Bộ lọc hay A03 rồi quay lại
     private val tatCa = ArrayList<TourMau>()     // mọi tour đọc được từ Firestore
     private var daTai = false                    // đã đọc xong lần nào chưa (chưa thì hiện "Đang tải…")
+    private var loiTai = false                   // lần đọc gần nhất bị lỗi (mất mạng…)
     private val tours = ArrayList<TourMau>()     // các tour đang hiện sau khi lọc
     private var boLoc = BoLoc()
 
@@ -112,15 +113,19 @@ class TimTourFragment : Fragment() {
         KhoTour.layTourDangBan(requireContext()) { ketQua, _ ->
             if (daDong()) return@layTourDangBan
             if (ketQua == null) {
-                // Lỗi mạng: báo lỗi, vẫn hiện danh sách cũ nếu đã đọc được trước đó
-                Toast.makeText(requireContext(), R.string.khampha_loi_tai, Toast.LENGTH_LONG).show()
+                // Lỗi mạng: còn danh sách cũ thì vẫn hiện và báo bằng Toast, chưa có gì thì locLai ghi lỗi giữa màn hình
+                if (tatCa.isNotEmpty()) {
+                    Toast.makeText(requireContext(), R.string.khampha_loi_tai, Toast.LENGTH_LONG).show()
+                }
                 daTai = true
+                loiTai = true
                 locLai()
                 return@layTourDangBan
             }
             tatCa.clear()
             tatCa.addAll(ketQua)
             daTai = true
+            loiTai = false
             viewLifecycleOwner.lifecycleScope.launch {
                 // B5: tô tim theo dữ liệu đã lưu trong Room
                 danhDauYeuThich(dao, tatCa)
@@ -280,11 +285,16 @@ class TimTourFragment : Fragment() {
         tours.addAll(locTour(tatCa, timET.text.toString(), boLoc))
         adapter.notifyDataSetChanged()
 
-        if (daTai) {
-            soKetQuaTV.text = getString(R.string.a02_so_tour, tours.size)
-        } else {
+        // Đọc lỗi mà chưa có tour nào: ghi lỗi mạng, không ghi "0 tour" và "Không có tour phù hợp"
+        val chuaCoGi = loiTai && tatCa.isEmpty()
+        if (!daTai) {
             soKetQuaTV.text = getString(R.string.khampha_dang_tai)
+        } else if (chuaCoGi) {
+            soKetQuaTV.text = ""
+        } else {
+            soKetQuaTV.text = getString(R.string.a02_so_tour, tours.size)
         }
+        khongCoTV.setText(if (chuaCoGi) R.string.khampha_loi_tai else R.string.a02_khong_co_ket_qua)
         khongCoTV.visibility = if (daTai && tours.isEmpty()) View.VISIBLE else View.GONE
 
         val soMuc = boLoc.soMucDangLoc()

@@ -2,12 +2,14 @@ package vn.edu.umt.tour.ui.khach.khampha
 
 import android.content.Context
 import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.QuerySnapshot
 import vn.edu.umt.tour.R
 import vn.edu.umt.tour.data.AnhTour
 import vn.edu.umt.tour.data.Collections
 import vn.edu.umt.tour.model.DotKhoiHanh
 import vn.edu.umt.tour.model.Tour
 import vn.edu.umt.tour.util.dinhDangTien
+import java.io.IOException
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -25,10 +27,20 @@ object KhoTour {
     // ngay khi mở, không phải chờ đọc lại.
     val daTai = ArrayList<TourMau>()
 
+    // Mất mạng thì get() không báo lỗi mà trả dữ liệu Firestore đã lưu trên máy. Máy mới cài chưa lưu gì
+    // nên kết quả rỗng: phải coi là lỗi mạng, nếu không màn hình sẽ báo nhầm là không có tour nào.
+    private fun chuaTaiDuoc(ketQua: QuerySnapshot): Boolean {
+        return ketQua.isEmpty && ketQua.metadata.isFromCache
+    }
+
     // A01, A02: các tour đang bán (hienThi = true), mỗi tour kèm đợt khởi hành gần nhất để ghi số chỗ
     fun layTourDangBan(context: Context, xong: (ArrayList<TourMau>?, Exception?) -> Unit) {
         db.collection(Collections.TOUR).whereEqualTo("hienThi", true).get()
             .addOnSuccessListener { ketQuaTour ->
+                if (chuaTaiDuoc(ketQuaTour)) {
+                    xong(null, IOException("Mất mạng, máy chưa lưu tour nào"))
+                    return@addOnSuccessListener
+                }
                 // Đọc tiếp các đợt đang mở của mọi tour
                 db.collection(Collections.DOT_KHOI_HANH).whereEqualTo("trangThai", DotKhoiHanh.MO).get()
                     .addOnSuccessListener { ketQuaDot ->
@@ -86,6 +98,10 @@ object KhoTour {
     fun layTenDiemDen(xong: (ArrayList<String>?, Exception?) -> Unit) {
         db.collection(Collections.DIEM_DEN).get()
             .addOnSuccessListener { ketQua ->
+                if (chuaTaiDuoc(ketQua)) {
+                    xong(null, IOException("Mất mạng, máy chưa lưu điểm đến nào"))
+                    return@addOnSuccessListener
+                }
                 val ten = ArrayList<String>()
                 for (doc in ketQua) {
                     ten.add(doc.getString("ten") ?: "")
