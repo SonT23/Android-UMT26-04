@@ -69,7 +69,7 @@
 
 **Mô tả:** Danh sách khách hàng đọc thời gian thực từ `nguoi_dung` (`vaiTro = KHACH`) kèm số đơn đã đặt của từng khách tính từ `don_dat`; hỗ trợ tìm kiếm, lọc theo trạng thái hoạt động/bị khóa và bật/tắt khóa tài khoản.
 
-![A18 danh sách khách hàng kèm số đơn và công tắc khóa, mở tài khoản](hinh/e5-khach-hang.png)
+![A18 danh sách khách hàng kèm số đơn và công tắc khóa, mở tài khoản (đã che thông tin liên hệ)](hinh/e5-khach-hang.png)
 
 **Luồng sự kiện chính:**
 
