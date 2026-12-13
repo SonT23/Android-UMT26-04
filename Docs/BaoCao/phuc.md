@@ -69,7 +69,7 @@
 
 ## D5. Soạn lịch trình, kéo thả
 
-**Trạng thái:** PR #28
+**Trạng thái:** PR #28, #87
 
 **Mô tả:** Trong A14, thêm, sửa tiêu đề, xóa ngày trong lịch trình và kéo thả để đổi thứ tự; các ngày tự đánh số lại. Từ menu của mỗi ngày mở màn hình Điểm dừng để thêm các điểm dừng có giờ và vị trí trên bản đồ.
 
