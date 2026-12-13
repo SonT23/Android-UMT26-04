@@ -35,9 +35,9 @@
 
 ## E3. Xử lý đơn (A17)
 
-**Trạng thái:** PR #43
+**Trạng thái:** PR #43, #94
 
-**Mô tả:** Xem chi tiết một đơn đặt tour (thông tin khách kèm email từ `nguoi_dung`, tour, đợt, số người, tổng tiền, đã thanh toán) và thực hiện xác nhận hoặc hủy đơn bằng giao dịch Firestore (`runTransaction`); khi hủy thì tự động trả lại số chỗ cho đợt khởi hành tương ứng.
+**Mô tả:** Xem chi tiết một đơn đặt tour (thông tin khách kèm email từ `nguoi_dung`, tour, đợt, số người, tổng tiền, đã thanh toán) và thực hiện xác nhận, hủy hoặc hoàn thành đơn bằng giao dịch Firestore (`runTransaction`); khi hủy thì tự động trả lại số chỗ cho đợt khởi hành tương ứng.
 
 ![A17 chi tiết đơn đặt tour sau khi xác nhận](hinh/e3-xu-ly-don.png)
 
@@ -46,7 +46,8 @@
 1. Từ A16 bấm một đơn: A17 nghe thời gian thực document đơn trên `don_dat`, đọc thêm email khách trong `nguoi_dung` và hiển thị đầy đủ thông tin cùng các nút thao tác phù hợp với trạng thái đơn.
 2. Bấm **Xác nhận**: app chạy giao dịch Firestore kiểm tra đơn đang ở trạng thái chờ xác nhận, đổi sang `DA_XAC_NHAN`, báo thành công và tự ẩn nút Xác nhận.
 3. Bấm **Hủy đơn**: app hiện hộp thoại xác nhận nêu rõ mã đơn và số chỗ sẽ trả lại; bấm đồng ý thì chạy giao dịch đổi đơn sang `DA_HUY` và trừ `soNguoiLon + soTreEm` khỏi `daDat` của đợt tương ứng trong `dot_khoi_hanh` (không để âm).
-4. Đơn không tồn tại, đã bị thay đổi trạng thái từ máy khác, đã hoàn thành hoặc mất mạng: giao dịch không ghi dữ liệu và app hiện thông báo lỗi.
+4. Đơn đã xác nhận và khách đã check-in thì hiện nút **Hoàn thành**: app hỏi lại, đọc lại đơn trong giao dịch rồi đổi sang `HOAN_THANH`. Đơn đã hoàn thành không hủy được nữa.
+5. Đơn không tồn tại, đã bị thay đổi trạng thái từ máy khác, đã hoàn thành hoặc mất mạng: giao dịch không ghi dữ liệu và app hiện thông báo lỗi.
 
 ## E4. Ghi nhận thanh toán
 
@@ -94,7 +95,7 @@
 
 ## E7. Xuất danh sách khách ra CSV
 
-**Trạng thái:** PR #59
+**Trạng thái:** PR #59, #94
 
 **Mô tả:** Xuất danh sách khách còn hiệu lực của một đợt khởi hành ra file CSV chuẩn UTF-8 (có BOM để Excel mở đúng tiếng Việt) lưu trong `cacheDir/csv` và chia sẻ qua `FileProvider` tới ứng dụng khác (Zalo, Gmail, Drive…).
 
