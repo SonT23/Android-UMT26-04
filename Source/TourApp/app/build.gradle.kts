@@ -23,10 +23,13 @@ android {
 
     buildTypes {
         release {
+            // Không bật tối ưu code (R8): bản release từng văng ngay khi mở vì R8 sửa thư viện Kotlin
+            // mà Firebase đang dùng (IllegalAccessError lúc FirebaseApp khởi tạo).
             optimization {
-                enable = true
-                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
+                enable = false
             }
+            // Ký bằng khóa debug của máy build để cài được APK. App không đưa lên Google Play nên không cần khóa riêng.
+            signingConfig = signingConfigs.getByName("debug")
         }
     }
     compileOptions {
