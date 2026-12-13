@@ -50,7 +50,9 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@+id/quayLaiIV" />
 
-    <ScrollView
+    <!-- NestedScrollView, không dùng ScrollView: ScrollView chỉ cho RecyclerView lịch trình cao bằng
+         phần màn hình còn trống, nên ngày mới thêm bị giấu (bấm Thêm ngày như không có gì xảy ra) -->
+    <androidx.core.widget.NestedScrollView
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_marginTop="@dimen/space_s"
@@ -293,7 +295,7 @@
                     app:icon="@drawable/ic_map" />
             </LinearLayout>
 
-            <!-- LỊCH TRÌNH: danh sách ngày nằm trong ScrollView nên tắt cuộn riêng của RecyclerView -->
+            <!-- LỊCH TRÌNH: danh sách ngày nằm trong NestedScrollView nên tắt cuộn riêng của RecyclerView -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -325,6 +327,6 @@
                 android:text="@string/a14_them_ngay"
                 app:icon="@drawable/ic_add" />
         </LinearLayout>
-    </ScrollView>
+    </androidx.core.widget.NestedScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
