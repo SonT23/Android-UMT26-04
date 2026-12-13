@@ -279,21 +279,21 @@ git push -u origin feature/<ten-chuc-nang>
 
 ## 7. Commit ảnh thiết kế
 
-Mỗi người **xuất ảnh PNG các màn hình mình vẽ** vào thư mục module của mình trong `Docs/Figma/`, rồi tự commit. Bảng thư mục, người làm và quy tắc đặt tên nằm ở [Docs/Figma/README.md](Docs/Figma/README.md).
+Mỗi người **xuất ảnh PNG các màn hình mình vẽ** vào thư mục module của mình trong `Docs/ThietKe/`, rồi tự commit. Bảng thư mục, người làm và quy tắc đặt tên nằm ở [Docs/ThietKe/README.md](Docs/ThietKe/README.md).
 
 1. Đặt tên ảnh đúng mã màn hình, vd. `A01-trang-chu.png`.
-2. Xuất ảnh PNG khổ 412 × 917. Vẽ bằng Figma thì chọn frame → khung bên phải, mục **Export** → **+** → `PNG`, `1x` → **Export**.
+2. Xuất ảnh PNG khổ 412 × 917.
 3. Chép ảnh vào thư mục module, rồi commit **mỗi màn hình một commit**:
 
    ```bash
    git switch main
    git pull
-   git switch -c docs/figma-kham-pha                 # đổi theo thư mục module của mình
-   git add Docs/Figma/B-kham-pha/A01-trang-chu.png
+   git switch -c docs/thiet-ke-kham-pha              # đổi theo thư mục module của mình
+   git add Docs/ThietKe/B-kham-pha/A01-trang-chu.png
    git commit -m "[+] Thiết kế màn hình A01 Trang chủ"
-   git add Docs/Figma/B-kham-pha/A02-tim-tour.png
+   git add Docs/ThietKe/B-kham-pha/A02-tim-tour.png
    git commit -m "[+] Thiết kế màn hình A02 Tìm tour"
-   git push -u origin docs/figma-kham-pha
+   git push -u origin docs/thiet-ke-kham-pha
    ```
 
 4. Mở PR như mục 3.3.

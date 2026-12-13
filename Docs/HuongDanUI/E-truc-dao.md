@@ -10,17 +10,17 @@
 | Package Kotlin | `Source/TourApp/app/src/main/java/vn/edu/umt/tour/ui/quantri/don/` |
 | File đăng ký màn hình | `ui/quantri/don/ManHinhE.kt` |
 | File chuỗi | `res/values/strings_quantridon.xml` (tự tạo; bản tiếng Anh ở `res/values-en/` làm sau cũng được) |
-| Ảnh Figma | [Docs/Figma/E-quan-tri-don/](../Figma/E-quan-tri-don/) |
+| Ảnh thiết kế | [Docs/ThietKe/E-quan-tri-don/](../ThietKe/E-quan-tri-don/) |
 
 ## Các màn hình cần làm
 
-| Mã | Ảnh Figma | Layout | Lớp Kotlin |
+| Mã | Ảnh thiết kế | Layout | Lớp Kotlin |
 |---|---|---|---|
-| A16 | [A16-danh-sach-don.png](../Figma/E-quan-tri-don/A16-danh-sach-don.png) | `fragment_a16_danh_sach_don.xml`, `item_a16_don.xml` | `DanhSachDonFragment`, `DonAdapter` |
-| A18 | [A18-khach-hang.png](../Figma/E-quan-tri-don/A18-khach-hang.png) | `fragment_a18_khach_hang.xml`, `item_a18_khach_hang.xml` | `KhachHangFragment`, `KhachHangAdapter` |
-| A17 | [A17-xu-ly-don.png](../Figma/E-quan-tri-don/A17-xu-ly-don.png) | `fragment_a17_xu_ly_don.xml` | `XuLyDonFragment` |
-| A11 | [A11-tong-quan.png](../Figma/E-quan-tri-don/A11-tong-quan.png) | `fragment_a11_tong_quan.xml`, `item_a11_tour_ban_chay.xml` | `TongQuanFragment`, `TourBanChayAdapter` |
-| A23 | [A23-quet-qr-checkin.png](../Figma/E-quan-tri-don/A23-quet-qr-checkin.png) | `fragment_a23_quet_qr.xml` | `QuetQrFragment` |
+| A16 | [A16-danh-sach-don.png](../ThietKe/E-quan-tri-don/A16-danh-sach-don.png) | `fragment_a16_danh_sach_don.xml`, `item_a16_don.xml` | `DanhSachDonFragment`, `DonAdapter` |
+| A18 | [A18-khach-hang.png](../ThietKe/E-quan-tri-don/A18-khach-hang.png) | `fragment_a18_khach_hang.xml`, `item_a18_khach_hang.xml` | `KhachHangFragment`, `KhachHangAdapter` |
+| A17 | [A17-xu-ly-don.png](../ThietKe/E-quan-tri-don/A17-xu-ly-don.png) | `fragment_a17_xu_ly_don.xml` | `XuLyDonFragment` |
+| A11 | [A11-tong-quan.png](../ThietKe/E-quan-tri-don/A11-tong-quan.png) | `fragment_a11_tong_quan.xml`, `item_a11_tour_ban_chay.xml` | `TongQuanFragment`, `TourBanChayAdapter` |
+| A23 | [A23-quet-qr-checkin.png](../ThietKe/E-quan-tri-don/A23-quet-qr-checkin.png) | `fragment_a23_quet_qr.xml` | `QuetQrFragment` |
 
 Nên làm theo thứ tự trong bảng: hai màn hình danh sách trước, rồi màn hình chi tiết A17, sau đó A11 và A23 là hai màn hình có phần giữ chỗ.
 

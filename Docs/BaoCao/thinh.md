@@ -120,4 +120,4 @@
 > Việc ngoài 8 chức năng, đưa vào bảng "Chi tiết các công việc". Mỗi dòng: `- Việc — Chú ý`.
 
 - Package model/ (data class theo Firestore) — PR #36, #47
-- Figma, layout module C — PR #9, #14
+- Ảnh thiết kế, layout module C — PR #9, #14

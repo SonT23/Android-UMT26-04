@@ -10,29 +10,29 @@
 | Package Kotlin | `Source/TourApp/app/src/main/java/vn/edu/umt/tour/ui/quantri/tour/` |
 | File đăng ký màn hình | `ui/quantri/tour/ManHinhD.kt` |
 | File chuỗi | `res/values/strings_quantritour.xml` (tự tạo; bản tiếng Anh ở `res/values-en/` làm sau cũng được) |
-| Ảnh Figma | [Docs/Figma/D-quan-tri-tour/](../Figma/D-quan-tri-tour/) |
+| Ảnh thiết kế | [Docs/ThietKe/D-quan-tri-tour/](../ThietKe/D-quan-tri-tour/) |
 
 ## Các màn hình cần làm
 
-| Mã | Ảnh Figma | Layout | Lớp Kotlin | Trạng thái |
+| Mã | Ảnh thiết kế | Layout | Lớp Kotlin | Trạng thái |
 |---|---|---|---|---|
-| A12 | [A12-diem-den.png](../Figma/D-quan-tri-tour/A12-diem-den.png) | `fragment_a12_diem_den.xml`, `item_a12_diem_den.xml` | `DiemDenFragment`, `DiemDenAdapter` | Đã xong |
+| A12 | [A12-diem-den.png](../ThietKe/D-quan-tri-tour/A12-diem-den.png) | `fragment_a12_diem_den.xml`, `item_a12_diem_den.xml` | `DiemDenFragment`, `DiemDenAdapter` | Đã xong |
 | A12 | (bảng "Sửa điểm đến" trong cùng ảnh) | `dialog_a12_sua_diem_den.xml` | `SuaDiemDenFragment` | Đã xong |
-| A13 | [A13-danh-sach-tour.png](../Figma/D-quan-tri-tour/A13-danh-sach-tour.png) | `fragment_a13_danh_sach_tour.xml`, `item_a13_tour.xml` | `DanhSachTourFragment`, `TourAdapter` | Đã xong |
-| A15 | [A15-dot-khoi-hanh.png](../Figma/D-quan-tri-tour/A15-dot-khoi-hanh.png) | `fragment_a15_dot_khoi_hanh.xml`, `item_a15_dot.xml` | `DotKhoiHanhFragment`, `DotAdapter` | Đã xong |
-| A14 | [A14-them-sua-tour.png](../Figma/D-quan-tri-tour/A14-them-sua-tour.png) | `fragment_a14_them_sua_tour.xml`, `item_a14_ngay.xml` | `ThemSuaTourFragment`, `NgayAdapter` | Đã xong |
-| A24 | [A24-chon-vi-tri.png](../Figma/D-quan-tri-tour/A24-chon-vi-tri.png) | `fragment_a24_chon_vi_tri.xml` | `ChonViTriFragment` | Đã xong |
+| A13 | [A13-danh-sach-tour.png](../ThietKe/D-quan-tri-tour/A13-danh-sach-tour.png) | `fragment_a13_danh_sach_tour.xml`, `item_a13_tour.xml` | `DanhSachTourFragment`, `TourAdapter` | Đã xong |
+| A15 | [A15-dot-khoi-hanh.png](../ThietKe/D-quan-tri-tour/A15-dot-khoi-hanh.png) | `fragment_a15_dot_khoi_hanh.xml`, `item_a15_dot.xml` | `DotKhoiHanhFragment`, `DotAdapter` | Đã xong |
+| A14 | [A14-them-sua-tour.png](../ThietKe/D-quan-tri-tour/A14-them-sua-tour.png) | `fragment_a14_them_sua_tour.xml`, `item_a14_ngay.xml` | `ThemSuaTourFragment`, `NgayAdapter` | Đã xong |
+| A24 | [A24-chon-vi-tri.png](../ThietKe/D-quan-tri-tour/A24-chon-vi-tri.png) | `fragment_a24_chon_vi_tri.xml` | `ChonViTriFragment` | Đã xong |
 
 Từ tuần 9, A12, A13, A14, A15 đọc, ghi Firestore qua `KhoQuanTriTour.kt` (xem mục "Tuần 9: nối Firestore" ở cuối). A24 là bản đồ OpenStreetMap thật (D8, xem mục "D8 Chọn vị trí trên bản đồ"). Màu đều lấy từ thuộc tính theme nên giao diện tối tự đổi theo.
 
-Chỗ khác với ảnh Figma:
+Chỗ khác với ảnh thiết kế:
 
 - A12: "Sửa điểm đến" là màn hình riêng thay cho bảng trượt. Nút ba chấm mở menu Sửa, Xóa (D1).
 - A13: nút ba chấm của thẻ mở menu Sửa, Đợt khởi hành, Ẩn hoặc Hiện (D2). Chip lọc và ô tìm (bấm nút tìm trên bàn phím) lọc trên dữ liệu Firestore.
 - A15: đọc các đợt của tour từ Firestore (D4). Nút "Đóng đợt", "Hủy đợt" hỏi lại rồi đổi `trangThai`; thêm, sửa đợt ở màn hình riêng `SuaDotFragment` (chọn ngày bằng MaterialDatePicker).
 - A14: ảnh chụp bằng CameraX hoặc chọn trong máy (D6); dải báo lưu nháp hiện khi có bản nháp (D7). Lịch trình kéo thả, sửa, xóa ngày được (D5). Bấm "Lưu" kiểm tra tên trống, số ngày từ 1, số đêm không lớn hơn số ngày, rồi ghi lên Firestore (D3).
 - A24: bản đồ OpenStreetMap (osmdroid, dùng chung với B8) thay cho Google Maps, vì không cần khóa API và tài khoản thanh toán.
-- A14 có thêm mục "Điểm tập trung" và màn hình "Điểm dừng" của từng ngày (D8), không có trong Figma.
+- A14 có thêm mục "Điểm tập trung" và màn hình "Điểm dừng" của từng ngày (D8), không có trong ảnh thiết kế.
 
 Nên làm theo thứ tự trong bảng: ba màn hình danh sách trước, form dài A14 sau, A24 cuối.
 

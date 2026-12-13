@@ -10,16 +10,16 @@
 | Package Kotlin | `Source/TourApp/app/src/main/java/vn/edu/umt/tour/ui/khach/dattour/` |
 | File đăng ký màn hình | `ui/khach/dattour/ManHinhC.kt` |
 | File chuỗi | `res/values/strings_dattour.xml` (tự tạo; bản tiếng Anh ở `res/values-en/` làm sau cũng được) |
-| Ảnh Figma | [Docs/Figma/C-dat-tour/](../Figma/C-dat-tour/) |
+| Ảnh thiết kế | [Docs/ThietKe/C-dat-tour/](../ThietKe/C-dat-tour/) |
 
 ## Các màn hình cần làm
 
-| Mã | Ảnh Figma | Layout | Lớp Kotlin |
+| Mã | Ảnh thiết kế | Layout | Lớp Kotlin |
 |---|---|---|---|
-| A05 | [A05-dat-thanh-cong.png](../Figma/C-dat-tour/A05-dat-thanh-cong.png) | `fragment_a05_dat_thanh_cong.xml` | `DatThanhCongFragment` |
-| A09 | [A09-chi-tiet-don.png](../Figma/C-dat-tour/A09-chi-tiet-don.png) | `fragment_a09_chi_tiet_don.xml` | `ChiTietDonFragment` |
-| A08 | [A08-don-cua-toi.png](../Figma/C-dat-tour/A08-don-cua-toi.png) | `fragment_a08_don_cua_toi.xml`, `item_a08_don.xml` | `DonCuaToiFragment`, `DonAdapter` |
-| A04 | [A04-dat-tour.png](../Figma/C-dat-tour/A04-dat-tour.png) | `fragment_a04_dat_tour.xml` | `DatTourFragment` |
+| A05 | [A05-dat-thanh-cong.png](../ThietKe/C-dat-tour/A05-dat-thanh-cong.png) | `fragment_a05_dat_thanh_cong.xml` | `DatThanhCongFragment` |
+| A09 | [A09-chi-tiet-don.png](../ThietKe/C-dat-tour/A09-chi-tiet-don.png) | `fragment_a09_chi_tiet_don.xml` | `ChiTietDonFragment` |
+| A08 | [A08-don-cua-toi.png](../ThietKe/C-dat-tour/A08-don-cua-toi.png) | `fragment_a08_don_cua_toi.xml`, `item_a08_don.xml` | `DonCuaToiFragment`, `DonAdapter` |
+| A04 | [A04-dat-tour.png](../ThietKe/C-dat-tour/A04-dat-tour.png) | `fragment_a04_dat_tour.xml` | `DatTourFragment` |
 
 Nên làm theo thứ tự trong bảng: A05 và A09 chỉ có chữ và nút, A08 có danh sách, A04 có thêm phần bấm cộng trừ.
 

@@ -1,6 +1,6 @@
 # Ảnh thiết kế màn hình
 
-Ảnh thiết kế 25 màn hình, làm trước khi dựng layout (13/11/2026). Mỗi người làm ảnh các màn hình của module mình và tự commit. Nhóm không có file Figma chung, nên ảnh PNG trong thư mục này là bản thiết kế duy nhất.
+Ảnh thiết kế 25 màn hình, làm trước khi dựng layout (13/11/2026). Mỗi người làm ảnh các màn hình của module mình và tự commit. Ảnh PNG trong thư mục này là bản thiết kế duy nhất của nhóm.
 
 | Thư mục | Module | Người làm | Màn hình (theo Proposal) |
 |---|---|---|---|

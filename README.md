@@ -33,7 +33,7 @@ UMT · Học kỳ 1, 2026–2027
 | D: Quản trị tour | Phúc |
 | E: Quản trị đơn, khách, thống kê | Trúc Đào |
 
-Tài liệu: [cấu trúc dữ liệu Firestore](Docs/Firestore.md), [luật bảo mật](Docs/LuatBaoMat/), [báo cáo](Docs/BaoCao/), [ảnh thiết kế màn hình](Docs/Figma/).
+Tài liệu: [cấu trúc dữ liệu Firestore](Docs/Firestore.md), [luật bảo mật](Docs/LuatBaoMat/), [báo cáo](Docs/BaoCao/), [ảnh thiết kế màn hình](Docs/ThietKe/).
 
 ## Làm việc với Git
 

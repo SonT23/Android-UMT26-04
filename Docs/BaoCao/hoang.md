@@ -117,4 +117,4 @@
 
 - Khung điều hướng cho A00, phần xác thực và hai khu khách, quản trị — PR #48
 - Xóa màn hình cũ khỏi ngăn xếp khi chuyển vào phần khách hoặc quản trị — PR #61, đang chờ duyệt
-- Thiết kế Figma và layout Module A — PR #10, #16
+- Ảnh thiết kế và layout Module A — PR #10, #16

@@ -36,7 +36,7 @@
 - Bản đồ (B8, D8): đổi Google Maps SDK sang osmdroid (OpenStreetMap), không cần khóa API và tài khoản thanh toán.
 - A6 Quên mật khẩu: Firebase gửi email chứa liên kết đặt lại mật khẩu thay cho mã OTP 6 số.
 - E8 Quét QR: dùng zxing-android-embedded (dùng chung với C5) thay cho ML Kit. Mã đơn là id Firestore tự sinh 20 ký tự.
-- Thiết kế giao diện: Proposal ghi vẽ 25 màn hình trong một file Figma chung và nối thành prototype. Thực tế mỗi người làm ảnh thiết kế các màn hình của mình (Docs/Figma/), nhóm không có file Figma chung và không làm prototype.
+- Thiết kế giao diện: Proposal ghi vẽ 25 màn hình trong một file thiết kế chung và nối thành prototype. Thực tế mỗi người làm ảnh thiết kế các màn hình của mình (Docs/ThietKe/), không có file chung và không làm prototype.
 
 ## Công việc chung
 
@@ -68,7 +68,7 @@
 
 1. Android Studio (Kotlin, giao diện XML/Views), Gradle.
 2. Firebase: Authentication, Cloud Firestore (project tourapp-934a7).
-3. Figma (ảnh thiết kế module D), GitHub (quản lý mã nguồn, pull request, review).
+3. GitHub (quản lý mã nguồn, pull request, review).
 4. Thư viện: AndroidX Room, WorkManager, CameraX, Biometric, osmdroid, zxing-android-embedded, Material Components.
 
 ### Bài viết / bài hướng dẫn

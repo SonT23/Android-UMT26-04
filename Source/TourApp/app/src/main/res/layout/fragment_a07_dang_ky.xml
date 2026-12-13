@@ -92,7 +92,7 @@
         </com.google.android.material.textfield.TextInputLayout>
 
         <!-- Viền đỏ và dòng báo lỗi được bật trong DangKyFragment bằng matKhauTIL.error.
-             errorIconDrawable="@null": khi báo lỗi vẫn giữ biểu tượng con mắt như Figma -->
+             errorIconDrawable="@null": khi báo lỗi vẫn giữ biểu tượng con mắt như ảnh thiết kế -->
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/matKhauTIL"
             android:layout_width="match_parent"
