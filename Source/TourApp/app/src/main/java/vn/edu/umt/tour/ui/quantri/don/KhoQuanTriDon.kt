@@ -4,6 +4,7 @@ import android.content.Context
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.ListenerRegistration
+import com.google.firebase.firestore.Source
 import vn.edu.umt.tour.R
 import vn.edu.umt.tour.data.Collections
 import vn.edu.umt.tour.model.DonDat
@@ -61,6 +62,20 @@ object KhoQuanTriDon {
                 xong(danhSach, null)
             }
         }
+
+    /**
+     * E7: đọc một lần các đơn của một tour để xuất CSV từ A15. Đọc từ server, vì mất mạng thì get()
+     * trả danh sách rỗng chứ không báo lỗi, màn hình sẽ báo nhầm là chưa có đơn.
+     */
+    fun layDonCuaTour(maTour: String, xong: (List<DonDat>?, Exception?) -> Unit) {
+        db.collection(Collections.DON_DAT)
+            .whereEqualTo("maTour", maTour)
+            .get(Source.SERVER)
+            .addOnSuccessListener { ketQua ->
+                xong(ketQua.documents.mapNotNull { it.toObject(DonDat::class.java) }, null)
+            }
+            .addOnFailureListener { loi -> xong(null, loi) }
+    }
 
     /** E3: Nghe một đơn cụ thể theo mã đơn. Không tồn tại thì trả (null, null). */
     fun ngheDon(maDon: String, xong: (DonDat?, Exception?) -> Unit): ListenerRegistration =
