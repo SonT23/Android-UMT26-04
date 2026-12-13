@@ -127,4 +127,4 @@
 > Việc ngoài 8 chức năng, đưa vào bảng "Chi tiết các công việc". Mỗi dòng: `- Việc — Chú ý`.
 
 - Package util/ (kiểm tra dữ liệu, định dạng) kèm unit test; điều hướng đơn — PR #32, #33
-- Figma, layout module E — PR #11, #17
+- Ảnh thiết kế, layout module E — PR #11, #17

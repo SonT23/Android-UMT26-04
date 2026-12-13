@@ -158,7 +158,7 @@ Mỗi commit chỉ chứa **một** tính năng hoặc thay đổi, đừng gộ
 **Trước khi mở PR**, tự kiểm tra:
 
 - Build không lỗi: Android Studio **Build → Make Project**, hoặc `./gradlew assembleDebug` trong `Source/TourApp`.
-- Chạy app, mở màn hình của mình trong danh sách **Xem thử** và bấm thử đúng chức năng vừa làm.
+- Chạy app, vào màn hình của mình và bấm thử đúng chức năng vừa làm.
 - Branch đã có code mới nhất của `main` (mục 3.7). Conflict thì tự gộp trên máy trước, không đẩy sang người duyệt.
 - PR chỉ chứa file trong module của mình. Có sửa file dùng chung (xem bảng "Ai code ở đâu" trong [Source/TourApp/README.md](Source/TourApp/README.md)) thì đã báo nhóm.
 
@@ -277,23 +277,23 @@ git push -u origin feature/<ten-chuc-nang>
 
 **Lỡ commit sai tên hoặc email** (chưa push): sửa lại theo 1.3 rồi chạy `git commit --amend --reset-author --no-edit`.
 
-## 7. Commit thiết kế Figma
+## 7. Commit ảnh thiết kế
 
-File Figma nằm trên mạng nên Git không lưu được. Mỗi người **xuất ảnh PNG các màn hình mình vẽ** vào thư mục module của mình trong `Docs/Figma/`, rồi tự commit. Bảng thư mục, người làm và quy tắc đặt tên nằm ở [Docs/Figma/README.md](Docs/Figma/README.md).
+Mỗi người **xuất ảnh PNG các màn hình mình vẽ** vào thư mục module của mình trong `Docs/ThietKe/`, rồi tự commit. Bảng thư mục, người làm và quy tắc đặt tên nằm ở [Docs/ThietKe/README.md](Docs/ThietKe/README.md).
 
-1. Trong Figma, đặt tên frame đúng mã màn hình, vd. `A01-trang-chu`.
-2. Chọn các frame của mình → khung bên phải, mục **Export** → **+** → `PNG`, `1x` → **Export**.
+1. Đặt tên ảnh đúng mã màn hình, vd. `A01-trang-chu.png`.
+2. Xuất ảnh PNG khổ 412 × 917.
 3. Chép ảnh vào thư mục module, rồi commit **mỗi màn hình một commit**:
 
    ```bash
    git switch main
    git pull
-   git switch -c docs/figma-kham-pha                 # đổi theo thư mục module của mình
-   git add Docs/Figma/B-kham-pha/A01-trang-chu.png
-   git commit -m "[+] Thiết kế Figma màn hình A01 Trang chủ"
-   git add Docs/Figma/B-kham-pha/A02-tim-tour.png
-   git commit -m "[+] Thiết kế Figma màn hình A02 Tìm tour"
-   git push -u origin docs/figma-kham-pha
+   git switch -c docs/thiet-ke-kham-pha              # đổi theo thư mục module của mình
+   git add Docs/ThietKe/B-kham-pha/A01-trang-chu.png
+   git commit -m "[+] Thiết kế màn hình A01 Trang chủ"
+   git add Docs/ThietKe/B-kham-pha/A02-tim-tour.png
+   git commit -m "[+] Thiết kế màn hình A02 Tìm tour"
+   git push -u origin docs/thiet-ke-kham-pha
    ```
 
 4. Mở PR như mục 3.3.
@@ -307,8 +307,7 @@ Cả nhóm làm chung project `Source/TourApp`, mỗi người một package. Gi
 - **Mỗi chức năng một branch, một PR.** Tên branch `feature/<mã chức năng>-<tên>`, vd. `feature/b7-chia-se-tour`. Commit mang mã chức năng, vd. `[+] B7 Chia sẻ tour`, `[m] C1 Giữ số người khi xoay máy`.
 - **Phần nền** (khung điều hướng, `model/`, Firebase, `util/`) làm trên branch riêng, vd. `feature/khung-dieu-huong`, `feature/model`.
 - **Nối màn hình** theo mục "Nối các màn hình" trong [Source/TourApp/README.md](Source/TourApp/README.md): khung chứa Fragment có id `khung`, mở màn hình con bằng `replace` + `addToBackStack`, truyền mã qua `newInstance`. Nối trong module thì tự làm cùng chức năng; nối sang module người khác thì người nhận viết `newInstance` trước.
-- **Không chờ phần của người khác.** Chưa có khung điều hướng thì test qua danh sách Xem thử; chưa có `model/`, `util/` hay Firebase thì tạm dùng dữ liệu mẫu và code tạm trong package của mình, khi phần đó merge thì đổi sang.
-- **Giữ danh sách Xem thử** (`MainActivity` tạm, package `xemthu/`) tới tuần 10. Màn hình nhận tham số qua `newInstance` thì sửa dòng đăng ký trong `ManHinhX.kt` để truyền một mã mẫu.
+- **Không chờ phần của người khác.** Chưa có `model/`, `util/` hay Firebase thì tạm dùng dữ liệu mẫu và code tạm trong package của mình, khi phần đó merge thì đổi sang.
 - Sửa file dùng chung (Manifest, Gradle, theme, `strings.xml` chung, database dùng chung) thì báo nhóm trước khi push. Sau khi PR sửa Gradle được merge, mọi người `git pull` rồi bấm **Sync Now**.
 
 ## Tóm tắt hằng ngày

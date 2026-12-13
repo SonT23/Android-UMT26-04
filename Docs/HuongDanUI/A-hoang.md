@@ -10,24 +10,24 @@
 | Package Kotlin | `Source/TourApp/app/src/main/java/vn/edu/umt/tour/ui/auth/` |
 | File đăng ký màn hình | `ui/auth/ManHinhA.kt` |
 | File chuỗi | `res/values/strings_taikhoan.xml` (tự tạo; bản tiếng Anh ở `res/values-en/` làm sau cũng được) |
-| Ảnh Figma | [Docs/Figma/A-tai-khoan/](../Figma/A-tai-khoan/) |
+| Ảnh thiết kế | [Docs/ThietKe/A-tai-khoan/](../ThietKe/A-tai-khoan/) |
 
 ## Các màn hình cần làm
 
-| Mã | Ảnh Figma | Layout | Lớp Kotlin | Trạng thái |
+| Mã | Ảnh thiết kế | Layout | Lớp Kotlin | Trạng thái |
 |---|---|---|---|---|
-| A06 | [A06-dang-nhap.png](../Figma/A-tai-khoan/A06-dang-nhap.png) | `fragment_a06_dang_nhap.xml` | `DangNhapFragment` | Đã xong |
-| A07 | [A07-dang-ky.png](../Figma/A-tai-khoan/A07-dang-ky.png) | `fragment_a07_dang_ky.xml` | `DangKyFragment` | Đã xong |
-| A00 | [A00-khoi-dong.png](../Figma/A-tai-khoan/A00-khoi-dong.png) | `fragment_a00_khoi_dong.xml` | `KhoiDongFragment` | Đã xong |
-| A10 | [A10-tai-khoan.png](../Figma/A-tai-khoan/A10-tai-khoan.png) | `fragment_a10_tai_khoan.xml` | `TaiKhoanFragment` | Đã xong |
-| A19 | [A19-cai-dat.png](../Figma/A-tai-khoan/A19-cai-dat.png) | `fragment_a19_cai_dat.xml` | `CaiDatFragment` | Đã xong |
-| A20 | [A20-quen-mat-khau.png](../Figma/A-tai-khoan/A20-quen-mat-khau.png) | `fragment_a20_quen_mat_khau.xml` | `QuenMatKhauFragment` | Đã xong bước 2 (nhập mã); bước 1 và 3 làm sau |
+| A06 | [A06-dang-nhap.png](../ThietKe/A-tai-khoan/A06-dang-nhap.png) | `fragment_a06_dang_nhap.xml` | `DangNhapFragment` | Đã xong |
+| A07 | [A07-dang-ky.png](../ThietKe/A-tai-khoan/A07-dang-ky.png) | `fragment_a07_dang_ky.xml` | `DangKyFragment` | Đã xong |
+| A00 | [A00-khoi-dong.png](../ThietKe/A-tai-khoan/A00-khoi-dong.png) | `fragment_a00_khoi_dong.xml` | `KhoiDongFragment` | Đã xong |
+| A10 | [A10-tai-khoan.png](../ThietKe/A-tai-khoan/A10-tai-khoan.png) | `fragment_a10_tai_khoan.xml` | `TaiKhoanFragment` | Đã xong |
+| A19 | [A19-cai-dat.png](../ThietKe/A-tai-khoan/A19-cai-dat.png) | `fragment_a19_cai_dat.xml` | `CaiDatFragment` | Đã xong |
+| A20 | [A20-quen-mat-khau.png](../ThietKe/A-tai-khoan/A20-quen-mat-khau.png) | `fragment_a20_quen_mat_khau.xml` | `QuenMatKhauFragment` | Đã xong bước 2 (nhập mã); bước 1 và 3 làm sau |
 
 Nên làm theo thứ tự trong bảng: A06 đơn giản nhất và các màn hình sau dùng lại cách làm ô nhập, nút của nó. Module A không có danh sách nên không cần Adapter.
 
 Dữ liệu mẫu (họ tên, email, số điện thoại) nằm trong `DuLieuMau.kt`. Icon tự thêm (`ic_fingerprint`, `ic_photo_camera`, `ic_settings`, `ic_language`, `ic_dark_mode`) vẽ cùng kiểu nét với bộ icon chung.
 
-Chỗ khác với ảnh Figma, sẽ làm khi nối chức năng:
+Chỗ khác với ảnh thiết kế, sẽ làm khi nối chức năng:
 
 - A00: tên ứng dụng lấy từ `@string/app_name` ("Đặt Tour") thay cho chữ "TourApp" trong ảnh, để khớp tên dưới biểu tượng app.
 - A06, A07: ô nhập để trống khi chạy; dữ liệu như trong ảnh chỉ hiện ở bản xem trước của Layout Editor.
@@ -80,7 +80,7 @@ Chỗ khác với ảnh Figma, sẽ làm khi nối chức năng:
 
 ### A20 Quên mật khẩu
 
-- Chức năng có 3 bước (Email → Mã OTP → Mật khẩu mới). Ảnh Figma vẽ bước 2; dựng bước 2 trước.
+- Chức năng có 3 bước (Email → Mã OTP → Mật khẩu mới). Ảnh thiết kế vẽ bước 2; dựng bước 2 trước.
 - Hàng chỉ bước: 3 `TextView` tròn 28dp (bước đã qua dùng `ic_check`, bước hiện tại nền `?attr/colorPrimary`, bước chưa tới nền `?attr/colorSurfaceVariant`), nối bằng 2 `View` cao 2dp, bên dưới là 3 nhãn.
 - 6 ô nhập mã: `LinearLayout` ngang chứa 6 `EditText`, mỗi ô `layout_weight="1"`, `android:maxLength="1"`, `android:inputType="number"`, `android:gravity="center"`.
 - "Gửi lại mã sau 00:45", nút "Xác nhận mã", dòng ghi chú.

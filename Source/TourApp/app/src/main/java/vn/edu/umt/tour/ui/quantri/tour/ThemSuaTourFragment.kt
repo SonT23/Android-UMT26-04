@@ -318,7 +318,7 @@ class ThemSuaTourFragment : Fragment() {
                 vm.dsDiemDen = dsDiem
                 if (maTour == null) {
                     // Tour mới: lịch trình có sẵn Ngày 1, hiện cho khách, chưa nổi bật
-                    // (layout để cả hai công tắc bật như ảnh Figma nên phải đặt lại ở đây)
+                    // (layout để cả hai công tắc bật như ảnh thiết kế nên phải đặt lại ở đây)
                     // Đặt lại cả form (cần khi bỏ bản nháp của tour mới rồi nạp lại)
                     dienForm(view, BanNhap(lichTrinh = listOf(NgayLichTrinh(1, getString(R.string.a14_ngay_moi)))))
                     noiBatSW.isChecked = false

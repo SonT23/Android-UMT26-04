@@ -1,6 +1,8 @@
 # Hướng dẫn dựng giao diện cho từng thành viên
 
-Giai đoạn này mỗi người dựng **toàn bộ giao diện** các màn hình của module mình theo thiết kế trong `Docs/Figma/`, dùng dữ liệu mẫu. Chưa cần API, chưa cần database, chưa cần khung điều hướng. Phần nối các màn hình lại với nhau làm sau.
+> Tài liệu của giai đoạn dựng giao diện (tháng 11/2026), giữ lại để tra cứu. Danh sách "Xem thử màn hình", `MainActivity` và các file `ManHinhX.kt` nhắc trong thư mục này đã gỡ khỏi app ngày 13/12/2026.
+
+Giai đoạn này mỗi người dựng **toàn bộ giao diện** các màn hình của module mình theo thiết kế trong `Docs/ThietKe/`, dùng dữ liệu mẫu. Chưa cần API, chưa cần database, chưa cần khung điều hướng. Phần nối các màn hình lại với nhau làm sau.
 
 Chỉ dùng những gì đã học đến bài A08: Activity, Fragment, Intent, các view cơ bản, layout, ListView, RecyclerView với Adapter và ViewHolder, Spinner.
 
@@ -30,7 +32,7 @@ Hai tài liệu chung cần đọc trước:
    ```
 
 2. Android Studio → **File → Open** → chọn thư mục `Source/TourApp`. Bấm **Run** một lần để chắc project chạy được: sẽ thấy màn hình "Xem thử màn hình" có dòng "A01 · Trang chủ".
-3. Làm từng màn hình theo bảng trong file hướng dẫn của mình. Mở ảnh Figma bên cạnh để so.
+3. Làm từng màn hình theo bảng trong file hướng dẫn của mình. Mở ảnh thiết kế bên cạnh để so.
 4. Xong màn hình nào thì thêm một dòng vào file `ManHinhX.kt` của mình, bấm Run để xem, rồi **commit riêng màn hình đó**.
 5. Push và mở pull request. Không cần chờ xong hết mới mở: 2 đến 3 màn hình một PR là vừa.
 
@@ -38,15 +40,15 @@ Hai tài liệu chung cần đọc trước:
 
 - Chỉ tạo và sửa file trong package của mình và các file tài nguyên mang mã màn hình của mình.
 - Không sửa `MainActivity.kt`, package `xemthu/`, `AndroidManifest.xml`, `colors.xml`, `themes.xml`, `dimens.xml`, `strings.xml`, file Gradle. Cần sửa thì nhắn nhóm trước.
-- Không vẽ thanh điều hướng dưới trong layout của mình, dù ảnh Figma có vẽ.
+- Không vẽ thanh điều hướng dưới trong layout của mình, dù ảnh thiết kế có vẽ.
 - Không gõ chữ cứng trong layout: mọi chữ đặt trong file chuỗi của module. Riêng dữ liệu mẫu (tên tour, tên khách, số tiền) thì để trong file `DuLieuMau.kt` của package mình.
-- Phần nào ảnh Figma có mà chưa học (bản đồ, camera, biểu đồ, kéo thả, bảng trượt từ dưới lên): dựng **hình giữ chỗ** theo chỉ dẫn trong file của mình, chức năng thật làm sau.
+- Phần nào ảnh thiết kế có mà chưa học (bản đồ, camera, biểu đồ, kéo thả, bảng trượt từ dưới lên): dựng **hình giữ chỗ** theo chỉ dẫn trong file của mình, chức năng thật làm sau.
 - Phần ai làm thì người đó tự commit và tự push bằng tài khoản của mình.
 
 ## Tự kiểm tra trước khi mở pull request
 
 - [ ] Bấm Run không lỗi; mọi màn hình của mình mở được từ danh sách xem thử.
-- [ ] So với ảnh Figma: đủ thành phần, đúng thứ tự, khoảng cách gần giống.
+- [ ] So với ảnh thiết kế: đủ thành phần, đúng thứ tự, khoảng cách gần giống.
 - [ ] Tên file layout, tên chuỗi đều bắt đầu bằng mã màn hình.
 - [ ] Không có chữ cứng trong layout (Android Studio tô vàng dòng `android:text="..."` gõ thẳng chữ).
 - [ ] Mỗi màn hình một commit, tiền tố `[+]`.

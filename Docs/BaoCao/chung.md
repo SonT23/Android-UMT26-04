@@ -18,11 +18,11 @@
 | 2403700245 | Huỳnh Hoàn Phúc | […%] |
 | 2403700020 | Nguyễn Ngọc Trúc Đào | […%] |
 
-> Tổng 100%, không chia đều (template cấm 5-5). Số liệu tham khảo đến 06/12/2026 (GitHub): PR đã merge: Sơn 19, Trúc Đào 12, Phúc 11, Thịnh 7, Hoàng 5; PR đang chờ duyệt: Hoàng 6, Trúc Đào 2, Thịnh 1, Sơn 1. Commit trên main (không tính merge): Sơn 47, Phúc 37, Hoàng 24, Trúc Đào 19, Thịnh 12. Cập nhật lại bằng GitHub Insights → Contributors hoặc `git shortlog -sne --no-merges main` trước khi chốt.
+> Tổng 100%, không chia đều (template cấm 5-5). Số liệu tham khảo đến 13/12/2026 (GitHub, sau PR #85): PR đã merge: Sơn 26, Trúc Đào 17, Hoàng 14, Thịnh 13, Phúc 13. Commit trên main (không tính merge): Sơn 54, Hoàng 42, Phúc 41, Trúc Đào 26, Thịnh 23 (hai tên Phu-Thinh và Nguyễn Phú Thịnh cộng lại). Cập nhật lại bằng GitHub Insights → Contributors hoặc `git shortlog -sne --no-merges main` trước khi chốt.
 
 ## Thông tin cần thiết để thực thi chương trình
 
-- Cài APK trong thư mục Release/ của repo [điền tên file APK khi xuất] lên điện thoại Android 7.0 (API 24) trở lên. Máy cần Internet. App xin quyền camera (A5, D6, E8) và thông báo (C7, C8) khi dùng tới.
+- Cài file Release/TourApp-v1.0.apk trong repo lên điện thoại Android 7.0 (API 24) trở lên. Máy cần Internet. App xin quyền camera (A5, D6, E8), vị trí (D8) và thông báo (C7, C8) khi dùng tới.
 - Mã nguồn: https://github.com/SonT23/Android-UMT26-04, thư mục Source/TourApp. Mở bằng Android Studio, chờ Gradle Sync rồi chạy cấu hình app. File google-services.json (project Firebase tourapp-934a7) đã có sẵn trong repo, không cần cài gì thêm.
 - Dữ liệu dùng chung lưu trên Firebase: Authentication (email và mật khẩu) và Cloud Firestore với 6 collection nguoi_dung, diem_den, tour, dot_khoi_hanh, don_dat, thanh_toan (mô tả trong Docs/Firestore.md). Dữ liệu riêng trên máy lưu bằng Room (yêu thích, đã xem, lịch sử tìm, nháp tour…). Không cần cài cơ sở dữ liệu.
 - Tài khoản demo: [điền tài khoản khách và tài khoản quản trị khi nộp; không ghi vào repo]. Khách cũng có thể bấm “Xem tour không cần đăng nhập” ở màn hình đăng nhập để xem tour.
@@ -36,6 +36,7 @@
 - Bản đồ (B8, D8): đổi Google Maps SDK sang osmdroid (OpenStreetMap), không cần khóa API và tài khoản thanh toán.
 - A6 Quên mật khẩu: Firebase gửi email chứa liên kết đặt lại mật khẩu thay cho mã OTP 6 số.
 - E8 Quét QR: dùng zxing-android-embedded (dùng chung với C5) thay cho ML Kit. Mã đơn là id Firestore tự sinh 20 ký tự.
+- Thiết kế giao diện: Proposal ghi vẽ 25 màn hình trong một file thiết kế chung và nối thành prototype. Thực tế mỗi người làm ảnh thiết kế các màn hình của mình (Docs/ThietKe/), không có file chung và không làm prototype.
 
 ## Công việc chung
 
@@ -52,9 +53,10 @@
 3. **Ảnh nén lưu thẳng trong Firestore thay cho Cloud Storage.** D6 (Phúc) nén ảnh JPEG cạnh dài tối đa 720 px, lưu dạng base64; A5 (Hoàng) và module B (Sơn) dùng chung lớp AnhTour để nén và giải mã thu nhỏ.
 4. **Làm việc khi mất mạng.** D7 (Phúc) lưu nháp tour bằng Room và dùng WorkManager tự gửi lên khi có mạng lại.
 5. **Tìm kiếm không dấu và gợi ý từ lịch sử tìm.** B2, B4 (Sơn): chuẩn hóa chữ bằng Normalizer để “da lat” khớp “Đà Lạt”; gợi ý lấy từ Room và dữ liệu Firestore.
-6. **Khóa bằng sinh trắc học và hai ngôn ngữ, giao diện tối.** ★A8, A7 (Hoàng): BiometricPrompt, đổi ngôn ngữ trong app bằng AppCompatDelegate.setApplicationLocales. [Kiểm tra đủ bản tiếng Anh cho mọi module trước khi ghi.]
-7. **Quy trình Git và kiểm thử.** Mỗi chức năng một branch và một pull request, ruleset bắt buộc một thành viên khác duyệt trước khi merge, tiền tố commit [+]/[m]/[-]; hơn 60 pull request. Unit test cho các lớp xử lý dữ liệu (KhoTour, KhoQuanTriTour, KhoQuanTriDon, KhoDatTour, util). [Ghi số unit test khi chốt.]
-8. [Luật bảo mật Firestore theo vai trò, viết 11–13/12: khách chỉ đọc tour, đọc và tạo đơn của mình; quản trị ghi được mọi thứ.]
+6. **Khóa bằng sinh trắc học và hai ngôn ngữ, giao diện tối.** ★A8, A7 (Hoàng): BiometricPrompt, đổi ngôn ngữ trong app bằng AppCompatDelegate.setApplicationLocales. Cả 5 module đều có đủ chuỗi tiếng Anh.
+7. **Quy trình Git và kiểm thử.** Mỗi chức năng một branch và một pull request, ruleset bắt buộc một thành viên khác duyệt trước khi merge, tiền tố commit [+]/[m]/[-]; hơn 80 pull request. Hơn 50 unit test cho phần xử lý dữ liệu: tìm và lọc tour, bản đồ, giờ nhắc lịch, tour, đợt khởi hành và bản nháp, đơn đặt, ảnh, kiểm tra và định dạng dữ liệu.
+8. **Luật bảo mật Firestore theo vai trò.** Viết và thử bằng 67 trường hợp trên Firestore Emulator (Sơn, Docs/LuatBaoMat). Khách chỉ đọc tour đang bán và đơn của mình; đơn mới phải đúng giá của đợt và cộng đúng số chỗ; khách không tự đổi được vai trò. Chỉ quản trị sửa tour, xác nhận đơn và ghi thanh toán.
+9. **Theo dõi đơn chạy nền.** ★C8 (Thịnh): nghe thay đổi của đơn trên Firestore khi app mở, dùng WorkManager kiểm tra định kỳ khi app chạy nền, so với trạng thái đã lưu trong Room nên chỉ báo khi đơn thực sự đổi trạng thái.
 
 ## Tham khảo
 
@@ -66,7 +68,7 @@
 
 1. Android Studio (Kotlin, giao diện XML/Views), Gradle.
 2. Firebase: Authentication, Cloud Firestore (project tourapp-934a7).
-3. Figma (thiết kế 25 màn hình), GitHub (quản lý mã nguồn, pull request, review).
+3. GitHub (quản lý mã nguồn, pull request, review).
 4. Thư viện: AndroidX Room, WorkManager, CameraX, Biometric, osmdroid, zxing-android-embedded, Material Components.
 
 ### Bài viết / bài hướng dẫn

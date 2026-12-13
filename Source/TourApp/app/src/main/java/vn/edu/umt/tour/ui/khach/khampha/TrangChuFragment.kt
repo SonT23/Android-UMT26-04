@@ -37,7 +37,7 @@ class TrangChuFragment : Fragment() {
             moManHinhCon(TimTourFragment.newInstance())
         }
         // Chuông: sang tab Đơn của tôi để xem đơn đã được xác nhận chưa.
-        // Mở từ danh sách Xem thử thì không có thanh tab, mở A08 như một màn hình con.
+        // Không có thanh tab thì mở A08 như một màn hình con.
         view.findViewById<View>(R.id.thongBaoIV).setOnClickListener {
             val thanhTab = requireActivity().findViewById<BottomNavigationView?>(R.id.thanhDuoiBNV)
             if (thanhTab != null && thanhTab.menu.findItem(R.id.tabA08) != null) {

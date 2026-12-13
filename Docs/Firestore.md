@@ -119,7 +119,7 @@ Tài khoản bị khóa (`biKhoa = true`) vẫn đọc được hồ sơ của m
 Luật viết theo bảng trên nằm ở [`LuatBaoMat/firestore.rules`](LuatBaoMat/firestore.rules). Chủ project áp dụng bằng cách: Firebase console → Firestore Database → **Rules** → dán toàn bộ file → **Publish**. Sửa luật thì sửa file trong repo trước (qua PR), rồi mới dán lại.
 
 - **Chạy thử trước khi dán:** [`LuatBaoMat/test_luat.py`](LuatBaoMat/test_luat.py) chạy luật trên Firestore Emulator (trên máy, không đụng project thật) với 67 trường hợp: mọi thao tác app đang làm phải được phép, các thao tác gian lận phải bị chặn. Cách chạy ghi ở đầu file.
-- **Sau khi áp dụng:** danh sách "Xem thử màn hình" mở màn hình quản trị (A11–A18, A23, D) khi chưa đăng nhập sẽ báo lỗi quyền. Đăng nhập tài khoản quản trị ở app trước rồi mới mở Xem thử.
+- **Đã áp dụng ngày 10/12/2026.** Đọc ẩn danh `nguoi_dung`, `don_dat`, `thanh_toan` đều bị chặn.
 - **Chức năng mới đọc, ghi Firestore** (ví dụ ★C8 nghe `don_dat` của khách) phải lọc đúng như luật: khách luôn `whereEqualTo("maKhach", uid)`, không đọc cả collection.
 
 ## Dữ liệu chỉ lưu trên máy (Room, không lên Firestore)

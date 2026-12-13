@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- A12 Sửa điểm đến. Trong Figma đây là bảng trượt từ dưới lên;
+<!-- A12 Sửa điểm đến. Trong ảnh thiết kế đây là bảng trượt từ dưới lên;
      giai đoạn này dựng thành một màn hình riêng. Bọc ScrollView vì máy nhỏ có thể không đủ chỗ. -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"

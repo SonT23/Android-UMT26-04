@@ -140,5 +140,5 @@
 > Việc ngoài 8 chức năng, đưa vào bảng "Chi tiết các công việc". Mỗi dòng: `- Việc — Chú ý`.
 
 - Nền Firebase: Gradle, google-services.json, dữ liệu mẫu — PR #35
-- Figma, layout module D — PR #5, #19
+- Ảnh thiết kế, layout module D — PR #5, #19
 - Nạp dữ liệu demo cho module D: 10 đợt khởi hành ngày đi sau 17/12, điểm dừng có tọa độ cho tour T02–T05, ảnh minh họa cho 5 tour (nguồn ghi ở phần Tham khảo) — 06/12/2026

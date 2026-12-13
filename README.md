@@ -11,13 +11,29 @@ UMT · Học kỳ 1, 2026–2027
 |---|---|
 | `Source/` | Project Android Studio (Kotlin, giao diện XML) |
 | `Release/` | File APK bản nộp |
-| `Docs/` | Proposal, báo cáo, sơ đồ database, thông tin thành viên |
+| `Docs/` | Báo cáo, cấu trúc dữ liệu và luật bảo mật Firestore, ảnh thiết kế màn hình, thông tin thành viên |
 | `Videos/` | Video demo. GitHub không nhận file trên 100 MB, video lớn thì để link Google Drive/YouTube trong một file `.md` ở đây |
 | `References/` | Tài liệu tham khảo, nguồn ảnh và icon đã dùng |
 
-## Đang làm gì
+## Cài app và chạy mã nguồn
 
-Giai đoạn dựng giao diện: mỗi người làm các màn hình của module mình theo thiết kế trong [Docs/Figma/](Docs/Figma/). Hướng dẫn cho từng người ở **[Docs/HuongDanUI/](Docs/HuongDanUI/)**.
+- **Cài app:** tải APK trong [Release/](Release/) về điện thoại Android 7.0 (API 24) trở lên rồi cài. Máy cần Internet.
+- **Chạy mã nguồn:** mở thư mục `Source/TourApp` bằng Android Studio. Chi tiết ở [Source/TourApp/README.md](Source/TourApp/README.md).
+- **Xem không cần tài khoản:** ở màn hình đăng nhập bấm **Xem tour không cần đăng nhập**.
+
+## Tình trạng
+
+Đã đủ 40 chức năng theo Proposal, mỗi người 8 chức năng, trong đó 1 chức năng khó (★). Từ 13/12/2026 chỉ sửa lỗi, không thêm chức năng. Vấn đáp: 17/12/2026.
+
+| Module | Người làm |
+|---|---|
+| A: Tài khoản, phiên, cài đặt | Hoàng |
+| B: Khám phá tour | Sơn |
+| C: Đặt tour, đơn của khách | Thịnh |
+| D: Quản trị tour | Phúc |
+| E: Quản trị đơn, khách, thống kê | Trúc Đào |
+
+Tài liệu: [cấu trúc dữ liệu Firestore](Docs/Firestore.md), [luật bảo mật](Docs/LuatBaoMat/), [báo cáo](Docs/BaoCao/), [ảnh thiết kế màn hình](Docs/ThietKe/).
 
 ## Làm việc với Git
 
