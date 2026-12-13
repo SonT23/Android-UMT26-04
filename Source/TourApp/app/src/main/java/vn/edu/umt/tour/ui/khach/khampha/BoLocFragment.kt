@@ -62,7 +62,7 @@ class BoLocFragment : Fragment() {
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         diemDenSP.adapter = adapter
 
-        // Hiện lại bộ lọc A02 đang dùng. Mở từ danh sách Xem thử thì không có, dùng bộ lọc trống.
+        // Hiện lại bộ lọc A02 đang dùng, không có thì dùng bộ lọc trống.
         val dangDung = if (arguments != null) BoLoc.tuBundle(requireArguments()) else BoLoc()
         tuKhoa = arguments?.getString(TU_KHOA) ?: ""
         hienBoLoc(dangDung)
@@ -86,7 +86,7 @@ class BoLocFragment : Fragment() {
         sapXepCG.setOnCheckedStateChangeListener { _, _ -> demTour() }
         demTour()
 
-        // Mở thẳng từ danh sách Xem thử thì A02 chưa đọc tour lần nào: tự đọc, rồi điền điểm đến và đếm lại
+        // Hệ thống tạo lại màn hình này khi A02 chưa đọc tour lần nào: tự đọc, rồi điền điểm đến và đếm lại
         if (tatCa.isEmpty()) {
             KhoTour.layTourDangBan(requireContext()) { ketQua, _ ->
                 if (daDong() || ketQua == null) return@layTourDangBan
