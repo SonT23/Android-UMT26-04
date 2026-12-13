@@ -37,7 +37,7 @@ File dùng chung, chỉ sửa sau khi báo nhóm: `AndroidManifest.xml`, `colors
 
 **Hướng dẫn riêng cho từng người** (màn hình nào, tên file nào, dùng view gì) nằm ở [Docs/HuongDanUI/](../../Docs/HuongDanUI/). Phần dưới đây là quy định chung.
 
-Mỗi người dựng hết giao diện các màn hình của mình theo Figma, dùng dữ liệu mẫu (cả 25 màn hình đã xong ngày 19/11). Bước tiếp theo là nối các màn hình với nhau, xem mục **Nối các màn hình** bên dưới.
+Mỗi người dựng hết giao diện các màn hình của mình theo ảnh thiết kế, dùng dữ liệu mẫu (cả 25 màn hình đã xong ngày 19/11). Bước tiếp theo là nối các màn hình với nhau, xem mục **Nối các màn hình** bên dưới.
 
 Màn hình mẫu để làm theo: **A01 Trang chủ** trong `ui/khach/khampha/`.
 
@@ -45,7 +45,7 @@ Màn hình mẫu để làm theo: **A01 Trang chủ** trong `ui/khach/khampha/`.
 
 Ví dụ màn hình A06 Đăng nhập của Hoàng:
 
-1. **Tạo layout.** Chuột phải `res/layout` → **New → Layout Resource File** → tên `fragment_a06_dang_nhap`. Dựng giao diện theo Figma.
+1. **Tạo layout.** Chuột phải `res/layout` → **New → Layout Resource File** → tên `fragment_a06_dang_nhap`. Dựng giao diện theo ảnh thiết kế.
 2. **Thêm chuỗi.** Mọi chữ trên màn hình đặt trong file chuỗi của module (`res/values/strings_taikhoan.xml`), tên bắt đầu bằng mã màn hình: `a06_dang_nhap`, `a06_quen_mat_khau`. Lần đầu thì tạo file bằng chuột phải `res/values` → **New → Values Resource File**. Bản tiếng Anh ở `res/values-en/` có thể bổ sung sau.
 3. **Tạo Fragment.** Chuột phải package của mình → **New → Kotlin Class/File** → `DangNhapFragment`:
 
@@ -104,7 +104,7 @@ Icon có màu đen, đổi màu bằng `app:tint`:
 
 Cần icon chưa có: chuột phải `res/drawable` → **New → Vector Asset** → bấm vào hình ở ô *Clip art* để tìm, đặt tên `ic_<tên>`. Cần nền riêng cho màn hình của mình thì đặt tên có mã màn hình, vd. `bg_a05_tron_xanh.xml`.
 
-### Bảng tra: thành phần trong Figma dựng bằng gì
+### Bảng tra: thành phần trong ảnh thiết kế dựng bằng gì
 
 Các đoạn XML dưới đây đã chạy thử với theme của project, chép vào rồi đổi `id` và chuỗi.
 
@@ -193,7 +193,7 @@ Hàng chip dài hơn màn hình thì đặt `ChipGroup` trong một `HorizontalS
 
 **Các thành phần khác**
 
-| Trong Figma | Dùng |
+| Trong ảnh thiết kế | Dùng |
 | --- | --- |
 | Thẻ có viền bo góc | `com.google.android.material.card.MaterialCardView` với `style="?attr/materialCardViewOutlinedStyle"` (xem `item_a01_tour_noi_bat.xml`) |
 | Công tắc bật tắt | `com.google.android.material.materialswitch.MaterialSwitch`, chữ đặt ở `android:text` |

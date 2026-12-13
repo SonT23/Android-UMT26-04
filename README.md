@@ -11,7 +11,7 @@ UMT · Học kỳ 1, 2026–2027
 |---|---|
 | `Source/` | Project Android Studio (Kotlin, giao diện XML) |
 | `Release/` | File APK bản nộp |
-| `Docs/` | Báo cáo, cấu trúc dữ liệu và luật bảo mật Firestore, thiết kế Figma, thông tin thành viên |
+| `Docs/` | Báo cáo, cấu trúc dữ liệu và luật bảo mật Firestore, ảnh thiết kế màn hình, thông tin thành viên |
 | `Videos/` | Video demo. GitHub không nhận file trên 100 MB, video lớn thì để link Google Drive/YouTube trong một file `.md` ở đây |
 | `References/` | Tài liệu tham khảo, nguồn ảnh và icon đã dùng |
 
@@ -33,7 +33,7 @@ UMT · Học kỳ 1, 2026–2027
 | D: Quản trị tour | Phúc |
 | E: Quản trị đơn, khách, thống kê | Trúc Đào |
 
-Tài liệu: [cấu trúc dữ liệu Firestore](Docs/Firestore.md), [luật bảo mật](Docs/LuatBaoMat/), [báo cáo](Docs/BaoCao/), [thiết kế Figma](Docs/Figma/).
+Tài liệu: [cấu trúc dữ liệu Firestore](Docs/Firestore.md), [luật bảo mật](Docs/LuatBaoMat/), [báo cáo](Docs/BaoCao/), [ảnh thiết kế màn hình](Docs/Figma/).
 
 ## Làm việc với Git
 

@@ -131,4 +131,4 @@
 - Thiết kế cấu trúc dữ liệu Firestore (Docs/Firestore.md) — PR #25, #70
 - Luật bảo mật Firestore và bộ thử trên Emulator (Docs/LuatBaoMat) — PR #73
 - Khung báo cáo và script ghép báo cáo Word (Docs/BaoCao) — PR #67, #69
-- Figma, layout module B — PR #6, #13
+- Ảnh thiết kế (vẽ bằng SVG) và layout module B — PR #6, #13

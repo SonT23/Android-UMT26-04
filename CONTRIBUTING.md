@@ -277,12 +277,12 @@ git push -u origin feature/<ten-chuc-nang>
 
 **Lỡ commit sai tên hoặc email** (chưa push): sửa lại theo 1.3 rồi chạy `git commit --amend --reset-author --no-edit`.
 
-## 7. Commit thiết kế Figma
+## 7. Commit ảnh thiết kế
 
-File Figma nằm trên mạng nên Git không lưu được. Mỗi người **xuất ảnh PNG các màn hình mình vẽ** vào thư mục module của mình trong `Docs/Figma/`, rồi tự commit. Bảng thư mục, người làm và quy tắc đặt tên nằm ở [Docs/Figma/README.md](Docs/Figma/README.md).
+Mỗi người **xuất ảnh PNG các màn hình mình vẽ** vào thư mục module của mình trong `Docs/Figma/`, rồi tự commit. Bảng thư mục, người làm và quy tắc đặt tên nằm ở [Docs/Figma/README.md](Docs/Figma/README.md).
 
-1. Trong Figma, đặt tên frame đúng mã màn hình, vd. `A01-trang-chu`.
-2. Chọn các frame của mình → khung bên phải, mục **Export** → **+** → `PNG`, `1x` → **Export**.
+1. Đặt tên ảnh đúng mã màn hình, vd. `A01-trang-chu.png`.
+2. Xuất ảnh PNG khổ 412 × 917. Vẽ bằng Figma thì chọn frame → khung bên phải, mục **Export** → **+** → `PNG`, `1x` → **Export**.
 3. Chép ảnh vào thư mục module, rồi commit **mỗi màn hình một commit**:
 
    ```bash
@@ -290,9 +290,9 @@ File Figma nằm trên mạng nên Git không lưu được. Mỗi người **xu
    git pull
    git switch -c docs/figma-kham-pha                 # đổi theo thư mục module của mình
    git add Docs/Figma/B-kham-pha/A01-trang-chu.png
-   git commit -m "[+] Thiết kế Figma màn hình A01 Trang chủ"
+   git commit -m "[+] Thiết kế màn hình A01 Trang chủ"
    git add Docs/Figma/B-kham-pha/A02-tim-tour.png
-   git commit -m "[+] Thiết kế Figma màn hình A02 Tìm tour"
+   git commit -m "[+] Thiết kế màn hình A02 Tìm tour"
    git push -u origin docs/figma-kham-pha
    ```
 
