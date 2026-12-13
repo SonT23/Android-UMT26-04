@@ -5,7 +5,7 @@
 
 ## C1. Đặt tour (A04)
 
-**Trạng thái:** PR #39, #50, #58
+**Trạng thái:** PR #39, #50, #58, #83
 
 **Mô tả:** Khách chọn số người lớn, trẻ em, nhập họ tên và số điện thoại; app tính tổng tiền và tạo đơn trong giao dịch Firestore để không vượt số chỗ còn lại.
 
@@ -75,7 +75,7 @@
 
 ## C6. Thêm vào Lịch
 
-**Trạng thái:** PR #39
+**Trạng thái:** PR #39, #85
 
 **Mô tả:** Mở ứng dụng Lịch với sự kiện điền sẵn tên tour, thời gian đi và về (Intent ACTION_INSERT).
 
@@ -103,7 +103,7 @@
 
 ## ★C8. Theo dõi đơn chạy nền, chức năng khó
 
-**Trạng thái:** PR #81
+**Trạng thái:** Khó. PR #81, #85
 
 **Mô tả:** Room lưu trạng thái đã biết của từng đơn. Khi trạng thái Firestore đổi, app cập nhật Room, hủy lời nhắc nếu đơn bị hủy và gửi thông báo qua kênh cập nhật riêng. Phần khó là phối hợp dữ liệu cục bộ với Firestore realtime và worker chạy nền để chỉ báo khi trạng thái thực sự thay đổi, đồng thời không báo các đơn cũ ở lần đồng bộ đầu.
 
