@@ -2,7 +2,7 @@
 
 | File | Phiên bản | Ngày xuất | Build từ commit | SHA-256 |
 |---|---|---|---|---|
-| `TourApp-v1.0.apk` | 1.0 | 13/12/2026 | `e756d07` | `d4ec1bf524a835542cd4eb2176c8f96fe82adbffcdd13e7a755dacb425046a88` |
+| `TourApp-v1.0.apk` | 1.0 | 13/12/2026 (bản cuối) | `c0db012` | `7cca5d2586a20defbe0f893e24651f63f3976f852db88159c6a14325e7fed913` |
 
 ## Cài lên điện thoại
 
