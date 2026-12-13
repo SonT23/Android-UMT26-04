@@ -1,5 +1,7 @@
 # Hướng dẫn dựng giao diện cho từng thành viên
 
+> Tài liệu của giai đoạn dựng giao diện (tháng 11/2026), giữ lại để tra cứu. Danh sách "Xem thử màn hình", `MainActivity` và các file `ManHinhX.kt` nhắc trong thư mục này đã gỡ khỏi app ngày 13/12/2026.
+
 Giai đoạn này mỗi người dựng **toàn bộ giao diện** các màn hình của module mình theo thiết kế trong `Docs/Figma/`, dùng dữ liệu mẫu. Chưa cần API, chưa cần database, chưa cần khung điều hướng. Phần nối các màn hình lại với nhau làm sau.
 
 Chỉ dùng những gì đã học đến bài A08: Activity, Fragment, Intent, các view cơ bản, layout, ListView, RecyclerView với Adapter và ViewHolder, Spinner.

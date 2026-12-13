@@ -6,9 +6,8 @@ Project Android Studio của nhóm 04 (Kotlin, giao diện XML). Package `vn.edu
 
 1. Android Studio → **File → Open** → chọn thư mục `Source/TourApp` (không mở thư mục gốc của repo).
 2. Chờ Gradle sync xong, chọn máy ảo hoặc điện thoại → **Run**. App mở từ A00 Khởi động rồi sang A06 Đăng nhập.
-   - Chọn **Xem tour không cần đăng nhập** để mở khung 5 tab khách. Đăng nhập Firebase và điều hướng theo vai trò thuộc PR A3.
-   - Danh sách **Xem thử** là biểu tượng thứ hai trên máy, tên "Xem thử", được cài cùng lúc với app. Muốn bấm **Run** là mở thẳng danh sách: **Run → Edit Configurations… → app → Launch: Specified Activity** → chọn `vn.edu.umt.tour.MainActivity`.
-3. Dòng lệnh: `./gradlew assembleDebug`, file APK ở `app/build/outputs/apk/debug/`.
+   - Chọn **Xem tour không cần đăng nhập** để mở khung 5 tab khách. Đăng nhập thì app mở phần khách hoặc phần quản trị theo vai trò của tài khoản.
+3. Dòng lệnh: `./gradlew assembleDebug`, file APK ở `app/build/outputs/apk/debug/`. Bản nộp: `./gradlew assembleRelease`, file ở `app/build/outputs/apk/release/`, cách đưa vào repo xem [Release/README.md](../../Release/README.md).
 
 ## Firebase
 
@@ -17,28 +16,28 @@ App dùng Firebase Authentication (đăng nhập) và Cloud Firestore (dữ li�
 - `app/google-services.json` là file cấu hình của project Firebase, đã commit sẵn trong repo (không phải mật khẩu). Thiếu file này thì plugin `google-services` báo lỗi khi build.
 - Thư viện: Firebase BoM, `firebase-auth`, `firebase-firestore` trong `gradle/libs.versions.toml`. BoM chọn phiên bản cho từng thư viện Firebase, nên trong `app/build.gradle.kts` không ghi phiên bản.
 - Tên collection lấy từ `data/Collections.kt`, vd. `db.collection(Collections.TOUR)`, không gõ chuỗi trực tiếp.
-- Dữ liệu mẫu: chạy app, trong danh sách Xem thử bấm **Firebase · Nạp dữ liệu mẫu**. Hàm ở `data/DuLieuMauFirestore.kt` ghi điểm đến DD01 đến DD06, tour T01 đến T05, đợt DT01 đến DT07 bằng id cố định, nên bấm lại nhiều lần không bị trùng.
+- Dữ liệu đã có sẵn trên Firestore, thêm và sửa bằng tài khoản quản trị trong app. `data/DuLieuMauFirestore.kt` là code nạp dữ liệu lần đầu (tháng 11), app không còn gọi tới.
 - Sau khi PR sửa Gradle được merge: `git pull` rồi bấm **Sync Now** trên thanh vàng của Android Studio (hoặc **File → Sync Project with Gradle Files**).
 
 ## Ai code ở đâu
 
 Cả nhóm làm chung **một project** này, không ai tạo project riêng. Mỗi người có một package riêng trong `java/vn/edu/umt/tour/` và chỉ tạo, sửa file trong package của mình.
 
-| Package | Module | Người làm | File đăng ký màn hình |
-| --- | --- | --- | --- |
-| `ui/auth/` | A: Tài khoản, phiên, cài đặt | Hoàng | `ManHinhA.kt` |
-| `ui/khach/khampha/` | B: Khám phá tour | Sơn | `ManHinhB.kt` |
-| `ui/khach/dattour/` | C: Đặt tour, đơn của khách | Thịnh | `ManHinhC.kt` |
-| `ui/quantri/tour/` | D: Quản trị tour | Phúc | `ManHinhD.kt` |
-| `ui/quantri/don/` | E: Quản trị đơn, khách, thống kê | Trúc Đào | `ManHinhE.kt` |
+| Package | Module | Người làm |
+| --- | --- | --- |
+| `ui/auth/` | A: Tài khoản, phiên, cài đặt | Hoàng |
+| `ui/khach/khampha/` | B: Khám phá tour | Sơn |
+| `ui/khach/dattour/` | C: Đặt tour, đơn của khách | Thịnh |
+| `ui/quantri/tour/` | D: Quản trị tour | Phúc |
+| `ui/quantri/don/` | E: Quản trị đơn, khách, thống kê | Trúc Đào |
 
-File dùng chung, chỉ sửa sau khi báo nhóm: `MainActivity.kt`, package `xemthu/`, `AndroidManifest.xml`, `colors.xml`, `themes.xml`, `dimens.xml`, `strings.xml`, file Gradle. Phần nền: khung điều hướng `ui/khung/` (Hoàng), `model/` (Thịnh), `util/` (Trúc Đào). Package `data/`: `Collections.kt` và dữ liệu mẫu Firestore (Phúc), `data/local/` Room (Sơn).
+File dùng chung, chỉ sửa sau khi báo nhóm: `AndroidManifest.xml`, `colors.xml`, `themes.xml`, `dimens.xml`, `strings.xml`, file Gradle. Phần nền: khung điều hướng `ui/khung/` (Hoàng), `model/` (Thịnh), `util/` (Trúc Đào). Package `data/`: `Collections.kt` và dữ liệu mẫu Firestore (Phúc), `data/local/` Room (Sơn).
 
 ## Làm giao diện trước, nối sau
 
 **Hướng dẫn riêng cho từng người** (màn hình nào, tên file nào, dùng view gì) nằm ở [Docs/HuongDanUI/](../../Docs/HuongDanUI/). Phần dưới đây là quy định chung.
 
-Mỗi người dựng hết giao diện các màn hình của mình theo Figma, dùng dữ liệu mẫu (cả 25 màn hình đã xong ngày 19/11). Mở biểu tượng "Xem thử" trên máy sẽ thấy danh sách "Xem thử màn hình"; bấm vào một dòng để mở màn hình đó. Bước tiếp theo là nối các màn hình với nhau, xem mục **Nối các màn hình** bên dưới.
+Mỗi người dựng hết giao diện các màn hình của mình theo Figma, dùng dữ liệu mẫu (cả 25 màn hình đã xong ngày 19/11). Bước tiếp theo là nối các màn hình với nhau, xem mục **Nối các màn hình** bên dưới.
 
 Màn hình mẫu để làm theo: **A01 Trang chủ** trong `ui/khach/khampha/`.
 
@@ -60,16 +59,8 @@ Ví dụ màn hình A06 Đăng nhập của Hoàng:
    }
    ```
 
-4. **Đăng ký để xem thử.** Mở file `ManHinhX.kt` trong package của mình, thêm một dòng:
-
-   ```kotlin
-   val manHinhA: List<ManHinh> = listOf(
-       ManHinh("A06", "Đăng nhập") { DangNhapFragment() },
-   )
-   ```
-
-5. **Run**, mở biểu tượng "Xem thử", bấm vào "A06 · Đăng nhập" trong danh sách để xem.
-6. **Commit** riêng màn hình đó: `[+] Layout A06 Đăng nhập`.
+4. **Run**, đi tới màn hình đó trong app để xem.
+5. **Commit** riêng màn hình đó: `[+] Layout A06 Đăng nhập`.
 
 Màn hình có danh sách thì làm thêm: một layout `item_...` cho một dòng, một Adapter có ViewHolder (xem `TourNoiBatAdapter.kt`), và dữ liệu mẫu trong một file riêng (xem `DuLieuMau.kt`).
 
@@ -261,7 +252,7 @@ Các chỗ nối có truyền dữ liệu:
 
 ### Mở màn hình con
 
-Mọi Activity chứa Fragment của nhóm dùng **một khung chung có id `khung`**. `XemThuActivity` đã dùng id này; `KhachActivity` và `QuanTriActivity` cũng đặt `FrameLayout` id `khung`. Nhờ vậy code dưới đây chạy được ngay trong danh sách Xem thử, và chạy trong app thật mà không phải sửa.
+Mọi Activity chứa Fragment của nhóm dùng **một khung chung có id `khung`**. `KhachActivity` và `QuanTriActivity` đều đặt `FrameLayout` id `khung`, nên code dưới đây chạy được ở cả hai phần.
 
 ```kotlin
 // Trong TrangChuFragment, khi bấm vào một tour
@@ -277,7 +268,7 @@ parentFragmentManager.beginTransaction()
 
 ### Nút Quay lại (←) và nút Hủy, Đóng trong màn hình
 
-Không gọi `requireActivity().finish()` (đóng cả Activity, trong app thật là văng khỏi cả phần khách hoặc quản trị), cũng không gọi `parentFragmentManager.popBackStack()` (màn hình mở thẳng từ danh sách Xem thử không nằm trong back stack, nên bấm không có phản ứng gì). Dùng:
+Không gọi `requireActivity().finish()` (đóng cả Activity, trong app thật là văng khỏi cả phần khách hoặc quản trị), cũng không gọi `parentFragmentManager.popBackStack()` (màn hình gốc của tab không nằm trong back stack, nên bấm không có phản ứng gì). Dùng:
 
 ```kotlin
 quayLaiIV.setOnClickListener {
@@ -285,7 +276,7 @@ quayLaiIV.setOnClickListener {
 }
 ```
 
-Lệnh này làm đúng như bấm nút Back của máy: có màn hình trước thì quay về màn hình đó, không có thì đóng Activity (trong danh sách Xem thử là quay về danh sách).
+Lệnh này làm đúng như bấm nút Back của máy: có màn hình trước thì quay về màn hình đó, không có thì đóng Activity.
 
 ### Truyền dữ liệu: `newInstance` + `arguments`
 
@@ -313,12 +304,6 @@ class ChiTietTourFragment : Fragment() {
 - **Không truyền qua constructor** (`ChiTietTourFragment(maTour)`). Khi xoay máy, hoặc app bị hệ thống tắt rồi mở lại, Android tạo lại Fragment bằng constructor rỗng: tham số mất và app văng. `arguments` thì được Android tự lưu và trả lại.
 - **Chỉ truyền mã**, không truyền cả đối tượng. Màn hình nhận tự lấy dữ liệu theo mã. Để mã kiểu `String` ngay từ bây giờ, vì mã document của Firestore là chuỗi.
 - `bundleOf` import từ `androidx.core.os.bundleOf`.
-- Màn hình đã có `newInstance` thì sửa luôn dòng đăng ký trong `ManHinhX.kt` để danh sách Xem thử truyền một mã mẫu. Nếu không, `requireArguments()` sẽ báo lỗi khi mở từ danh sách:
-
-  ```kotlin
-  ManHinh("A03", "Chi tiết tour") { ChiTietTourFragment.newInstance("T01") },
-  ```
-
 - Nối sang màn hình của người khác: người **nhận** viết `newInstance` trước (một PR nhỏ), người gửi chỉ việc gọi.
 
 ### Trả kết quả về màn hình trước
@@ -358,10 +343,6 @@ Dòng cuối đóng màn hình hiện tại, quay về màn hình trước (gi�
 - Các bạn khác không cần đụng vào phần này. Fragment của mình gắn vào khung là chạy.
 - Code nằm ở package `ui/khung/`: `SplashActivity` (A00), `AuthActivity` (A06, A07, A20), `KhachActivity`, `QuanTriActivity`. Phần chung của 2 Activity có tab (khung, thanh tab, nút Back) ở lớp cha `KhungTabActivity`; lớp con chỉ khai báo menu tab và màn hình gốc của từng tab.
 - Nút Back trong `KhachActivity`, `QuanTriActivity`: đang mở màn hình con thì quay về màn hình trước; đang ở màn hình gốc của tab khác thì về tab đầu tiên; đang ở tab đầu tiên thì thoát. Bấm lại tab đang mở cũng quay về màn hình gốc của tab đó.
-
-### Danh sách Xem thử
-
-Giữ lại tới tuần 10 để mở riêng từng màn hình khi làm và test. `MainActivity` tạm và package `xemthu/` chỉ gỡ ở bước hoàn thiện cuối cùng.
 
 ## Thư viện có sẵn
 

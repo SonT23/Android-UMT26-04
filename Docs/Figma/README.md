@@ -1,4 +1,4 @@
-giải # Thiết kế giao diện (Figma)
+# Thiết kế giao diện (Figma)
 
 **File Figma của nhóm:** _(dán link xem của file Figma vào đây)_
 

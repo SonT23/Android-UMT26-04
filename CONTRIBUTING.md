@@ -158,7 +158,7 @@ Mỗi commit chỉ chứa **một** tính năng hoặc thay đổi, đừng gộ
 **Trước khi mở PR**, tự kiểm tra:
 
 - Build không lỗi: Android Studio **Build → Make Project**, hoặc `./gradlew assembleDebug` trong `Source/TourApp`.
-- Chạy app, mở màn hình của mình trong danh sách **Xem thử** và bấm thử đúng chức năng vừa làm.
+- Chạy app, vào màn hình của mình và bấm thử đúng chức năng vừa làm.
 - Branch đã có code mới nhất của `main` (mục 3.7). Conflict thì tự gộp trên máy trước, không đẩy sang người duyệt.
 - PR chỉ chứa file trong module của mình. Có sửa file dùng chung (xem bảng "Ai code ở đâu" trong [Source/TourApp/README.md](Source/TourApp/README.md)) thì đã báo nhóm.
 
@@ -307,8 +307,7 @@ Cả nhóm làm chung project `Source/TourApp`, mỗi người một package. Gi
 - **Mỗi chức năng một branch, một PR.** Tên branch `feature/<mã chức năng>-<tên>`, vd. `feature/b7-chia-se-tour`. Commit mang mã chức năng, vd. `[+] B7 Chia sẻ tour`, `[m] C1 Giữ số người khi xoay máy`.
 - **Phần nền** (khung điều hướng, `model/`, Firebase, `util/`) làm trên branch riêng, vd. `feature/khung-dieu-huong`, `feature/model`.
 - **Nối màn hình** theo mục "Nối các màn hình" trong [Source/TourApp/README.md](Source/TourApp/README.md): khung chứa Fragment có id `khung`, mở màn hình con bằng `replace` + `addToBackStack`, truyền mã qua `newInstance`. Nối trong module thì tự làm cùng chức năng; nối sang module người khác thì người nhận viết `newInstance` trước.
-- **Không chờ phần của người khác.** Chưa có khung điều hướng thì test qua danh sách Xem thử; chưa có `model/`, `util/` hay Firebase thì tạm dùng dữ liệu mẫu và code tạm trong package của mình, khi phần đó merge thì đổi sang.
-- **Giữ danh sách Xem thử** (`MainActivity` tạm, package `xemthu/`) tới tuần 10. Màn hình nhận tham số qua `newInstance` thì sửa dòng đăng ký trong `ManHinhX.kt` để truyền một mã mẫu.
+- **Không chờ phần của người khác.** Chưa có `model/`, `util/` hay Firebase thì tạm dùng dữ liệu mẫu và code tạm trong package của mình, khi phần đó merge thì đổi sang.
 - Sửa file dùng chung (Manifest, Gradle, theme, `strings.xml` chung, database dùng chung) thì báo nhóm trước khi push. Sau khi PR sửa Gradle được merge, mọi người `git pull` rồi bấm **Sync Now**.
 
 ## Tóm tắt hằng ngày
