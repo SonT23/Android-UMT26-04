@@ -4,7 +4,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
+import android.widget.TextView
 import androidx.fragment.app.Fragment
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import androidx.lifecycle.lifecycleScope
@@ -79,12 +79,14 @@ class TrangChuFragment : Fragment() {
         val tourRV = view.findViewById<RecyclerView>(R.id.tourRV)
         tourRV.layoutManager = LinearLayoutManager(requireContext())
         tourRV.adapter = adapter
+        val loiTaiTV = view.findViewById<TextView>(R.id.loiTaiTV)
 
         val dao = AppDatabase.layDatabase(requireContext()).yeuThichDao()
         KhoTour.layTourDangBan(requireContext()) { ketQua, _ ->
             if (daDong()) return@layTourDangBan
             if (ketQua == null) {
-                Toast.makeText(requireContext(), R.string.khampha_loi_tai, Toast.LENGTH_LONG).show()
+                // Không có gì để hiện: ghi lỗi ngay chỗ danh sách tour, không để trang trống
+                loiTaiTV.visibility = View.VISIBLE
                 return@layTourDangBan
             }
             tatCaTour.addAll(ketQua)
