@@ -18,7 +18,7 @@
 | 2403700245 | Huỳnh Hoàn Phúc | […%] |
 | 2403700020 | Nguyễn Ngọc Trúc Đào | […%] |
 
-> Tổng 100%, không chia đều (template cấm 5-5). Số liệu tham khảo đến 13/12/2026 (GitHub, sau PR #85): PR đã merge: Sơn 26, Trúc Đào 17, Hoàng 14, Thịnh 13, Phúc 13. Commit trên main (không tính merge): Sơn 54, Hoàng 42, Phúc 41, Trúc Đào 26, Thịnh 23 (hai tên Phu-Thinh và Nguyễn Phú Thịnh cộng lại). Cập nhật lại bằng GitHub Insights → Contributors hoặc `git shortlog -sne --no-merges main` trước khi chốt.
+> Tổng 100%, không chia đều (template cấm 5-5). Số liệu tham khảo đến tối 13/12/2026 (GitHub, sau PR #87): PR đã merge: Sơn 27, Trúc Đào 17, Hoàng 14, Phúc 14, Thịnh 13. Commit trên main (không tính merge): Sơn 61, Hoàng 42, Phúc 42, Trúc Đào 26, Thịnh 23 (hai tên Phu-Thinh và Nguyễn Phú Thịnh cộng lại). Cập nhật lại bằng GitHub Insights → Contributors hoặc `git shortlog -sne --no-merges main` trước khi chốt.
 
 ## Thông tin cần thiết để thực thi chương trình
 

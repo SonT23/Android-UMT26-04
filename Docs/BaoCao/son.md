@@ -17,7 +17,7 @@
 2. App đọc diem_den, tour, dot_khoi_hanh trên Firestore, hiện điểm đến và các tour được đánh dấu nổi bật; chưa tour nào nổi bật thì hiện mọi tour đang bán.
 3. Bấm một thẻ tour: mở A03 Chi tiết tour theo mã tour. Bấm tim: lưu hoặc bỏ yêu thích (B5).
 4. Bấm một điểm đến: mở A02 đã lọc sẵn điểm đến đó. Bấm ô tìm: mở A02 và bật bàn phím. Bấm “Xem tất cả”: mở A02 với mọi tour. Bấm chuông: sang tab Đơn của tôi.
-5. Mất mạng hoặc đọc lỗi: app báo không tải được dữ liệu.
+5. Mất mạng: app hiện các tour đã tải lần trước vì Firestore lưu sẵn trên máy. Đọc lỗi: app báo không tải được dữ liệu.
 
 ## B2. Tìm, lọc, sắp xếp tour (A02, Bộ lọc)
 
@@ -33,6 +33,7 @@
 2. Bấm chip Bộ lọc (hoặc chip điểm đến, tháng, số ngày, sắp xếp): mở bảng Bộ lọc, chọn điều kiện, nút Xem cho biết số tour khớp.
 3. Bấm Xem: kết quả gửi về A02 (setFragmentResult), chip ghi số mục đang lọc, ví dụ “Bộ lọc (2)”. Xóa lọc thì về danh sách đầy đủ.
 4. Xoay máy vẫn giữ từ khóa và bộ lọc. Bấm một tour: mở A03.
+5. Xử lý lỗi: giá “Từ” lớn hơn giá “Đến” thì báo lỗi ngay dưới ô, chưa lọc. Không có tour khớp thì hiện “Không có tour phù hợp”, gợi ý đổi từ khóa hoặc bỏ bớt bộ lọc. Mất mạng vẫn tìm, lọc được trên các tour đã tải lần trước.
 
 ## B3. Chi tiết tour (A03)
 
@@ -48,6 +49,7 @@
 2. Bấm Đặt ở một đợt: đã đăng nhập thì mở A04 Đặt tour (module C) kèm mã tour và mã đợt; chưa đăng nhập thì hiện hộp thoại “Cần đăng nhập”, chọn Đăng nhập thì mở A06.
 3. Tour đã bị xóa hoặc ẩn (mở lại từ Yêu thích, Đã xem): app báo rồi quay lại.
 4. Mỗi lần mở A03, tour được ghi vào Đã xem gần đây (B6).
+5. Tour chưa có đợt sắp tới thì hiện “Chưa có đợt khởi hành sắp tới”; đợt hết chỗ thì không bấm Đặt được. Mất mạng vẫn xem được tour đã mở trước đó, nhưng chờ lâu hơn; đọc lỗi thì app báo không tải được dữ liệu.
 
 ## B4. Lịch sử tìm và gợi ý khi gõ (Room)
 
@@ -59,7 +61,7 @@
 
 **Luồng sự kiện chính:**
 
-1. Khách tìm một từ khóa: từ khóa được lưu vào lich_su_tim.
+1. Khách tìm một từ khóa: từ khóa được lưu vào lich_su_tim, bảng chỉ giữ 10 từ khóa mới nhất.
 2. Lần sau mở A02: các từ đã tìm hiện thành chip; bấm chip để tìm lại, bấm dấu x để xóa từ đó.
 3. Gõ vài chữ: danh sách gợi ý hiện ra, chọn một gợi ý để tìm ngay.
 4. Tắt app mở lại, lịch sử vẫn còn vì lưu trên máy.
@@ -76,7 +78,8 @@
 
 1. Bấm tim: tim tô đầy, tour được lưu; bấm lại thì bỏ lưu.
 2. Mở tab Yêu thích: hiện các tour đã lưu. Bấm tim ở đây thì tour bị xóa khỏi danh sách.
-3. Bấm một tour: mở A03.
+3. Bấm một tour: mở A03. Tour đã bị xóa hoặc ẩn thì app báo “Tour này hiện không còn mở bán” rồi quay lại.
+4. Chưa lưu tour nào thì hiện chữ hướng dẫn bấm tim để lưu. Danh sách nằm trên máy nên mất mạng vẫn xem được.
 
 ## B6. Đã xem gần đây (Room)
 
@@ -90,7 +93,7 @@
 
 1. Khách xem vài tour ở A03.
 2. Vào A21, chọn tab Đã xem: các tour hiện theo thứ tự xem gần nhất.
-3. Bấm Xóa lịch sử: danh sách trống, bảng da_xem bị xóa hết.
+3. Bấm Xóa lịch sử: bảng da_xem bị xóa hết, màn hình hiện “Chưa xem tour nào”.
 
 ## B7. Chia sẻ tour
 
@@ -105,6 +108,7 @@
 1. Ở A03 bấm biểu tượng chia sẻ.
 2. Bảng chọn ứng dụng hiện ra (Intent.createChooser).
 3. Chọn một ứng dụng: nội dung giới thiệu tour đã được điền sẵn.
+4. Tour chưa tải xong (mạng chậm) thì nút chưa mở bảng chia sẻ, tránh gửi đi nội dung trống.
 
 ## ★B8. Bản đồ lịch trình (A22), chức năng khó
 
@@ -120,7 +124,8 @@
 2. Chip “Tất cả” hiện cả hành trình; chip “Ngày 1”, “Ngày 2”… chỉ hiện điểm dừng của ngày đó. Bản đồ tự thu phóng cho vừa các điểm; bấm ghim thì hiện tên và giờ.
 3. Danh sách bên dưới ghi giờ và khoảng cách (km) tới điểm trước, tính từ tọa độ.
 4. Bấm Chỉ đường: mở Google Maps chỉ đường từ vị trí hiện tại qua các điểm theo thứ tự.
-5. Ngày chưa có tọa độ thì báo chưa có điểm. Xoay ngang dùng bố cục riêng, không bị treo.
+5. Xử lý lỗi: ngày chưa có tọa độ thì báo chưa có điểm dừng, ghi điểm tập trung và khóa nút Chỉ đường. Máy không có ứng dụng mở được bản đồ thì app báo, không văng. Đọc lỗi thì báo không tải được dữ liệu.
+6. Xoay ngang dùng bố cục riêng, bản đồ bên trái, danh sách bên phải.
 
 ## Công việc khác
 
