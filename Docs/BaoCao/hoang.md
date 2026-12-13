@@ -105,7 +105,7 @@
 
 **Mô tả:** Dùng BiometricPrompt để mở khóa phiên Firebase đã lưu bằng sinh trắc học mạnh do Android hỗ trợ. Phần khó là giữ nội dung ẩn khi màn hình trở lại từ nền, quản lý yêu cầu xác thực qua vòng đời Activity và chỉ mở khóa đúng UID đang đăng nhập.
 
-![A19 sau khi xác thực và bật Mở khóa bằng vân tay](hinh/a8-mo-khoa-van-tay.png)
+![Hộp thoại Android yêu cầu xác nhận vân tay khi bật mở khóa ở A19](hinh/a8-hop-thoai-van-tay.png) ![A19 sau khi xác thực và bật Mở khóa bằng vân tay](hinh/a8-mo-khoa-van-tay.png)
 
 **Luồng sự kiện chính:**
 
@@ -116,5 +116,5 @@
 ## Công việc khác
 
 - Khung điều hướng cho A00, phần xác thực và hai khu khách, quản trị — PR #48
-- Xóa màn hình cũ khỏi ngăn xếp khi chuyển vào phần khách hoặc quản trị — PR #61, đang chờ duyệt
+- Xóa màn hình cũ khỏi ngăn xếp khi chuyển vào phần khách hoặc quản trị — PR #61
 - Ảnh thiết kế và layout Module A — PR #10, #16
