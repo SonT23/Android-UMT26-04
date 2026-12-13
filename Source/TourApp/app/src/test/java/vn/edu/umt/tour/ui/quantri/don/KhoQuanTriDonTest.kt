@@ -153,4 +153,14 @@ class KhoQuanTriDonTest {
         )
         assertEquals(Pair(3L, 4L), KhoQuanTriDon.demKhachDaDen(ds))
     }
+
+    @Test
+    fun coTheHoanThanh_chiKhiDaXacNhanVaDaCheckIn() {
+        val don = DonDat(id = "a", trangThai = DonDat.DA_XAC_NHAN, daCheckIn = true)
+        assertTrue(KhoQuanTriDon.coTheHoanThanh(don))
+        assertFalse(KhoQuanTriDon.coTheHoanThanh(don.copy(daCheckIn = false)))
+        assertFalse(KhoQuanTriDon.coTheHoanThanh(don.copy(trangThai = DonDat.CHO_XAC_NHAN)))
+        assertFalse(KhoQuanTriDon.coTheHoanThanh(don.copy(trangThai = DonDat.HOAN_THANH)))
+        assertFalse(KhoQuanTriDon.coTheHoanThanh(don.copy(trangThai = DonDat.DA_HUY)))
+    }
 }

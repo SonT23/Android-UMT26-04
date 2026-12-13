@@ -73,6 +73,7 @@
                     android:layout_height="wrap_content"
                     android:contentDescription="@string/e_title_xu_ly_don"
                     android:padding="@dimen/space_xs"
+                    android:visibility="gone"
                     app:srcCompat="@drawable/ic_more_vert"
                     app:tint="?attr/colorOnSurface"
                     app:layout_constraintEnd_toEndOf="parent"
@@ -367,6 +368,16 @@
             android:layout_marginEnd="@dimen/space_s"
             android:layout_weight="1"
             android:text="@string/e_btn_xac_nhan" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnHoanThanh"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/button_height"
+            android:layout_marginEnd="@dimen/space_s"
+            android:layout_weight="1"
+            android:text="@string/e_btn_hoan_thanh"
+            android:visibility="gone"
+            tools:visibility="visible" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnHuy"

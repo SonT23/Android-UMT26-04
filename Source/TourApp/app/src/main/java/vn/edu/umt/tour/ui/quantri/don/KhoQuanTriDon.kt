@@ -219,6 +219,30 @@ object KhoQuanTriDon {
             .addOnFailureListener { loi -> xong(loi) }
     }
 
+    /** Chỉ hoàn thành được đơn đã xác nhận và khách đã check-in (E8). Không gọi Firestore nên viết unit test được. */
+    fun coTheHoanThanh(don: DonDat): Boolean =
+        don.trangThai == DonDat.DA_XAC_NHAN && don.daCheckIn
+
+    /** Đổi trangThai của đơn từ DA_XAC_NHAN sang HOAN_THANH. */
+    fun hoanThanhDon(maDon: String, xong: (Exception?) -> Unit) {
+        val donRef = db.collection(Collections.DON_DAT).document(maDon)
+        db.runTransaction { giaoDich ->
+            val snap = giaoDich.get(donRef)
+            if (!snap.exists()) {
+                throw IllegalStateException("Không tìm thấy đơn $maDon")
+            }
+            // Đọc lại trong giao dịch, vì đơn có thể vừa bị hủy ở máy khác
+            val don = snap.toObject(DonDat::class.java)
+                ?: throw IllegalStateException("Dữ liệu đơn không hợp lệ")
+            if (!coTheHoanThanh(don)) {
+                throw IllegalStateException("Đơn chưa xác nhận hoặc khách chưa check-in")
+            }
+            giaoDich.update(donRef, "trangThai", DonDat.HOAN_THANH)
+        }
+            .addOnSuccessListener { xong(null) }
+            .addOnFailureListener { loi -> xong(loi) }
+    }
+
     /**
      * Đổi trangThai của đơn thành DA_HUY và trả chỗ cho đợt khởi hành
      * (dot_khoi_hanh.daDat trừ đi soNguoiLon + soTreEm, không nhỏ hơn 0).

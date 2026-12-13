@@ -42,6 +42,7 @@ class XuLyDonFragment : Fragment() {
 
         val btnXacNhan = view.findViewById<MaterialButton>(R.id.btnXacNhan)
         val btnHuy = view.findViewById<MaterialButton>(R.id.btnHuy)
+        val btnHoanThanh = view.findViewById<MaterialButton>(R.id.btnHoanThanh)
 
         view.findViewById<ImageView>(R.id.btnBack).setOnClickListener { quayLai() }
         view.findViewById<TextView>(R.id.maDonTV).text = maDon
@@ -120,6 +121,30 @@ class XuLyDonFragment : Fragment() {
                                 Toast.LENGTH_SHORT
                             ).show()
                         }
+                    }
+                }
+                .show()
+        }
+
+        // E3 Hoàn thành đơn: hỏi lại rồi đổi HOAN_THANH. Nút chỉ hiện khi khách đã check-in
+        btnHoanThanh.setOnClickListener {
+            val don = donHienTai ?: return@setOnClickListener
+            if (dangXuLy) return@setOnClickListener
+            MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.a17_hoi_hoan_thanh_tieu_de)
+                .setMessage(getString(R.string.a17_hoi_hoan_thanh_noi_dung, don.id))
+                .setNegativeButton(R.string.a17_nut_khong, null)
+                .setPositiveButton(R.string.e_btn_hoan_thanh) { _, _ ->
+                    datDangXuLy(view, true)
+                    KhoQuanTriDon.hoanThanhDon(don.id) { loi ->
+                        if (!isAdded) return@hoanThanhDon
+                        datDangXuLy(view, false)
+                        val thongBao = if (loi == null) {
+                            getString(R.string.a17_hoan_thanh_thanh_cong, don.id)
+                        } else {
+                            getString(R.string.a17_loi_hoan_thanh, loi.localizedMessage ?: "")
+                        }
+                        Toast.makeText(requireContext(), thongBao, Toast.LENGTH_SHORT).show()
                     }
                 }
                 .show()
@@ -242,18 +267,22 @@ class XuLyDonFragment : Fragment() {
         val nutLayout = view.findViewById<View>(R.id.nutLayout)
         val btnXacNhan = view.findViewById<MaterialButton>(R.id.btnXacNhan)
         val btnHuy = view.findViewById<MaterialButton>(R.id.btnHuy)
+        val btnHoanThanh = view.findViewById<MaterialButton>(R.id.btnHoanThanh)
         val soTienET = view.findViewById<EditText>(R.id.soTienET)
         val btnGhiNhanThanhToan = view.findViewById<MaterialButton>(R.id.btnGhiNhanThanhToan)
 
         val coTheXacNhan = don.trangThai == DonDat.CHO_XAC_NHAN
+        val coTheHoanThanh = KhoQuanTriDon.coTheHoanThanh(don)
         val coTheHuy = don.trangThai == DonDat.CHO_XAC_NHAN || don.trangThai == DonDat.DA_XAC_NHAN
         val coTheThanhToan = don.trangThai != DonDat.DA_HUY
 
         nutLayout.visibility = if (coTheXacNhan || coTheHuy) View.VISIBLE else View.GONE
         btnXacNhan.visibility = if (coTheXacNhan) View.VISIBLE else View.GONE
+        btnHoanThanh.visibility = if (coTheHoanThanh) View.VISIBLE else View.GONE
         btnHuy.visibility = if (coTheHuy) View.VISIBLE else View.GONE
 
         btnXacNhan.isEnabled = coTheXacNhan && !dangXuLy
+        btnHoanThanh.isEnabled = coTheHoanThanh && !dangXuLy
         btnHuy.isEnabled = coTheHuy && !dangXuLy
         soTienET.isEnabled = coTheThanhToan && !dangXuLy
         btnGhiNhanThanhToan.isEnabled = coTheThanhToan && !dangXuLy
