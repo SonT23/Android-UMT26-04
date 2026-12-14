@@ -142,3 +142,4 @@
 - Nền Firebase: Gradle, google-services.json, dữ liệu mẫu — PR #35
 - Ảnh thiết kế, layout module D — PR #5, #19
 - Nạp dữ liệu demo cho module D: 10 đợt khởi hành ngày đi sau 17/12, điểm dừng có tọa độ cho tour T02–T05, ảnh minh họa cho 5 tour (nguồn ghi ở phần Tham khảo) — 06/12/2026
+- Nối nút xuất danh sách khách ở A15 (dùng hàm của E7) — PR #95
