@@ -47,6 +47,7 @@
         android:layout_height="wrap_content"
         android:contentDescription="@string/e_title_danh_sach_don"
         android:padding="@dimen/space_s"
+        android:visibility="gone"
         app:srcCompat="@drawable/ic_filter_list"
         app:tint="?attr/colorOnSurface"
         app:layout_constraintEnd_toEndOf="parent"

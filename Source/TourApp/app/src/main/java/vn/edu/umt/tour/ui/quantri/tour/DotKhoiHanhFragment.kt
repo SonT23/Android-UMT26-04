@@ -16,6 +16,9 @@ import com.google.android.material.floatingactionbutton.ExtendedFloatingActionBu
 import com.google.firebase.firestore.ListenerRegistration
 import vn.edu.umt.tour.R
 import vn.edu.umt.tour.model.DotKhoiHanh
+import vn.edu.umt.tour.ui.quantri.don.KhoQuanTriDon
+import vn.edu.umt.tour.ui.quantri.don.chonDotCoDon
+import vn.edu.umt.tour.ui.quantri.don.xuatCsvKhach
 
 // A15 Đợt khởi hành của một tour (D4): đọc collection dot_khoi_hanh theo maTour, lọc theo trạng thái.
 // Thêm, sửa đợt ở SuaDotFragment; Đóng, Hủy đợt ngay trên thẻ (có hỏi lại).
@@ -66,9 +69,23 @@ class DotKhoiHanhFragment : Fragment() {
         view.findViewById<ExtendedFloatingActionButton>(R.id.themDotFAB).setOnClickListener {
             moManHinh(SuaDotFragment.newInstance(maTour, null))
         }
-        // Xuất danh sách khách của đợt ra file CSV (chức năng E7) làm sau
-        view.findViewById<ImageView>(R.id.xuatIV).setOnClickListener {
-            Toast.makeText(requireContext(), R.string.a15_xuat_danh_sach, Toast.LENGTH_SHORT).show()
+        // E7: đọc đơn của tour này, chọn đợt rồi xuất CSV. Khóa nút trong lúc tải để không mở hai hộp thoại
+        val xuatIV = view.findViewById<ImageView>(R.id.xuatIV)
+        xuatIV.setOnClickListener {
+            xuatIV.isEnabled = false
+            KhoQuanTriDon.layDonCuaTour(maTour) { dsDon, loi ->
+                if (!isAdded) return@layDonCuaTour
+                xuatIV.isEnabled = true
+                if (dsDon != null) {
+                    chonDotCoDon(dsDon) { maDot -> xuatCsvKhach(dsDon, maDot) }
+                } else {
+                    Toast.makeText(
+                        requireContext(),
+                        getString(R.string.a16_loi_tai_don, loi?.localizedMessage ?: ""),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            }
         }
         // Quay lại: như bấm nút Back của máy (README, mục "Nút Quay lại")
         view.findViewById<ImageView>(R.id.quayLaiIV).setOnClickListener {

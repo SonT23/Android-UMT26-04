@@ -4,6 +4,7 @@ import android.content.Context
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.ListenerRegistration
+import com.google.firebase.firestore.Source
 import vn.edu.umt.tour.R
 import vn.edu.umt.tour.data.Collections
 import vn.edu.umt.tour.model.DonDat
@@ -61,6 +62,20 @@ object KhoQuanTriDon {
                 xong(danhSach, null)
             }
         }
+
+    /**
+     * E7: đọc một lần các đơn của một tour để xuất CSV từ A15. Đọc từ server, vì mất mạng thì get()
+     * trả danh sách rỗng chứ không báo lỗi, màn hình sẽ báo nhầm là chưa có đơn.
+     */
+    fun layDonCuaTour(maTour: String, xong: (List<DonDat>?, Exception?) -> Unit) {
+        db.collection(Collections.DON_DAT)
+            .whereEqualTo("maTour", maTour)
+            .get(Source.SERVER)
+            .addOnSuccessListener { ketQua ->
+                xong(ketQua.documents.mapNotNull { it.toObject(DonDat::class.java) }, null)
+            }
+            .addOnFailureListener { loi -> xong(null, loi) }
+    }
 
     /** E3: Nghe một đơn cụ thể theo mã đơn. Không tồn tại thì trả (null, null). */
     fun ngheDon(maDon: String, xong: (DonDat?, Exception?) -> Unit): ListenerRegistration =
@@ -214,6 +229,30 @@ object KhoQuanTriDon {
                 throw IllegalStateException("Đơn không ở trạng thái chờ xác nhận")
             }
             giaoDich.update(donRef, "trangThai", DonDat.DA_XAC_NHAN)
+        }
+            .addOnSuccessListener { xong(null) }
+            .addOnFailureListener { loi -> xong(loi) }
+    }
+
+    /** Chỉ hoàn thành được đơn đã xác nhận và khách đã check-in (E8). Không gọi Firestore nên viết unit test được. */
+    fun coTheHoanThanh(don: DonDat): Boolean =
+        don.trangThai == DonDat.DA_XAC_NHAN && don.daCheckIn
+
+    /** Đổi trangThai của đơn từ DA_XAC_NHAN sang HOAN_THANH. */
+    fun hoanThanhDon(maDon: String, xong: (Exception?) -> Unit) {
+        val donRef = db.collection(Collections.DON_DAT).document(maDon)
+        db.runTransaction { giaoDich ->
+            val snap = giaoDich.get(donRef)
+            if (!snap.exists()) {
+                throw IllegalStateException("Không tìm thấy đơn $maDon")
+            }
+            // Đọc lại trong giao dịch, vì đơn có thể vừa bị hủy ở máy khác
+            val don = snap.toObject(DonDat::class.java)
+                ?: throw IllegalStateException("Dữ liệu đơn không hợp lệ")
+            if (!coTheHoanThanh(don)) {
+                throw IllegalStateException("Đơn chưa xác nhận hoặc khách chưa check-in")
+            }
+            giaoDich.update(donRef, "trangThai", DonDat.HOAN_THANH)
         }
             .addOnSuccessListener { xong(null) }
             .addOnFailureListener { loi -> xong(loi) }
