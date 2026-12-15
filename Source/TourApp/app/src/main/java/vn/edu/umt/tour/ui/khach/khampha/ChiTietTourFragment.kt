@@ -149,8 +149,7 @@ class ChiTietTourFragment : Fragment() {
         the = theTour
 
         view.findViewById<TextView>(R.id.tenTV).text = tour.ten
-        view.findViewById<TextView>(R.id.diaDiemTV).text =
-            getString(R.string.the_mo_ta, tour.tenDiemDen, tour.soNgay, tour.soDem)
+        view.findViewById<TextView>(R.id.diaDiemTV).text = moTaTour(requireContext(), tour)
         view.findViewById<TextView>(R.id.giaTV).text = theTour.gia
         // Ảnh tour (D6 của quản trị): hiện ảnh đang xem (xoay máy vẫn giữ), chạm ảnh để sang ảnh tiếp theo.
         // Chưa có ảnh thì giữ hình giữ chỗ và ẩn ô đếm ảnh.
