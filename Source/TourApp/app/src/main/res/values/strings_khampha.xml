@@ -106,6 +106,7 @@
     <string name="the_chua_co_lich">Chưa có lịch</string>
     <string name="khampha_dang_tai">Đang tải…</string>
     <string name="khampha_loi_tai">Không tải được dữ liệu tour. Kiểm tra mạng rồi thử lại.</string>
+    <string name="khampha_thu_lai">Thử lại</string>
     <string name="a03_khong_con_tour">Tour này hiện không còn mở bán.</string>
     <string name="a03_ngay_so">Ngày %1$d</string>
     <string name="a03_ngay_dot">%1$s đến %2$s</string>

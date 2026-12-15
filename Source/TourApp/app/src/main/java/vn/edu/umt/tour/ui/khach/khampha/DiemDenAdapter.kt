@@ -10,7 +10,17 @@ import vn.edu.umt.tour.R
 
 // Một ô điểm đến ở A01: tên lấy từ collection diem_den, ảnh mượn ảnh đại diện của một tour
 // đến nơi đó (collection diem_den chưa có ảnh). Rỗng thì hiện hình giữ chỗ.
-class DiemDenMau(val ten: String, var anh: String = "")
+class DiemDenMau(val ten: String, val anh: String = "")
+
+// Các ô điểm đến của A01: chỉ giữ nơi đang có tour bán. Nơi chưa có tour (vd. Sa Pa) thì không có ảnh,
+// bấm vào cũng chỉ ra "Không có tour phù hợp"; quản trị mở bán tour tới đó là ô tự hiện.
+fun diemDenCoTour(ten: List<String>, tours: List<TourMau>): List<DiemDenMau> {
+    val ketQua = ArrayList<DiemDenMau>()
+    for (noi in ten) {
+        if (tours.any { it.diemDen == noi }) ketQua.add(DiemDenMau(noi, anhDiemDen(noi, tours)))
+    }
+    return ketQua
+}
 
 // Ảnh cho ô điểm đến: ảnh đại diện của tour đầu tiên đến nơi đó mà có ảnh, không có thì "".
 fun anhDiemDen(ten: String, tours: List<TourMau>): String =

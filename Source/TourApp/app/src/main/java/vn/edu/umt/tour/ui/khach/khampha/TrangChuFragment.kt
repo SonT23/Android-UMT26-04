@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import com.google.android.material.bottomnavigation.BottomNavigationView
@@ -47,7 +48,8 @@ class TrangChuFragment : Fragment() {
             }
         }
 
-        // Điểm đến: danh sách ngang, đọc từ collection diem_den. Bấm một điểm đến: A02 lọc sẵn nơi đó.
+        // Điểm đến: danh sách ngang, đọc từ collection diem_den, chỉ hiện nơi đang có tour bán.
+        // Bấm một điểm đến: A02 lọc sẵn nơi đó.
         val diemDen = ArrayList<DiemDenMau>()
         val diemDenAdapter = DiemDenAdapter(diemDen)
         val diemDenRV = view.findViewById<RecyclerView>(R.id.diemDenRV)
@@ -57,20 +59,14 @@ class TrangChuFragment : Fragment() {
         diemDenAdapter.onDiemDenClick = { ten ->
             moManHinhCon(TimTourFragment.newInstance(diemDen = ten))
         }
-        // Ảnh cho ô điểm đến lấy từ danh sách tour; tour và điểm đến đọc song song nên
-        // bên nào về sau thì gắn ảnh lúc đó
+        // Điểm đến và tour đọc song song; phải có đủ cả hai mới biết nơi nào có tour và lấy ảnh của tour,
+        // nên bên nào về sau thì vẽ lúc đó
+        val tenDiemDen = ArrayList<String>()
         val tatCaTour = ArrayList<TourMau>()
-        fun ganAnhDiemDen() {
-            if (diemDen.isEmpty() || tatCaTour.isEmpty()) return
-            for (muc in diemDen) muc.anh = anhDiemDen(muc.ten, tatCaTour)
-            diemDenAdapter.notifyItemRangeChanged(0, diemDen.size)
-        }
-        KhoTour.layTenDiemDen { ketQua, _ ->
-            // Màn hình đã đóng trong lúc chờ, hoặc đọc lỗi (báo lỗi một lần ở phần tour bên dưới)
-            if (daDong() || ketQua == null) return@layTenDiemDen
-            for (ten in ketQua) diemDen.add(DiemDenMau(ten))
-            diemDenAdapter.notifyItemRangeInserted(0, ketQua.size)
-            ganAnhDiemDen()
+        fun veDiemDen() {
+            diemDen.clear()
+            diemDen.addAll(diemDenCoTour(tenDiemDen, tatCaTour))
+            diemDenAdapter.notifyDataSetChanged()
         }
 
         // Tour nổi bật: danh sách dọc
@@ -80,28 +76,49 @@ class TrangChuFragment : Fragment() {
         tourRV.layoutManager = LinearLayoutManager(requireContext())
         tourRV.adapter = adapter
         val loiTaiTV = view.findViewById<TextView>(R.id.loiTaiTV)
+        val thuLaiBtn = view.findViewById<Button>(R.id.thuLaiBtn)
 
         val dao = AppDatabase.layDatabase(requireContext()).yeuThichDao()
-        KhoTour.layTourDangBan(requireContext()) { ketQua, _ ->
-            if (daDong()) return@layTourDangBan
-            if (ketQua == null) {
-                // Không có gì để hiện: ghi lỗi ngay chỗ danh sách tour, không để trang trống
-                loiTaiTV.visibility = View.VISIBLE
-                return@layTourDangBan
+        // Đọc điểm đến và tour từ Firestore: chạy khi mở màn hình và khi bấm "Thử lại"
+        fun taiDuLieu() {
+            loiTaiTV.setText(R.string.khampha_dang_tai)
+            loiTaiTV.visibility = View.VISIBLE
+            thuLaiBtn.visibility = View.GONE
+
+            KhoTour.layTenDiemDen { ketQua, _ ->
+                // Màn hình đã đóng trong lúc chờ, hoặc đọc lỗi (báo lỗi một lần ở phần tour bên dưới)
+                if (daDong() || ketQua == null) return@layTenDiemDen
+                tenDiemDen.clear()
+                tenDiemDen.addAll(ketQua)
+                veDiemDen()
             }
-            tatCaTour.addAll(ketQua)
-            ganAnhDiemDen()
-            // Chỉ lấy tour được đánh dấu nổi bật; chưa tour nào được đánh dấu thì hiện tất cả
-            for (tour in ketQua) {
-                if (tour.noiBat) tours.add(tour)
-            }
-            if (tours.isEmpty()) tours.addAll(ketQua)
-            // B5: tô tim theo dữ liệu đã lưu trong Room rồi mới vẽ danh sách
-            viewLifecycleOwner.lifecycleScope.launch {
-                danhDauYeuThich(dao, tours)
-                adapter.notifyItemRangeInserted(0, tours.size)
+            KhoTour.layTourDangBan(requireContext()) { ketQua, _ ->
+                if (daDong()) return@layTourDangBan
+                if (ketQua == null) {
+                    // Không có gì để hiện: ghi lỗi và nút Thử lại ngay chỗ danh sách tour, không để trang trống
+                    loiTaiTV.setText(R.string.khampha_loi_tai)
+                    thuLaiBtn.visibility = View.VISIBLE
+                    return@layTourDangBan
+                }
+                loiTaiTV.visibility = View.GONE
+                tatCaTour.clear()
+                tatCaTour.addAll(ketQua)
+                veDiemDen()
+                // Chỉ lấy tour được đánh dấu nổi bật; chưa tour nào được đánh dấu thì hiện tất cả
+                tours.clear()
+                for (tour in ketQua) {
+                    if (tour.noiBat) tours.add(tour)
+                }
+                if (tours.isEmpty()) tours.addAll(ketQua)
+                // B5: tô tim theo dữ liệu đã lưu trong Room rồi mới vẽ danh sách
+                viewLifecycleOwner.lifecycleScope.launch {
+                    danhDauYeuThich(dao, tours)
+                    adapter.notifyDataSetChanged()
+                }
             }
         }
+        thuLaiBtn.setOnClickListener { taiDuLieu() }
+        taiDuLieu()
 
         // Bấm vào thẻ tour: mở A03 Chi tiết tour, truyền mã tour
         adapter.onTourClick = { tour ->

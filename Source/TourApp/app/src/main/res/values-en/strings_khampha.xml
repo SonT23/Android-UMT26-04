@@ -105,6 +105,7 @@
     <string name="the_chua_co_lich">No dates yet</string>
     <string name="khampha_dang_tai">Loading…</string>
     <string name="khampha_loi_tai">Could not load tours. Check your connection and try again.</string>
+    <string name="khampha_thu_lai">Try again</string>
     <string name="a03_khong_con_tour">This tour is no longer available.</string>
     <string name="a03_ngay_so">Day %1$d</string>
     <string name="a03_ngay_dot">%1$s to %2$s</string>
