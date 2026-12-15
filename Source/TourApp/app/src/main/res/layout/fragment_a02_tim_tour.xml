@@ -212,4 +212,17 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/soKetQuaTV" />
 
+    <!-- Đi kèm dòng lỗi phía trên: đọc lại từ Firestore khi đã có mạng -->
+    <Button
+        android:id="@+id/thuLaiBtn"
+        style="@style/Widget.Material3.Button.OutlinedButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_s"
+        android:text="@string/khampha_thu_lai"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="@+id/khongCoTV"
+        app:layout_constraintStart_toStartOf="@+id/khongCoTV"
+        app:layout_constraintTop_toBottomOf="@+id/khongCoTV" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>

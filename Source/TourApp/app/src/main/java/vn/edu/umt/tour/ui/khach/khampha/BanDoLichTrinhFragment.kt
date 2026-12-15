@@ -155,7 +155,7 @@ class BanDoLichTrinhFragment : Fragment() {
 
         if (viTri == 0) {
             ngayTV.text = getString(R.string.a22_ca_hanh_trinh)
-            tieuDeTV.text = getString(R.string.the_mo_ta, tour.tenDiemDen, tour.soNgay, tour.soDem)
+            tieuDeTV.text = moTaTour(requireContext(), tour)
         } else {
             val ngay = tour.lichTrinh[viTri - 1]
             ngayTV.text = getString(R.string.a03_ngay_so, ngay.ngay)

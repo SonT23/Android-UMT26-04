@@ -142,6 +142,17 @@ fun choConLai(dot: DotKhoiHanh): Int {
     return if (conLai > 0) conLai.toInt() else 0
 }
 
+// "Đà Lạt · 3 ngày 2 đêm". getQuantityString chọn số ít, số nhiều theo ngôn ngữ: "2 days 1 night".
+fun moTaTour(context: Context, tour: Tour): String {
+    val soNgay = tour.soNgay.toInt()
+    val soDem = tour.soDem.toInt()
+    return context.getString(
+        R.string.the_mo_ta, tour.tenDiemDen,
+        context.resources.getQuantityString(R.plurals.the_so_ngay, soNgay, soNgay),
+        context.resources.getQuantityString(R.plurals.the_so_dem, soDem, soDem)
+    )
+}
+
 // Đổi một tour trên Firestore thành thẻ tour (TourMau) để dùng lại các adapter, bộ lọc và Room đã có.
 // Thẻ ghi theo đợt gần nhất còn chỗ; không đợt nào còn chỗ thì ghi theo đợt gần nhất (nhãn "Hết chỗ");
 // chưa có đợt nào sắp tới thì nhãn "Chưa có lịch" và ngayDi = 0.
@@ -152,7 +163,7 @@ fun taoTheTour(context: Context, tour: Tour, cacDot: List<DotKhoiHanh>): TourMau
         dot = sapToi.firstOrNull()
     }
 
-    var moTa = context.getString(R.string.the_mo_ta, tour.tenDiemDen, tour.soNgay, tour.soDem)
+    var moTa = moTaTour(context, tour)
     val nhan: String
     val nhanXam: Boolean
     var ngayDi = 0L

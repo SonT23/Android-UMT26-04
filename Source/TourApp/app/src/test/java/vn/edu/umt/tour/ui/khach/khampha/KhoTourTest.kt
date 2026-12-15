@@ -68,4 +68,19 @@ class KhoTourTest {
         assertEquals("anh-T02", anhDiemDen("Nha Trang", tours))
         assertEquals("", anhDiemDen("Sa Pa", tours))
     }
+
+    @Test
+    fun diemDenCoTour_boNoiChuaCoTour_giuThuTu_kemAnh() {
+        val tours = listOf(
+            TourMau("T01", "Đà Lạt 3 ngày", "", "", "", false, diemDen = "Đà Lạt", anh = "anh-T01"),
+            TourMau("T02", "Nha Trang", "", "", "", false, diemDen = "Nha Trang")                   // chưa có ảnh
+        )
+        val ketQua = diemDenCoTour(listOf("Nha Trang", "Hội An", "Đà Lạt", "Sa Pa"), tours)
+        assertEquals(listOf("Nha Trang", "Đà Lạt"), ketQua.map { it.ten })
+        assertEquals(listOf("", "anh-T01"), ketQua.map { it.anh })
+
+        // Một trong hai danh sách chưa tải xong thì chưa hiện ô nào
+        assertEquals(0, diemDenCoTour(listOf("Đà Lạt"), emptyList()).size)
+        assertEquals(0, diemDenCoTour(emptyList(), tours).size)
+    }
 }

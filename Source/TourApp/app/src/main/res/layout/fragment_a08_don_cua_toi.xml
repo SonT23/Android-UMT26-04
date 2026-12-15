@@ -79,14 +79,31 @@
         android:clipToPadding="false"
         android:paddingBottom="16dp" />
 
-    <TextView
-        android:id="@+id/tv_trong"
+    <!-- Hiện khi không có đơn nào để liệt kê; nút Đăng nhập chỉ hiện khi chưa đăng nhập -->
+    <LinearLayout
+        android:id="@+id/ll_trong"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
         android:gravity="center"
+        android:orientation="vertical"
         android:padding="32dp"
-        android:textAppearance="?attr/textAppearanceBodyLarge"
-        android:visibility="gone" />
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tv_trong"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:textAppearance="?attr/textAppearanceBodyLarge" />
+
+        <Button
+            android:id="@+id/btn_dang_nhap"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/c_dang_nhap"
+            android:visibility="gone" />
+    </LinearLayout>
 
 </LinearLayout>

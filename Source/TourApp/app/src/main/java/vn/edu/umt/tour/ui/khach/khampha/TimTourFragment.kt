@@ -12,6 +12,7 @@ import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodManager
 import android.widget.ArrayAdapter
 import android.widget.AutoCompleteTextView
+import android.widget.Button
 import android.widget.HorizontalScrollView
 import android.widget.ImageView
 import android.widget.TextView
@@ -28,6 +29,7 @@ import vn.edu.umt.tour.R
 import vn.edu.umt.tour.data.local.AppDatabase
 import vn.edu.umt.tour.data.local.LichSuTim
 import vn.edu.umt.tour.data.local.LichSuTimDao
+import vn.edu.umt.tour.data.local.YeuThichDao
 
 // A02 Tìm tour (B2): gõ để tìm theo tên tour, điểm đến; lọc và sắp xếp qua bảng Bộ lọc.
 // B4: gợi ý khi gõ (AutoCompleteTextView) và lịch sử tìm lưu trong Room (bảng lich_su_tim).
@@ -49,6 +51,7 @@ class TimTourFragment : Fragment() {
     private lateinit var lichSuCG: ChipGroup
     private lateinit var soKetQuaTV: TextView
     private lateinit var khongCoTV: TextView
+    private lateinit var thuLaiBtn: Button
     private lateinit var sapXepTV: TextView
     private lateinit var boLocChip: Chip
     private lateinit var diemDenChip: Chip
@@ -88,6 +91,7 @@ class TimTourFragment : Fragment() {
         timET = view.findViewById(R.id.timET)
         soKetQuaTV = view.findViewById(R.id.soKetQuaTV)
         khongCoTV = view.findViewById(R.id.khongCoTV)
+        thuLaiBtn = view.findViewById(R.id.thuLaiBtn)
         sapXepTV = view.findViewById(R.id.sapXepTV)
         boLocChip = view.findViewById(R.id.boLocChip)
         diemDenChip = view.findViewById(R.id.diemDenChip)
@@ -110,29 +114,12 @@ class TimTourFragment : Fragment() {
         // Đọc tour từ Firestore. Mỗi lần mở màn hình (kể cả quay về từ Bộ lọc, A03 hay xoay máy)
         // đều đọc lại để số chỗ còn là mới nhất.
         val dao = AppDatabase.layDatabase(requireContext()).yeuThichDao()
-        KhoTour.layTourDangBan(requireContext()) { ketQua, _ ->
-            if (daDong()) return@layTourDangBan
-            if (ketQua == null) {
-                // Lỗi mạng: còn danh sách cũ thì vẫn hiện và báo bằng Toast, chưa có gì thì locLai ghi lỗi giữa màn hình
-                if (tatCa.isNotEmpty()) {
-                    Toast.makeText(requireContext(), R.string.khampha_loi_tai, Toast.LENGTH_LONG).show()
-                }
-                daTai = true
-                loiTai = true
-                locLai()
-                return@layTourDangBan
-            }
-            tatCa.clear()
-            tatCa.addAll(ketQua)
-            daTai = true
-            loiTai = false
-            viewLifecycleOwner.lifecycleScope.launch {
-                // B5: tô tim theo dữ liệu đã lưu trong Room
-                danhDauYeuThich(dao, tatCa)
-                locLai()
-                // Thêm tên tour, tên điểm đến vừa đọc vào danh sách gợi ý
-                napLichSu()
-            }
+        taiTour(dao)
+        // Nút "Thử lại" chỉ hiện khi đọc lỗi mà chưa có tour nào: ghi "Đang tải…" rồi đọc lại
+        thuLaiBtn.setOnClickListener {
+            daTai = false
+            locLai()
+            taiTour(dao)
         }
         // B5: bấm tim thì lưu hoặc xóa trong Room
         adapter.onYeuThichClick = { viTri ->
@@ -207,6 +194,34 @@ class TimTourFragment : Fragment() {
         setFragmentResultListener(BoLocFragment.KET_QUA) { _, ketQua ->
             boLoc = BoLoc.tuBundle(ketQua)
             locLai()
+        }
+    }
+
+    // Đọc các tour đang bán từ Firestore vào tatCa rồi lọc lại
+    private fun taiTour(dao: YeuThichDao) {
+        KhoTour.layTourDangBan(requireContext()) { ketQua, _ ->
+            if (daDong()) return@layTourDangBan
+            if (ketQua == null) {
+                // Lỗi mạng: còn danh sách cũ thì vẫn hiện và báo bằng Toast, chưa có gì thì locLai ghi lỗi giữa màn hình
+                if (tatCa.isNotEmpty()) {
+                    Toast.makeText(requireContext(), R.string.khampha_loi_tai, Toast.LENGTH_LONG).show()
+                }
+                daTai = true
+                loiTai = true
+                locLai()
+                return@layTourDangBan
+            }
+            tatCa.clear()
+            tatCa.addAll(ketQua)
+            daTai = true
+            loiTai = false
+            viewLifecycleOwner.lifecycleScope.launch {
+                // B5: tô tim theo dữ liệu đã lưu trong Room
+                danhDauYeuThich(dao, tatCa)
+                locLai()
+                // Thêm tên tour, tên điểm đến vừa đọc vào danh sách gợi ý
+                napLichSu()
+            }
         }
     }
 
@@ -296,6 +311,7 @@ class TimTourFragment : Fragment() {
         }
         khongCoTV.setText(if (chuaCoGi) R.string.khampha_loi_tai else R.string.a02_khong_co_ket_qua)
         khongCoTV.visibility = if (daTai && tours.isEmpty()) View.VISIBLE else View.GONE
+        thuLaiBtn.visibility = if (daTai && chuaCoGi) View.VISIBLE else View.GONE
 
         val soMuc = boLoc.soMucDangLoc()
         boLocChip.text = if (soMuc > 0) getString(R.string.a02_bo_loc_so, soMuc) else getString(R.string.a02_bo_loc)
