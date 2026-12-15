@@ -96,6 +96,8 @@
     <string name="c_loi_huy_don_fmt">Hủy đơn thất bại: %1$s</string>
     <string name="c_loi_khong_xac_dinh">Lỗi không xác định</string>
     <string name="c_chua_co_don">Chưa có đơn đặt nào</string>
+    <string name="c_dang_nhap_xem_don">Đăng nhập để xem đơn đặt tour của bạn</string>
+    <string name="c_dang_nhap">Đăng nhập</string>
     <string name="c_khong_co_don_loc">Không có đơn nào ở trạng thái này</string>
     <string name="c_loi_mat_mang">Không có kết nối mạng, vui lòng thử lại</string>
     <string name="c_loi_khong_co_quyen">Bạn không có quyền thực hiện thao tác này</string>

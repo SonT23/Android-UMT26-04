@@ -43,7 +43,7 @@
 
 1. App nghe các đơn có mã khách trùng với tài khoản đang đăng nhập và xếp đơn mới nhất lên đầu.
 2. Khách có thể lọc theo trạng thái; chọn một đơn sẽ mở màn hình chi tiết.
-3. Khi chưa có đơn hoặc bộ lọc không có kết quả, app hiện nội dung tương ứng. Lỗi mạng và quyền Firestore được đổi thành thông báo dễ hiểu.
+3. Chưa đăng nhập thì app nhắc đăng nhập kèm nút mở màn hình Đăng nhập. Khi chưa có đơn hoặc bộ lọc không có kết quả, app hiện nội dung tương ứng. Lỗi mạng và quyền Firestore được đổi thành thông báo dễ hiểu.
 
 ## C4. Chi tiết, hủy đơn (A09)
 

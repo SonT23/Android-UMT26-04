@@ -95,6 +95,8 @@
     <string name="c_loi_huy_don_fmt">Cancellation failed: %1$s</string>
     <string name="c_loi_khong_xac_dinh">Unknown error</string>
     <string name="c_chua_co_don">No bookings yet</string>
+    <string name="c_dang_nhap_xem_don">Sign in to see your bookings</string>
+    <string name="c_dang_nhap">Sign in</string>
     <string name="c_khong_co_don_loc">No bookings with this status</string>
     <string name="c_loi_mat_mang">No network connection, please try again</string>
     <string name="c_loi_khong_co_quyen">You do not have permission to do this</string>
