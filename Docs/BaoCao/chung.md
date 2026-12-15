@@ -18,7 +18,7 @@
 | 2403700245 | Huỳnh Hoàn Phúc | […%] |
 | 2403700020 | Nguyễn Ngọc Trúc Đào | […%] |
 
-> Tổng 100%, không chia đều (template cấm 5-5). Số liệu tham khảo đến tối 13/12/2026 (GitHub, sau PR #87): PR đã merge: Sơn 27, Trúc Đào 17, Hoàng 14, Phúc 14, Thịnh 13. Commit trên main (không tính merge): Sơn 61, Hoàng 42, Phúc 42, Trúc Đào 26, Thịnh 23 (hai tên Phu-Thinh và Nguyễn Phú Thịnh cộng lại). Cập nhật lại bằng GitHub Insights → Contributors hoặc `git shortlog -sne --no-merges main` trước khi chốt.
+> Tổng 100%, không chia đều (template cấm 5-5). Số liệu tham khảo đến tối 14/12/2026 (GitHub, sau PR #96): PR đã merge: Sơn 32, Trúc Đào 18, Hoàng 15, Phúc 15, Thịnh 14 (PR #92 do Sơn mở nhưng commit là của Thịnh). Review PR: Sơn 53, Phúc 33, Thịnh 2. Commit trên main (không tính merge): Sơn 67, Phúc 44, Hoàng 43, Trúc Đào 29, Thịnh 24 (hai tên Phu-Thinh và Nguyễn Phú Thịnh cộng lại). Cập nhật lại bằng GitHub Insights → Contributors hoặc `git shortlog -sne --no-merges main` trước khi chốt.
 
 ## Thông tin cần thiết để thực thi chương trình
 
@@ -42,7 +42,13 @@
 
 > Việc cả nhóm cùng làm, đưa vào cuối bảng công việc. Mỗi dòng: `- Việc — Chú ý`.
 
-- Proposal; review PR chéo; test toàn app; báo cáo — [ĐIỀN: ai làm phần nào]
+- Proposal — Nộp 03/11/2026
+- Review pull request — Sơn 53 PR, Phúc 33 PR, Thịnh 2 PR
+- Gộp pull request vào main — Sơn, Phúc
+- Test chéo trước khi nộp — Hoàng: module B; Sơn: module C; Thịnh: module D; Phúc: module E; Trúc Đào: module A
+- Test toàn app, phân công, theo dõi tiến độ — Sơn
+- Báo cáo — Mỗi người viết phần của mình; Sơn làm khung và gộp (PR #67, #69, #89)
+- Đóng gói APK — Sơn (PR #86, #91, #96)
 
 ## Những điểm đặc biệt trong đồ án
 
@@ -87,6 +93,16 @@
 - [Kotlin coroutines on Android](https://developer.android.com/kotlin/coroutines) — truy cập 06/12/2026
 - [osmdroid – OpenStreetMap-Tools for Android](https://github.com/osmdroid/osmdroid) — truy cập 06/12/2026
 - [ZXing Android Embedded](https://github.com/journeyapps/zxing-android-embedded) — truy cập 06/12/2026
+
+### Công cụ AI
+
+> Mỗi người tự khai, đúng sự thật: có dùng công cụ AI hay code trên mạng không, dùng cho phần nào. Không dùng thì ghi "Không dùng".
+
+1. Hoàng: [ĐIỀN: có dùng công cụ AI không, dùng cho phần nào]
+2. Sơn: có dùng Claude hỗ trợ viết code module B (B1–★B8), luật bảo mật Firestore, script ghép báo cáo, tài liệu và nội dung báo cáo; hỗ trợ kiểm tra PR, test trên máy ảo; soạn hướng dẫn kèm code mẫu cho E3, E7, ★E8.
+3. Thịnh: [ĐIỀN: có dùng công cụ AI không, dùng cho phần nào]
+4. Phúc: có dùng Claude hỗ trợ viết code và tài liệu module D (D6, D7, ★D8, bản tiếng Anh, sửa D5, nút xuất ở A15); tự chạy thử và giải thích được code.
+5. Trúc Đào: [ĐIỀN: có dùng công cụ AI không, dùng cho phần nào]
 
 ### Ảnh minh họa tour (dữ liệu demo)
 
