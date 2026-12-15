@@ -14,10 +14,11 @@
 **Luồng sự kiện chính:**
 
 1. Khách đăng nhập, hoặc chọn “Xem tour không cần đăng nhập”, rồi vào tab Trang chủ.
-2. App đọc diem_den, tour, dot_khoi_hanh trên Firestore, hiện điểm đến và các tour được đánh dấu nổi bật; chưa tour nào nổi bật thì hiện mọi tour đang bán.
+2. App đọc diem_den, tour, dot_khoi_hanh trên Firestore, hiện các điểm đến đang có tour bán và các tour được đánh dấu nổi bật; chưa tour nào nổi bật thì hiện mọi tour đang bán.
 3. Bấm một thẻ tour: mở A03 Chi tiết tour theo mã tour. Bấm tim: lưu hoặc bỏ yêu thích (B5).
 4. Bấm một điểm đến: mở A02 đã lọc sẵn điểm đến đó. Bấm ô tìm: mở A02 và bật bàn phím. Bấm “Xem tất cả”: mở A02 với mọi tour. Bấm chuông: sang tab Đơn của tôi.
-5. Mất mạng: app hiện các tour đã tải lần trước vì Firestore lưu sẵn trên máy. Đọc lỗi: app báo không tải được dữ liệu.
+5. Mất mạng: app hiện các tour đã tải lần trước vì Firestore lưu sẵn trên máy. Máy chưa tải lần nào thì app báo lỗi mạng kèm nút Thử lại; có mạng rồi bấm nút là đọc lại.
+6. Xoay ngang dùng bố cục riêng: ô tìm và điểm đến bên trái, tour nổi bật bên phải.
 
 ## B2. Tìm, lọc, sắp xếp tour (A02, Bộ lọc)
 
@@ -32,8 +33,8 @@
 1. Khách gõ từ khóa rồi bấm tìm trên bàn phím: danh sách tour khớp hiện ra.
 2. Bấm chip Bộ lọc (hoặc chip điểm đến, tháng, số ngày, sắp xếp): mở bảng Bộ lọc, chọn điều kiện, nút Xem cho biết số tour khớp.
 3. Bấm Xem: kết quả gửi về A02 (setFragmentResult), chip ghi số mục đang lọc, ví dụ “Bộ lọc (2)”. Xóa lọc thì về danh sách đầy đủ.
-4. Xoay máy vẫn giữ từ khóa và bộ lọc. Bấm một tour: mở A03.
-5. Xử lý lỗi: giá “Từ” lớn hơn giá “Đến” thì báo lỗi ngay dưới ô, chưa lọc. Không có tour khớp thì hiện “Không có tour phù hợp”, gợi ý đổi từ khóa hoặc bỏ bớt bộ lọc. Mất mạng vẫn tìm, lọc được trên các tour đã tải lần trước.
+4. Xoay máy vẫn giữ từ khóa và bộ lọc; màn hình ngang đặt ô tìm, bộ lọc bên trái, danh sách tour bên phải. Bấm một tour: mở A03.
+5. Xử lý lỗi: giá “Từ” lớn hơn giá “Đến” thì báo lỗi ngay dưới ô, chưa lọc. Không có tour khớp thì hiện “Không có tour phù hợp”, gợi ý đổi từ khóa hoặc bỏ bớt bộ lọc. Mất mạng vẫn tìm, lọc được trên các tour đã tải lần trước; máy chưa tải lần nào thì báo lỗi mạng kèm nút Thử lại.
 
 ## B3. Chi tiết tour (A03)
 
