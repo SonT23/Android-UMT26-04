@@ -21,7 +21,7 @@
 
 **Trạng thái:** PR #39, #50
 
-**Mô tả:** Sau khi đặt, hiện mã đơn, số người và tổng tiền; từ đây xem đơn hoặc thêm vào Lịch.
+**Mô tả:** Sau khi đặt, hiện mã đơn, số người và tổng tiền; từ đây xem đơn hoặc về trang chủ.
 
 ![A05 đặt tour thành công với mã đơn và tổng tiền](hinh/c2-dat-thanh-cong.png)
 
